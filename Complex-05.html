@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Number - Moderate Quiz</title>
+</head>
+<body>
+
+<!-- ===== INTRO PAGE ===== -->
+<div id="introPage" class="page">
+  <div class="intro-box">
+    <div class="intro-badge">📘 CBT QUIZ</div>
+    <h1>Complex Number (Moderate)</h1>
+    <p class="intro-sub">Chapter - Complex Number</p>
+
+    <div class="intro-details">
+      <h3>Topics Covered:</h3>
+      <ol>
+        <li>Purely Real / Purely Imaginary</li>
+        <li>Basic Operations & Identities</li>
+        <li>Calculation of Iota (i)</li>
+        <li>Questions based on Important Values</li>
+        <li>Rationalization</li>
+        <li>Modulus of a Complex Number</li>
+      </ol>
+    </div>
+
+    <div class="intro-details">
+      <h3>Quiz Sets:</h3>
+      <select id="setSelect">
+        <option value="set1">Set Quiz 01</option>
+        <option value="set2">Set Quiz 02</option>
+        <option value="set3">Set Quiz 03</option>
+      </select>
+    </div>
+
+    <div class="intro-details">
+      <h3>Select Language:</h3>
+      <label><input type="radio" name="lang" value="en" checked> English</label>
+      <label><input type="radio" name="lang" value="hi"> हिंदी</label>
+    </div>
+
+    <div class="intro-info">
+      <p>⏱️ 10 Questions &nbsp;|&nbsp; ✅ 1 Mark Each &nbsp;|&nbsp; ❌ No Negative Marking</p>
+    </div>
+
+    <button id="startBtn" class="start-btn">🚀 Start Quiz</button>
+  </div>
+</div>
+
+<!-- ===== QUIZ PAGE ===== -->
+<div id="quizPage" class="page" style="display:none;">
+  <div class="quiz-header">
+    <div class="quiz-title">Complex Number Quiz</div>
+    <div class="quiz-progress">Question <span id="qNum">1</span>/10</div>
+  </div>
+  <div class="quiz-body">
+    <div id="questionText" class="question-text"></div>
+    <div id="optionsBox" class="options-box"></div>
+  </div>
+  <div class="quiz-footer">
+    <button id="prevBtn" class="nav-btn">◀ Previous</button>
+    <button id="nextBtn" class="nav-btn next">Next ▶</button>
+    <button id="submitBtn" class="nav-btn submit" style="display:none;">✔ Submit Quiz</button>
+  </div>
+</div>
+
+<!-- ===== RESULT PAGE ===== -->
+<div id="resultPage" class="page" style="display:none;">
+  <div class="result-box">
+    <h1>📊 Quiz Analysis</h1>
+    <div class="score-cards">
+      <div class="score-card">
+        <div class="score-label">Score</div>
+        <div class="score-value" id="scoreValue">0/10</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Accuracy</div>
+        <div class="score-value" id="accuracyValue">0%</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Correct</div>
+        <div class="score-value" id="correctValue">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Wrong</div>
+        <div class="score-value" id="wrongValue">0</div>
+      </div>
+    </div>
+
+    <!-- Google Form Button -->
+    <div style="text-align:center; margin: 18px 0;">
+      <a id="google-form-link" href="#" target="_blank" style="text-decoration:none;">
+        <button style="background:#d97706; color:white; padding:12px 24px; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+          📤 Send My Score to Teacher
+        </button>
+      </a>
+    </div>
+
+    <h2 class="solutions-title">📝 Solutions (Ultra Short Method)</h2>
+    <div id="solutionsBox" class="solutions-box"></div>
+
+    <button id="restartBtn" class="start-btn">🔄 Restart Quiz</button>
+  </div>
+</div>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: #e8eef4; min-height:100vh; padding:20px; }
+.page { max-width:800px; margin:0 auto; }
+
+/* INTRO */
+.intro-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:30px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.intro-badge { display:inline-block; background:#1e3a8a; color:#fff; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; letter-spacing:1px; }
+.intro-box h1 { color:#1e3a8a; margin:12px 0 4px; font-size:26px; }
+.intro-sub { color:#666; margin-bottom:20px; font-size:14px; }
+.intro-details { margin:16px 0; padding:12px; background:#f1f5f9; border-left:4px solid #d97706; border-radius:6px; }
+.intro-details h3 { color:#1e3a8a; font-size:15px; margin-bottom:8px; }
+.intro-details ol { margin-left:20px; color:#333; font-size:14px; line-height:1.8; }
+.intro-details select { padding:8px; border:1px solid #ccc; border-radius:6px; font-size:14px; width:100%; max-width:250px; }
+.intro-details label { display:inline-block; margin-right:20px; font-size:14px; cursor:pointer; }
+.intro-info { background:#fef3c7; padding:10px; border-radius:6px; text-align:center; font-size:13px; color:#92400e; margin:16px 0; }
+.start-btn { width:100%; background:#1e3a8a; color:#fff; border:none; padding:14px; font-size:17px; font-weight:700; border-radius:8px; cursor:pointer; transition:0.2s; }
+.start-btn:hover { background:#d97706; }
+
+/* QUIZ */
+.quiz-header { display:flex; justify-content:space-between; align-items:center; background:#1e3a8a; color:#fff; padding:14px 20px; border-radius:10px 10px 0 0; }
+.quiz-title { font-weight:700; font-size:15px; }
+.quiz-progress { background:#d97706; padding:5px 12px; border-radius:20px; font-size:13px; font-weight:600; }
+.quiz-body { background:#fff; padding:25px; border:1px solid #ddd; border-top:none; }
+.question-text { font-size:17px; color:#111; margin-bottom:20px; line-height:1.6; font-weight:600; }
+.options-box { display:flex; flex-direction:column; gap:12px; }
+.option { background:#f8fafc; border:2px solid #cbd5e1; padding:12px 16px; border-radius:8px; cursor:pointer; font-size:15px; transition:0.15s; }
+.option:hover { border-color:#1e3a8a; background:#eff6ff; }
+.option.selected { background:#dbeafe; border-color:#1e3a8a; font-weight:600; }
+.quiz-footer { display:flex; gap:10px; margin-top:0; padding:16px 20px; background:#f1f5f9; border:1px solid #ddd; border-top:none; border-radius:0 0 10px 10px; }
+.nav-btn { flex:1; padding:11px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; background:#64748b; color:#fff; }
+.nav-btn.next { background:#1e3a8a; }
+.nav-btn.submit { background:#16a34a; }
+.nav-btn:disabled { opacity:0.4; cursor:not-allowed; }
+
+/* RESULT */
+.result-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:25px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.result-box h1 { color:#1e3a8a; text-align:center; margin-bottom:20px; }
+.score-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.score-card { background:#f1f5f9; border-radius:10px; padding:16px; text-align:center; border:1px solid #cbd5e1; }
+.score-label { font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase; }
+.score-value { font-size:22px; font-weight:800; color:#1e3a8a; margin-top:6px; }
+.solutions-title { color:#1e3a8a; border-bottom:2px solid #d97706; padding-bottom:8px; margin-bottom:16px; }
+.solutions-box { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
+.sol-item { border:1px solid #e2e8f0; border-radius:8px; padding:14px; background:#fafafa; }
+.sol-q { font-weight:600; margin-bottom:8px; color:#111; font-size:14px; }
+.sol-ans { font-size:14px; margin:4px 0; }
+.sol-ans.correct { color:#16a34a; font-weight:600; }
+.sol-ans.wrong { color:#dc2626; font-weight:600; }
+.sol-tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; color:#fff; margin-left:6px; }
+.tag-correct { background:#16a34a; }
+.tag-wrong { background:#dc2626; }
+.sol-exp { color:#475569; font-size:13px; margin-top:8px; font-style:italic; background:#f1f5f9; padding:8px; border-radius:4px; }
+@media(max-width:600px){ .score-cards{grid-template-columns:repeat(2,1fr);} .quiz-title {font-size:13px;} }
+                 </style>
+                 <script>
+const QUIZ_DATA = {
+  set1: [
+    { q:{en:"If z = (4k - 8) + i(5k + 15) is a purely real number, find k.", hi:"यदि z = (4k - 8) + i(5k + 15) एक शुद्ध वास्तविक संख्या है, तो k ज्ञात करें।"}, opts:{en:["-3","3","2","-2"],hi:["-3","3","2","-2"]}, ans:0, sol:{en:"Purely real ⇒ Imaginary part = 0 ⇒ 5k + 15 = 0 ⇒ k = -3", hi:"शुद्ध वास्तविक ⇒ काल्पनिक भाग = 0 ⇒ 5k + 15 = 0 ⇒ k = -3"} },
+    { q:{en:"If z = (x² - 9) + i(y - 4) is purely imaginary, find the values of x.", hi:"यदि z = (x² - 9) + i(y - 4) शुद्ध काल्पनिक है, तो x के मान ज्ञात करें।"}, opts:{en:["±3","3","±9","9"],hi:["±3","3","±9","9"]}, ans:0, sol:{en:"Purely imaginary ⇒ Real part = 0 ⇒ x² - 9 = 0 ⇒ x = ±3", hi:"शुद्ध काल्पनिक ⇒ वास्तविक भाग = 0 ⇒ x² - 9 = 0 ⇒ x = ±3"} },
+    { q:{en:"What is the multiplicative inverse of 2 - 3i?", hi:"2 - 3i का गुणात्मक प्रतिलोम (multiplicative inverse) क्या है?"}, opts:{en:["(2 + 3i)/13","(2 - 3i)/13","2 + 3i","1/(2 - 3i)"],hi:["(2 + 3i)/13","(2 - 3i)/13","2 + 3i","1/(2 - 3i)"]}, ans:0, sol:{en:"1/(2-3i) = (2+3i)/(2² + 3²) = (2+3i)/13", hi:"1/(2-3i) = (2+3i)/(2² + 3²) = (2+3i)/13"} },
+    { q:{en:"i + i² + i³ + ...... + i³⁰ = ?", hi:"i + i² + i³ + ...... + i³⁰ = ?"}, opts:{en:["i - 1","1 - i","0","-1"],hi:["i - 1","1 - i","0","-1"]}, ans:0, sol:{en:"30 terms = 7 cycles of 0 + i²⁹ + i³⁰. i²⁹=i, i³⁰=-1. Sum = i - 1", hi:"30 पद = 0 के 7 चक्र + i²⁹ + i³⁰. i²⁹=i, i³⁰=-1. योग = i - 1"} },
+    { q:{en:"i¹³ + i¹⁴ + ......... + i⁷² = ?", hi:"i¹³ + i¹⁴ + ......... + i⁷² = ?"}, opts:{en:["0","1","i","-1"],hi:["0","1","i","-1"]}, ans:0, sol:{en:"Total terms = 72 - 13 + 1 = 60. 60/4 = 15 complete cycles ⇒ Sum = 0", hi:"कुल पद = 72 - 13 + 1 = 60. 60/4 = 15 पूर्ण चक्र ⇒ योग = 0"} },
+    { q:{en:"The value of (1 + i)⁴ + (1 - i)⁴ is:", hi:"(1 + i)⁴ + (1 - i)⁴ का मान है:"}, opts:{en:["-8","8","0","16"],hi:["-8","8","0","16"]}, ans:0, sol:{en:"(1+i)² = 2i, so (2i)² = -4. Similarly (1-i)⁴ = -4. Sum = -8", hi:"(1+i)² = 2i, तो (2i)² = -4. इसी तरह (1-i)⁴ = -4. योग = -8"} },
+    { q:{en:"If ((1 - i) / (1 + i))² = ?", hi:"यदि ((1 - i) / (1 + i))² = ?"}, opts:{en:["-1","1","i","-i"],hi:["-1","1","i","-i"]}, ans:0, sol:{en:"(1-i)/(1+i) = -i. So, (-i)² = -1", hi:"(1-i)/(1+i) = -i. इसलिए, (-i)² = -1"} },
+    { q:{en:"If z = -8 + 6i, find |z| (Modulus of z).", hi:"यदि z = -8 + 6i, तो |z| (z का मापांक) ज्ञात करें।"}, opts:{en:["10","14","2","100"],hi:["10","14","2","100"]}, ans:0, sol:{en:"|z| = √((-8)² + 6²) = √(64 + 36) = 10", hi:"|z| = √((-8)² + 6²) = √(64 + 36) = 10"} },
+    { q:{en:"Find |z| if z = cos θ + i sin θ.", hi:"|z| ज्ञात करें यदि z = cos θ + i sin θ।"}, opts:{en:["1","0","2","cos θ"],hi:["1","0","2","cos θ"]}, ans:0, sol:{en:"|z| = √(cos²θ + sin²θ) = √1 = 1", hi:"|z| = √(cos²θ + sin²θ) = √1 = 1"} },
+    { q:{en:"If |z - 1| = |z + 1|, then find the locus of z (relation between x and y).", hi:"यदि |z - 1| = |z + 1|, तो z का बिंदुपथ ज्ञात करें (x और y के बीच संबंध)।"}, opts:{en:["x = 0","y = 0","x = y","x + y = 0"],hi:["x = 0","y = 0","x = y","x + y = 0"]}, ans:0, sol:{en:"Distance from (1,0) = Distance from (-1,0). Point lies on perpendicular bisector of x-axis ⇒ x = 0.", hi:"(1,0) से दूरी = (-1,0) से दूरी। बिंदु x-अक्ष के लंब समद्विभाजक पर है ⇒ x = 0।"} }
+  ],
+  set2: [
+    { q:{en:"For what real value of a is z = (a² - 4a + 3) + i(a - 1) purely real?", hi:"a के किस वास्तविक मान के लिए z = (a² - 4a + 3) + i(a - 1) शुद्ध वास्तविक है?"}, opts:{en:["1","3","-1","0"],hi:["1","3","-1","0"]}, ans:0, sol:{en:"Purely real ⇒ Imaginary part = 0 ⇒ a - 1 = 0 ⇒ a = 1", hi:"शुद्ध वास्तविक ⇒ काल्पनिक भाग = 0 ⇒ a - 1 = 0 ⇒ a = 1"} },
+    { q:{en:"The value of λ for which z = (3λ - 2) + i(6λ - 2) is purely imaginary is:", hi:"λ का मान जिसके लिए z = (3λ - 2) + i(6λ - 2) शुद्ध काल्पनिक है:"}, opts:{en:["2/3","1/3","-2/3","3/2"],hi:["2/3","1/3","-2/3","3/2"]}, ans:0, sol:{en:"Purely imaginary ⇒ Real part = 0 ⇒ 3λ - 2 = 0 ⇒ λ = 2/3", hi:"शुद्ध काल्पनिक ⇒ वास्तविक भाग = 0 ⇒ 3λ - 2 = 0 ⇒ λ = 2/3"} },
+    { q:{en:"What is the additive inverse of 3 - 4i?", hi:"3 - 4i का योज्य प्रतिलोम (additive inverse) क्या है?"}, opts:{en:["-3 + 4i","3 + 4i","-3 - 4i","1/(3 - 4i)"],hi:["-3 + 4i","3 + 4i","-3 - 4i","1/(3 - 4i)"]}, ans:0, sol:{en:"Additive inverse is negative of the number: -(3 - 4i) = -3 + 4i", hi:"योज्य प्रतिलोम संख्या का ऋणात्मक होता है: -(3 - 4i) = -3 + 4i"} },
+    { q:{en:"i¹¹¹ + i¹¹² + .......... + i³¹² = ?", hi:"i¹¹¹ + i¹¹² + .......... + i³¹² = ?"}, opts:{en:["1 - i","1 + i","0","-1"],hi:["1 - i","1 + i","0","-1"]}, ans:0, sol:{en:"Terms = 202. 202/4 = 50 cycles (0) + 2 terms. 111 mod 4 = 3 ⇒ i³ + i⁴ = -i + 1 = 1 - i", hi:"पद = 202. 202/4 = 50 चक्र (0) + 2 पद. 111 mod 4 = 3 ⇒ i³ + i⁴ = -i + 1 = 1 - i"} },
+    { q:{en:"The value of (1 + i)⁸ + (1 - i)⁸ is:", hi:"(1 + i)⁸ + (1 - i)⁸ का मान है:"}, opts:{en:["32","16","0","-32"],hi:["32","16","0","-32"]}, ans:0, sol:{en:"(1+i)² = 2i ⇒ (2i)⁴ = 16. Same for (1-i)⁸ = 16. Sum = 32", hi:"(1+i)² = 2i ⇒ (2i)⁴ = 16. (1-i)⁸ के लिए भी 16. योग = 32"} },
+    { q:{en:"If ((1 + i) / (1 - i))³ - ((1 - i) / (1 + i))³ = x + iy, then (x, y) = ?", hi:"यदि ((1 + i) / (1 - i))³ - ((1 - i) / (1 + i))³ = x + iy, तो (x, y) = ?"}, opts:{en:["(0, -2)","(0, 2)","(-2, 0)","(2, 0)"],hi:["(0, -2)","(0, 2)","(-2, 0)","(2, 0)"]}, ans:0, sol:{en:"(1+i)/(1-i) = i. So, (i)³ - (-i)³ = -i - i = -2i. Hence x=0, y=-2", hi:"(1+i)/(1-i) = i. इसलिए, (i)³ - (-i)³ = -i - i = -2i. अतः x=0, y=-2"} },
+    { q:{en:"Find the modulus of z = 5 - 12i.", hi:"z = 5 - 12i का मापांक ज्ञात करें।"}, opts:{en:["13","17","7","144"],hi:["13","17","7","144"]}, ans:0, sol:{en:"|z| = √(5² + (-12)²) = √(25 + 144) = 13", hi:"|z| = √(5² + (-12)²) = √(25 + 144) = 13"} },
+    { q:{en:"Find |z| if z = (3 + 4i) / (1 - 2i).", hi:"|z| ज्ञात करें यदि z = (3 + 4i) / (1 - 2i)।"}, opts:{en:["√5","5","√3","1"],hi:["√5","5","√3","1"]}, ans:0, sol:{en:"|z| = |3+4i| / |1-2i| = 5 / √5 = √5", hi:"|z| = |3+4i| / |1-2i| = 5 / √5 = √5"} },
+    { q:{en:"If z = (1 + 2i)² / (3 - 4i), find |z|.", hi:"यदि z = (1 + 2i)² / (3 - 4i), तो |z| ज्ञात करें।"}, opts:{en:["1","5","1/5","25"],hi:["1","5","1/5","25"]}, ans:0, sol:{en:"|z| = |1+2i|² / |3-4i| = (√5)² / 5 = 5 / 5 = 1", hi:"|z| = |1+2i|² / |3-4i| = (√5)² / 5 = 5 / 5 = 1"} },
+    { q:{en:"If z = x + iy and (z - 1) / (z + 1) is purely imaginary, then the locus of z is:", hi:"यदि z = x + iy और (z - 1) / (z + 1) शुद्ध काल्पनिक है, तो z का बिंदुपथ है:"}, opts:{en:["x² + y² = 1","x² + y² = 2","x + y = 1","x - y = 1"],hi:["x² + y² = 1","x² + y² = 2","x + y = 1","x - y = 1"]}, ans:0, sol:{en:"Let z=x+iy. (x-1+iy)/(x+1+iy). Purely imaginary ⇒ real part = 0. Cross multiply and solve ⇒ x²+y²=1", hi:"मान लें z=x+iy. (x-1+iy)/(x+1+iy). शुद्ध काल्पनिक ⇒ वास्तविक भाग = 0 ⇒ x²+y²=1"} }
+  ],
+  set3: [
+    { q:{en:"If z = (2 cos θ - 1) + i(2 sin θ - √3) is purely imaginary, find θ (for 0° ≤ θ ≤ 90°).", hi:"यदि z = (2 cos θ - 1) + i(2 sin θ - √3) शुद्ध काल्पनिक है, तो θ ज्ञात करें (0° ≤ θ ≤ 90°)।"}, opts:{en:["60°","30°","45°","90°"],hi:["60°","30°","45°","90°"]}, ans:0, sol:{en:"Purely imaginary ⇒ 2 cos θ - 1 = 0 ⇒ cos θ = 1/2 ⇒ θ = 60°", hi:"शुद्ध काल्पनिक ⇒ 2 cos θ - 1 = 0 ⇒ cos θ = 1/2 ⇒ θ = 60°"} },
+    { q:{en:"If z = (x² - 7x + 12) + i(y² - 5y + 6) = 0, then the possible values of (x, y) are:", hi:"यदि z = (x² - 7x + 12) + i(y² - 5y + 6) = 0, तो (x, y) के संभावित मान हैं:"}, opts:{en:["(3, 2) and (4, 3)","(3, 4) and (2, 3)","(-3, -2) and (-4, -3)","(1, 2) and (3, 4)"],hi:["(3, 2) और (4, 3)","(3, 4) और (2, 3)","(-3, -2) और (-4, -3)","(1, 2) और (3, 4)"]}, ans:0, sol:{en:"z=0 ⇒ x²-7x+12=0 ⇒ x=3,4. y²-5y+6=0 ⇒ y=2,3. Possible pairs: (3,2), (3,3), (4,2), (4,3).", hi:"z=0 ⇒ x²-7x+12=0 ⇒ x=3,4. y²-5y+6=0 ⇒ y=2,3. संभावित जोड़े: (3,2), (3,3), (4,2), (4,3)।"} },
+    { q:{en:"i² + i⁴ + i⁶ + ........ upto (2n + 1) terms = ?", hi:"i² + i⁴ + i⁶ + ........ (2n + 1) पदों तक = ?"}, opts:{en:["-1","0","1","i"],hi:["-1","0","1","i"]}, ans:0, sol:{en:"Terms are -1, 1, -1, 1... For odd number of terms (2n+1), sum is always -1.", hi:"पद -1, 1, -1, 1... विषम संख्या में पदों (2n+1) के लिए, योग हमेशा -1 होता है।"} },
+    { q:{en:"If (1 + i)²ⁿ = (1 - i)²ⁿ, find the value of n.", hi:"यदि (1 + i)²ⁿ = (1 - i)²ⁿ, तो n का मान ज्ञात करें।"}, opts:{en:["Even","Odd","Any integer","Zero"],hi:["सम (Even)","विषम (Odd)","कोई भी पूर्णांक","शून्य"]}, ans:0, sol:{en:"(2i)ⁿ = (-2i)ⁿ. This is true only when n is an even integer.", hi:"(2i)ⁿ = (-2i)ⁿ. यह केवल तब सत्य है जब n एक सम पूर्णांक हो।"} },
+    { q:{en:"Which of the following is a square root of -√-1?", hi:"निम्नलिखित में से कौन -√-1 का वर्गमूल है?"}, opts:{en:["(1 - i)/√2","(1 + i)/√2","(1 - i)/2","√i"],hi:["(1 - i)/√2","(1 + i)/√2","(1 - i)/2","√i"]}, ans:0, sol:{en:"Let x+iy = √(-i). Solve x²-y²=0, 2xy=-1. Gives x=1/√2, y=-1/√2 ⇒ (1-i)/√2", hi:"मान लें x+iy = √(-i). x²-y²=0, 2xy=-1 हल करें। x=1/√2, y=-1/√2 ⇒ (1-i)/√2"} },
+    { q:{en:"((1 + i) / √2)⁸ + ((1 - i) / √2)⁸ = ?", hi:"((1 + i) / √2)⁸ + ((1 - i) / √2)⁸ = ?"}, opts:{en:["2","0","1","-2"],hi:["2","0","1","-2"]}, ans:0, sol:{en:"(1+i)/√2 = e^(iπ/4) and (1-i)/√2 = e^(-iπ/4). (e^(iπ/4))⁸ = e^(2πi) = 1. Sum = 1+1 = 2.", hi:"(1+i)/√2 = e^(iπ/4) और (1-i)/√2 = e^(-iπ/4). (e^(iπ/4))⁸ = e^(2πi) = 1. योग = 1+1 = 2।"} },
+    { q:{en:"Find the modulus of z = (1 + i) / (1 - i).", hi:"z = (1 + i) / (1 - i) का मापांक ज्ञात करें।"}, opts:{en:["1","2","0","√2"],hi:["1","2","0","√2"]}, ans:0, sol:{en:"|z| = |1+i| / |1-i| = √2 / √2 = 1", hi:"|z| = |1+i| / |1-i| = √2 / √2 = 1"} },
+    { q:{en:"If z = (2 + 3i)(4 - 3i), then find |z|.", hi:"यदि z = (2 + 3i)(4 - 3i), तो |z| ज्ञात करें।"}, opts:{en:["5√13","13√5","5","13"],hi:["5√13","13√5","5","13"]}, ans:0, sol:{en:"|z| = |2+3i| × |4-3i| = √13 × 5 = 5√13", hi:"|z| = |2+3i| × |4-3i| = √13 × 5 = 5√13"} },
+    { q:{en:"Sum from n=1 to 20 of (iⁿ⁻¹ + iⁿ + iⁿ⁺¹) = ?", hi:"n=1 से 20 तक (iⁿ⁻¹ + iⁿ + iⁿ⁺¹) का योग = ?"}, opts:{en:["0","1","-1","i"],hi:["0","1","-1","i"]}, ans:0, sol:{en:"iⁿ⁻¹(1 + i + i²) = iⁿ⁻¹(i) = iⁿ. Sum of iⁿ for n=1 to 20 (multiple of 4) is 0.", hi:"iⁿ⁻¹(1 + i + i²) = iⁿ⁻¹(i) = iⁿ. n=1 से 20 (4 का गुणज) तक iⁿ का योग 0 है।"} },
+    { q:{en:"If z = (3 + 2i sin θ) / (1 - 2i sin θ) is purely real, then θ is equal to:", hi:"यदि z = (3 + 2i sin θ) / (1 - 2i sin θ) शुद्ध वास्तविक है, तो θ बराबर है:"}, opts:{en:["nπ","nπ ± π/6","2nπ ± π/3","nπ ± π/2"],hi:["nπ","nπ ± π/6","2nπ ± π/3","nπ ± π/2"]}, ans:0, sol:{en:"Rationalize: [(3+2i sinθ)(1+2i sinθ)] / (1+4sin²θ). Imaginary part: 8sinθ = 0 ⇒ sinθ = 0 ⇒ θ = nπ", hi:"परिमेयकरण करें: [(3+2i sinθ)(1+2i sinθ)] / (1+4sin²θ). काल्पनिक भाग: 8sinθ = 0 ⇒ sinθ = 0 ⇒ θ = nπ"} }
+  ]
+};
+         </script>
+      <script>
+let currentSet = "set1";
+let currentLang = "en";
+let questions = [];
+let currentQ = 0;
+let answers = [];
+
+document.querySelectorAll('input[name="lang"]').forEach(r => {
+  r.addEventListener('change', e => currentLang = e.target.value);
+});
+
+document.getElementById('setSelect').addEventListener('change', e => currentSet = e.target.value);
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  questions = QUIZ_DATA[currentSet];
+  answers = new Array(questions.length).fill(null);
+  currentQ = 0;
+  document.getElementById('introPage').style.display = 'none';
+  document.getElementById('quizPage').style.display = 'block';
+  renderQuestion();
+});
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('questionText').textContent = q.q[currentLang];
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  q.opts[currentLang].forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[currentQ] === idx ? ' selected' : '');
+    div.textContent = String.fromCharCode(65 + idx) + '. ' + opt;
+    div.onclick = () => { answers[currentQ] = idx; renderQuestion(); };
+    box.appendChild(div);
+  });
+
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  const isLast = currentQ === questions.length - 1;
+  document.getElementById('nextBtn').style.display = isLast ? 'none' : 'block';
+  document.getElementById('submitBtn').style.display = isLast ? 'block' : 'none';
+}
+
+document.getElementById('prevBtn').onclick = () => { if (currentQ > 0) { currentQ--; renderQuestion(); } };
+document.getElementById('nextBtn').onclick = () => { if (currentQ < questions.length - 1) { currentQ++; renderQuestion(); } };
+      </script>
+  <script>
+document.getElementById('submitBtn').onclick = () => {
+  let correct = 0;
+  const solBox = document.getElementById('solutionsBox');
+  solBox.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.ans;
+    if (isCorrect) correct++;
+
+    const item = document.createElement('div');
+    item.className = 'sol-item';
+    item.innerHTML = `
+      <div class="sol-q">Q${i+1}. ${q.q[currentLang]}</div>
+      <div class="sol-ans">Your Answer: ${userAns !== null ? q.opts[currentLang][userAns] : 'Not Attempted'}
+        <span class="sol-tag ${isCorrect ? 'tag-correct' : 'tag-wrong'}">${isCorrect ? 'Correct' : 'Wrong'}</span>
+      </div>
+      <div class="sol-ans correct">Correct Answer: ${q.opts[currentLang][q.ans]}</div>
+      <div class="sol-exp">💡 Short Solution: ${q.sol[currentLang]}</div>
+    `;
+    solBox.appendChild(item);
+  });
+
+  const total = questions.length;
+  const accuracy = Math.round((correct / total) * 100);
+  document.getElementById('scoreValue').textContent = `${correct}/${total}`;
+  document.getElementById('accuracyValue').textContent = `${accuracy}%`;
+  document.getElementById('correctValue').textContent = correct;
+  document.getElementById('wrongValue').textContent = total - correct;
+
+  // Save to localStorage
+  localStorage.setItem('lastScore_' + currentSet, JSON.stringify({
+    score: correct, total, accuracy, date: new Date().toLocaleString()
+  }));
+
+  // Google Form auto-fill
+  const sName = prompt("Apna Poora Naam Likhein (Score bhejne ke liye):") || "Student";
+  const qTitle = document.title;
+  const scoreTxt = `${correct}/${total} (${accuracy}%)`;
+  
+  document.getElementById("google-form-link").href = 
+    `https://docs.google.com/forms/d/e/1FAIpQLSe2QByZqpoxHQE7A29K2ocbzgyfyoDpQDwOyk5yQmrDJYdczA/viewform?usp=pp_url&entry.366340186=${encodeURIComponent(sName)}&entry.1851452957=${encodeURIComponent(qTitle)}&entry.99245830=${encodeURIComponent(scoreTxt)}`;
+    
+  document.getElementById("google-form-link").onclick = function(e) {
+    e.preventDefault();
+    window.open(this.href, '_blank');
+  };
+
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'block';
+};
+
+document.getElementById('restartBtn').onclick = () => {
+  document.getElementById('resultPage').style.display = 'none';
+  document.getElementById('introPage').style.display = 'block';
+};
+</script>
+
+</body>
+</html>
