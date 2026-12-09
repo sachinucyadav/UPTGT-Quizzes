@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Number - Master Quiz</title>
+<!-- MathJax Equation Renderer -->
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- ===== INTRO PAGE ===== -->
+<div id="introPage" class="page">
+  <div class="intro-box">
+    <div class="intro-badge">📘 CBT QUIZ</div>
+    <h1>Complex Number (Master)</h1>
+    <p class="intro-sub">Chapter - Complex Number</p>
+
+    <div class="intro-details">
+      <h3>Topics Covered:</h3>
+      <ol>
+        <li>Basic Value Based Question (Iota)</li>
+        <li>Modulus Based Question</li>
+      </ol>
+    </div>
+
+    <div class="intro-details">
+      <h3>Quiz Sets:</h3>
+      <select id="setSelect">
+        <option value="set1">Set Quiz 01</option>
+        <option value="set2">Set Quiz 02</option>
+        <option value="set3">Set Quiz 03</option>
+      </select>
+    </div>
+
+    <div class="intro-details">
+      <h3>Select Language:</h3>
+      <label><input type="radio" name="lang" value="en" checked> English</label>
+      <label><input type="radio" name="lang" value="hi"> हिंदी</label>
+    </div>
+
+    <div class="intro-info">
+      <p>⏱️ 10 Questions &nbsp;|&nbsp; ✅ 1 Mark Each &nbsp;|&nbsp; ❌ No Negative Marking</p>
+    </div>
+
+    <button id="startBtn" class="start-btn">🚀 Start Quiz</button>
+  </div>
+</div>
+
+<!-- ===== QUIZ PAGE ===== -->
+<div id="quizPage" class="page" style="display:none;">
+  <div class="quiz-header">
+    <div class="quiz-title">Complex Number Quiz</div>
+    <div class="quiz-progress">Question <span id="qNum">1</span>/10</div>
+  </div>
+  <div class="quiz-body">
+    <div id="questionText" class="question-text"></div>
+    <div id="optionsBox" class="options-box"></div>
+  </div>
+  <div class="quiz-footer">
+    <button id="prevBtn" class="nav-btn">◀ Previous</button>
+    <button id="nextBtn" class="nav-btn next">Next ▶</button>
+    <button id="submitBtn" class="nav-btn submit" style="display:none;">✔ Submit Quiz</button>
+  </div>
+</div>
+
+<!-- ===== RESULT PAGE ===== -->
+<div id="resultPage" class="page" style="display:none;">
+  <div class="result-box">
+    <h1>📊 Quiz Analysis</h1>
+    <div class="score-cards">
+      <div class="score-card">
+        <div class="score-label">Score</div>
+        <div class="score-value" id="scoreValue">0/10</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Accuracy</div>
+        <div class="score-value" id="accuracyValue">0%</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Correct</div>
+        <div class="score-value" id="correctValue">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Wrong</div>
+        <div class="score-value" id="wrongValue">0</div>
+      </div>
+    </div>
+
+    <!-- Google Form Button -->
+    <div style="text-align:center; margin: 18px 0;">
+      <a id="google-form-link" href="#" target="_blank" style="text-decoration:none;">
+        <button style="background:#d97706; color:white; padding:12px 24px; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+          📤 Send My Score to Teacher
+        </button>
+      </a>
+    </div>
+
+    <h2 class="solutions-title">📝 Solutions (Ultra Short Method)</h2>
+    <div id="solutionsBox" class="solutions-box"></div>
+
+    <button id="restartBtn" class="start-btn">🔄 Restart Quiz</button>
+  </div>
+</div>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: #e8eef4; min-height:100vh; padding:20px; }
+.page { max-width:800px; margin:0 auto; }
+
+/* INTRO */
+.intro-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:30px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.intro-badge { display:inline-block; background:#1e3a8a; color:#fff; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; letter-spacing:1px; }
+.intro-box h1 { color:#1e3a8a; margin:12px 0 4px; font-size:26px; }
+.intro-sub { color:#666; margin-bottom:20px; font-size:14px; }
+.intro-details { margin:16px 0; padding:12px; background:#f1f5f9; border-left:4px solid #d97706; border-radius:6px; }
+.intro-details h3 { color:#1e3a8a; font-size:15px; margin-bottom:8px; }
+.intro-details ol { margin-left:20px; color:#333; font-size:14px; line-height:1.8; }
+.intro-details select { padding:8px; border:1px solid #ccc; border-radius:6px; font-size:14px; width:100%; max-width:250px; }
+.intro-details label { display:inline-block; margin-right:20px; font-size:14px; cursor:pointer; }
+.intro-info { background:#fef3c7; padding:10px; border-radius:6px; text-align:center; font-size:13px; color:#92400e; margin:16px 0; }
+.start-btn { width:100%; background:#1e3a8a; color:#fff; border:none; padding:14px; font-size:17px; font-weight:700; border-radius:8px; cursor:pointer; transition:0.2s; }
+.start-btn:hover { background:#d97706; }
+
+/* QUIZ */
+.quiz-header { display:flex; justify-content:space-between; align-items:center; background:#1e3a8a; color:#fff; padding:14px 20px; border-radius:10px 10px 0 0; }
+.quiz-title { font-weight:700; font-size:15px; }
+.quiz-progress { background:#d97706; padding:5px 12px; border-radius:20px; font-size:13px; font-weight:600; }
+.quiz-body { background:#fff; padding:25px; border:1px solid #ddd; border-top:none; }
+.question-text { font-size:17px; color:#111; margin-bottom:20px; line-height:1.6; font-weight:600; overflow-x: auto; }
+.options-box { display:flex; flex-direction:column; gap:12px; }
+.option { background:#f8fafc; border:2px solid #cbd5e1; padding:12px 16px; border-radius:8px; cursor:pointer; font-size:15px; transition:0.15s; overflow-x: auto; }
+.option:hover { border-color:#1e3a8a; background:#eff6ff; }
+.option.selected { background:#dbeafe; border-color:#1e3a8a; font-weight:600; }
+.quiz-footer { display:flex; gap:10px; margin-top:0; padding:16px 20px; background:#f1f5f9; border:1px solid #ddd; border-top:none; border-radius:0 0 10px 10px; }
+.nav-btn { flex:1; padding:11px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; background:#64748b; color:#fff; }
+.nav-btn.next { background:#1e3a8a; }
+.nav-btn.submit { background:#16a34a; }
+.nav-btn:disabled { opacity:0.4; cursor:not-allowed; }
+
+/* RESULT */
+.result-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:25px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.result-box h1 { color:#1e3a8a; text-align:center; margin-bottom:20px; }
+.score-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.score-card { background:#f1f5f9; border-radius:10px; padding:16px; text-align:center; border:1px solid #cbd5e1; }
+.score-label { font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase; }
+.score-value { font-size:22px; font-weight:800; color:#1e3a8a; margin-top:6px; }
+.solutions-title { color:#1e3a8a; border-bottom:2px solid #d97706; padding-bottom:8px; margin-bottom:16px; }
+.solutions-box { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
+.sol-item { border:1px solid #e2e8f0; border-radius:8px; padding:14px; background:#fafafa; }
+.sol-q { font-weight:600; margin-bottom:8px; color:#111; font-size:14px; }
+.sol-ans { font-size:14px; margin:4px 0; }
+.sol-ans.correct { color:#16a34a; font-weight:600; }
+.sol-ans.wrong { color:#dc2626; font-weight:600; }
+.sol-tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; color:#fff; margin-left:6px; }
+.tag-correct { background:#16a34a; }
+.tag-wrong { background:#dc2626; }
+.sol-exp { color:#475569; font-size:13px; margin-top:8px; font-style:italic; background:#f1f5f9; padding:8px; border-radius:4px; }
+@media(max-width:600px){ .score-cards{grid-template-columns:repeat(2,1fr);} .quiz-title {font-size:13px;} }
+</style>
+<script>
+const QUIZ_DATA = {
+  set1: [
+    { q:{en:"Evaluate: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{25} + \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^{25} = ? \\)", hi:"मान ज्ञात करें: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{25} + \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^{25} = ? \\)"}, opts:{en:["0","√2","2","2i"],hi:["0","√2","2","2i"]}, ans:1, sol:{en:"\\(\\left[\\dfrac{1+i}{\\sqrt{2}}\\right] = e^{i\\pi/4}\\). Power 25 = \\(e^{i\\pi/4}\\). Sum of conjugates = \\(2\\cos(\\pi/4) = \\sqrt{2}\\).", hi:"\\(\\left[\\dfrac{1+i}{\\sqrt{2}}\\right] = e^{i\\pi/4}\\). घात 25 = \\(e^{i\\pi/4}\\). संयुग्मियों का योग = \\(2\\cos(\\pi/4) = \\sqrt{2}\\)."} },
+    { q:{en:"If \\( z = \\left(\\dfrac{1}{\\sqrt{2}} - \\dfrac{i}{\\sqrt{2}}\\right)^{-25} \\), find \\( \\dfrac{z - \\sqrt{2}}{z - i\\sqrt{2}} \\)", hi:"यदि \\( z = \\left(\\dfrac{1}{\\sqrt{2}} - \\dfrac{i}{\\sqrt{2}}\\right)^{-25} \\), तो \\( \\dfrac{z - \\sqrt{2}}{z - i\\sqrt{2}} \\) ज्ञात करें।"}, opts:{en:["1","-1","i","-i"],hi:["1","-1","i","-i"]}, ans:1, sol:{en:"\\(z = e^{i\\pi/4} = \\dfrac{1+i}{\\sqrt{2}}\\). Substitute z and simplify to get \\(\\dfrac{-1+i}{1-i} = -1\\).", hi:"\\(z = e^{i\\pi/4} = \\dfrac{1+i}{\\sqrt{2}}\\). z का मान रखने पर \\(\\dfrac{-1+i}{1-i} = -1\\) प्राप्त होता है।"} },
+    { q:{en:"If \\( z^3 = i \\), find \\( \\sqrt{3}z - z^2 + \\dfrac{z^4}{2} \\)", hi:"यदि \\( z^3 = i \\), तो \\( \\sqrt{3}z - z^2 + \\dfrac{z^4}{2} \\) ज्ञात करें।"}, opts:{en:["1.5 - i√3","1.5 + i√3","-1.5 - i√3","-1.5 + i√3"],hi:["1.5 - i√3","1.5 + i√3","-1.5 - i√3","-1.5 + i√3"]}, ans:0, sol:{en:"Put \\(z = -i\\). Expression: \\(\\sqrt{3}(-i) - (-1) + 1/2 = 1.5 - i\\sqrt{3}\\).", hi:"\\(z = -i\\) रखें। व्यंजक: \\(\\sqrt{3}(-i) - (-1) + 1/2 = 1.5 - i\\sqrt{3}\\)।"} },
+    { q:{en:"Evaluate: \\( \\left(\\dfrac{\\sqrt{3} + i}{\\sqrt{3} - i}\\right)^6 \\)", hi:"मान ज्ञात करें: \\( \\left(\\dfrac{\\sqrt{3} + i}{\\sqrt{3} - i}\\right)^6 \\)"}, opts:{en:["1","-1","i","-i"],hi:["1","-1","i","-i"]}, ans:0, sol:{en:"\\(\\left[\\dfrac{\\sqrt{3}+i}{\\sqrt{3}-i}\\right] = e^{i\\pi/3}\\). Power 6 = \\(e^{2\\pi i} = 1\\).", hi:"\\(\\left[\\dfrac{\\sqrt{3}+i}{\\sqrt{3}-i}\\right] = e^{i\\pi/3}\\). घात 6 = \\(e^{2\\pi i} = 1\\)।"} },
+    { q:{en:"Evaluate: \\( \\left(\\dfrac{\\sqrt{3}+i}{\\sqrt{3}-i}\\right)^6 + \\left(\\dfrac{\\sqrt{3}-i}{\\sqrt{3}+i}\\right)^6 \\)", hi:"मान ज्ञात करें: \\( \\left(\\dfrac{\\sqrt{3}+i}{\\sqrt{3}-i}\\right)^6 + \\left(\\dfrac{\\sqrt{3}-i}{\\sqrt{3}+i}\\right)^6 \\)"}, opts:{en:["0","1","2","-2"],hi:["0","1","2","-2"]}, ans:2, sol:{en:"From Q4, first part = 1. Second part is its conjugate, so 1. Sum = 1 + 1 = 2.", hi:"Q4 से, पहला भाग = 1. दूसरा भाग इसका संयुग्मी है, अतः 1. योग = 1 + 1 = 2।"} },
+    { q:{en:"Evaluate: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^8 + \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^8 \\)", hi:"मान ज्ञात करें: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^8 + \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^8 \\)"}, opts:{en:["0","1","2","-2"],hi:["0","1","2","-2"]}, ans:2, sol:{en:"\\(e^{i2\\pi} + e^{-i2\\pi} = 1 + 1 = 2\\).", hi:"\\(e^{i2\\pi} + e^{-i2\\pi} = 1 + 1 = 2\\)।"} },
+    { q:{en:"If \\( (a + ib)^{1/3} = x + iy \\), then \\( 4(x^2 - y^2) \\) equals:", hi:"यदि \\( (a + ib)^{1/3} = x + iy \\), तो \\( 4(x^2 - y^2) \\) बराबर है:"}, opts:{en:["a/x + b/y","a/x - b/y","b/x + a/y","b/x - a/y"],hi:["a/x + b/y","a/x - b/y","b/x + a/y","b/x - a/y"]}, ans:0, sol:{en:"Cube both sides: \\(a = x^3-3xy^2, b = 3x^2y-y^3\\). Divide by x and y respectively and add: \\(a/x + b/y = 4(x^2-y^2)\\).", hi:"दोनों तरफ का घन करें: \\(a = x^3-3xy^2, b = 3x^2y-y^3\\). क्रमशः x और y से भाग देकर जोड़ें: \\(a/x + b/y = 4(x^2-y^2)\\)."} },
+    { q:{en:"If \\( (a+ib)(c+id)(e+if)(g+ih) = A+iB \\), then \\( (a^2+b^2)(c^2+d^2)(e^2+f^2)(g^2+h^2) = ? \\)", hi:"यदि \\( (a+ib)(c+id)(e+if)(g+ih) = A+iB \\), तो \\( (a^2+b^2)(c^2+d^2)(e^2+f^2)(g^2+h^2) = ? \\)"}, opts:{en:["A² + B²","A² - B²","A + B","AB"],hi:["A² + B²","A² - B²","A + B","AB"]}, ans:0, sol:{en:"Take modulus on both sides and square: \\(|a+ib|^2... = |A+iB|^2 \\implies (a^2+b^2)... = A^2+B^2\\).", hi:"दोनों तरफ मापांक लें और वर्ग करें: \\(|a+ib|^2... = |A+iB|^2 \\implies (a^2+b^2)... = A^2+B^2\\)।"} },
+    { q:{en:"If \\( x - iy = \\sqrt{\\dfrac{a - ib}{c - id}} \\), find \\( (x^2 + y^2)^2 \\)", hi:"यदि \\( x - iy = \\sqrt{\\dfrac{a - ib}{c - id}} \\), तो \\( (x^2 + y^2)^2 \\) ज्ञात करें।"}, opts:{en:["(a² + b²)/(c² + d²)","(a² - b²)/(c² - d²)","(a² + b²)²/(c² + d²)²","1"],hi:["(a² + b²)/(c² + d²)","(a² - b²)/(c² - d²)","(a² + b²)²/(c² + d²)²","1"]}, ans:0, sol:{en:"Take modulus: \\(x^2+y^2 = \\sqrt{\\dfrac{a^2+b^2}{c^2+d^2}}\\). Squaring gives \\(\\dfrac{a^2+b^2}{c^2+d^2}\\).", hi:"मापांक लें: \\(x^2+y^2 = \\sqrt{\\dfrac{a^2+b^2}{c^2+d^2}}\\). वर्ग करने पर \\(\\dfrac{a^2+b^2}{c^2+d^2}\\) प्राप्त होता है।"} },
+    { q:{en:"If \\( a + ib = \\dfrac{(x + i)^2}{2x^2 + 1} \\), find \\( a^2 + b^2 \\)", hi:"यदि \\( a + ib = \\dfrac{(x + i)^2}{2x^2 + 1} \\), तो \\( a^2 + b^2 \\) ज्ञात करें।"}, opts:{en:["(x² + 1)² / (2x² + 1)²","(x² - 1)² / (2x² + 1)²","(x² + 1) / (2x² + 1)","1"],hi:["(x² + 1)² / (2x² + 1)²","(x² - 1)² / (2x² + 1)²","(x² + 1) / (2x² + 1)","1"]}, ans:0, sol:{en:"\\(a^2+b^2 = |a+ib|^2 = \\dfrac{|x+i|^4}{(2x^2+1)^2} = \\dfrac{(x^2+1)^2}{(2x^2+1)^2}\\).", hi:"\\(a^2+b^2 = |a+ib|^2 = \\dfrac{|x+i|^4}{(2x^2+1)^2} = \\dfrac{(x^2+1)^2}{(2x^2+1)^2}\\)।"} }
+  ],
+  set2: [
+    { q:{en:"Evaluate: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{10} + \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^{10} \\)", hi:"मान ज्ञात करें: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{10} + \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^{10} \\)"}, opts:{en:["0","1","2","-2"],hi:["0","1","2","-2"]}, ans:0, sol:{en:"\\(e^{i10\\pi/4} + e^{-i10\\pi/4} = e^{i5\\pi/2} + e^{-i5\\pi/2} = i - i = 0\\).", hi:"\\(e^{i10\\pi/4} + e^{-i10\\pi/4} = e^{i5\\pi/2} + e^{-i5\\pi/2} = i - i = 0\\)।"} },
+    { q:{en:"What is the value of \\( (1+i)^8 + (1-i)^8 \\)?", hi:"\\( (1+i)^8 + (1-i)^8 \\) का मान क्या है?"}, opts:{en:["16","32","0","-32"],hi:["16","32","0","-32"]}, ans:1, sol:{en:"\\((1+i)^2 = 2i\\). \\((2i)^4 = 16\\). Similarly, \\((1-i)^8 = 16\\). Sum = 32.", hi:"\\((1+i)^2 = 2i\\). \\((2i)^4 = 16\\). इसी तरह, \\((1-i)^8 = 16\\). योग = 32।"} },
+    { q:{en:"If \\( z = i \\), what is the value of \\( z^4 + z^3 + z^2 + z + 1 \\)?", hi:"यदि \\( z = i \\), तो \\( z^4 + z^3 + z^2 + z + 1 \\) का मान क्या है?"}, opts:{en:["0","1","i","-1"],hi:["0","1","i","-1"]}, ans:1, sol:{en:"Put \\(z=i\\): \\(i^4 + i^3 + i^2 + i + 1 = 1 - i - 1 + i + 1 = 1\\).", hi:"\\(z=i\\) रखें: \\(i^4 + i^3 + i^2 + i + 1 = 1 - i - 1 + i + 1 = 1\\)।"} },
+    { q:{en:"Find the modulus of \\( (3+4i)(5+12i) \\)", hi:"\\( (3+4i)(5+12i) \\) का मापांक ज्ञात करें।"}, opts:{en:["65","60","13","17"],hi:["65","60","13","17"]}, ans:0, sol:{en:"\\(|3+4i| \\times |5+12i| = 5 \\times 13 = 65\\).", hi:"\\(|3+4i| \\times |5+12i| = 5 \\times 13 = 65\\)।"} },
+    { q:{en:"If \\( x - iy = \\sqrt{\\dfrac{3+4i}{2-3i}} \\), find \\( x^2 + y^2 \\)", hi:"यदि \\( x - iy = \\sqrt{\\dfrac{3+4i}{2-3i}} \\), तो \\( x^2 + y^2 \\) ज्ञात करें।"}, opts:{en:["5/√13","5/13","√13/5","25/13"],hi:["5/√13","5/13","√13/5","25/13"]}, ans:0, sol:{en:"Take modulus: \\(x^2+y^2 = \\dfrac{|3+4i|}{\\sqrt{|2-3i|}} = \\dfrac{5}{\\sqrt{13}}\\).", hi:"मापांक लें: \\(x^2+y^2 = \\dfrac{|3+4i|}{\\sqrt{|2-3i|}} = \\dfrac{5}{\\sqrt{13}}\\)।"} },
+    { q:{en:"If \\( a + ib = \\dfrac{(2+i)^2}{5} \\), find \\( a^2 + b^2 \\)", hi:"यदि \\( a + ib = \\dfrac{(2+i)^2}{5} \\), तो \\( a^2 + b^2 \\) ज्ञात करें।"}, opts:{en:["1","5","1/5","25"],hi:["1","5","1/5","25"]}, ans:0, sol:{en:"\\(|a+ib|^2 = \\dfrac{|2+i|^4}{25} = \\dfrac{(\\sqrt{5})^4}{25} = \\dfrac{25}{25} = 1\\).", hi:"\\(|a+ib|^2 = \\dfrac{|2+i|^4}{25} = \\dfrac{(\\sqrt{5})^4}{25} = \\dfrac{25}{25} = 1\\)।"} },
+    { q:{en:"What is the value of \\( (1+i)^4 \\)?", hi:"\\( (1+i)^4 \\) का मान क्या है?"}, opts:{en:["-4","4","-2","2"],hi:["-4","4","-2","2"]}, ans:0, sol:{en:"\\((1+i)^2 = 2i\\). So, \\((2i)^2 = 4i^2 = -4\\).", hi:"\\((1+i)^2 = 2i\\). इसलिए, \\((2i)^2 = 4i^2 = -4\\)।"} },
+    { q:{en:"What is the value of \\( \\dfrac{1+i}{1-i} \\)?", hi:"\\( \\dfrac{1+i}{1-i} \\) का मान क्या है?"}, opts:{en:["i","-i","1","-1"],hi:["i","-i","1","-1"]}, ans:0, sol:{en:"Multiply numerator and denominator by \\((1+i)\\): \\(\\dfrac{2i}{2} = i\\).", hi:"अंश और हर को \\((1+i)\\) से गुणा करें: \\(\\dfrac{2i}{2} = i\\)।"} },
+    { q:{en:"Find the modulus of \\( \\dfrac{2-3i}{1+i} \\)", hi:"\\( \\dfrac{2-3i}{1+i} \\) का मापांक ज्ञात करें।"}, opts:{en:["√(13/2)","13/2","√13","√2"],hi:["√(13/2)","13/2","√13","√2"]}, ans:0, sol:{en:"\\(\\dfrac{|2-3i|}{|1+i|} = \\dfrac{\\sqrt{13}}{\\sqrt{2}} = \\sqrt{\\dfrac{13}{2}}\\).", hi:"\\(\\dfrac{|2-3i|}{|1+i|} = \\dfrac{\\sqrt{13}}{\\sqrt{2}} = \\sqrt{\\dfrac{13}{2}}\\)।"} },
+    { q:{en:"If \\( z^3 = 8i \\), which of the following is a possible value of z?", hi:"यदि \\( z^3 = 8i \\), तो निम्नलिखित में से कौन z का संभावित मान है?"}, opts:{en:["-2i","2","2i","-2"],hi:["-2i","2","2i","-2"]}, ans:0, sol:{en:"Let \\(z = -2i\\). Then \\(z^3 = (-2i)^3 = -8i^3 = -8(-i) = 8i\\).", hi:"मान लें \\(z = -2i\\). तो \\(z^3 = (-2i)^3 = -8i^3 = -8(-i) = 8i\\)।"} }
+  ],
+  set3: [
+    { q:{en:"Evaluate: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{26} - \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^{26} \\)", hi:"मान ज्ञात करें: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{26} - \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^{26} \\)"}, opts:{en:["0","2i","-2i","2"],hi:["0","2i","-2i","2"]}, ans:1, sol:{en:"\\(e^{i26\\pi/4} - e^{-i26\\pi/4} = e^{i13\\pi/2} - e^{-i13\\pi/2} = i - (-i) = 2i\\).", hi:"\\(e^{i26\\pi/4} - e^{-i26\\pi/4} = e^{i13\\pi/2} - e^{-i13\\pi/2} = i - (-i) = 2i\\)।"} },
+    { q:{en:"If \\( z = \\left(\\dfrac{1}{\\sqrt{2}} - \\dfrac{i}{\\sqrt{2}}\\right)^{-27} \\), find \\( \\dfrac{z + i\\sqrt{2}}{z - \\sqrt{2}} \\)", hi:"यदि \\( z = \\left(\\dfrac{1}{\\sqrt{2}} - \\dfrac{i}{\\sqrt{2}}\\right)^{-27} \\), तो \\( \\dfrac{z + i\\sqrt{2}}{z - \\sqrt{2}} \\) ज्ञात करें।"}, opts:{en:["i","-i","1","-1"],hi:["i","-i","1","-1"]}, ans:0, sol:{en:"\\(z = e^{i27\\pi/4} = e^{i3\\pi/4} = \\dfrac{-1+i}{\\sqrt{2}}\\). Substitute and simplify: \\(\\dfrac{-1+3i}{-1-i} = i\\).", hi:"\\(z = e^{i27\\pi/4} = e^{i3\\pi/4} = \\dfrac{-1+i}{\\sqrt{2}}\\). मान रखने और हल करने पर i प्राप्त होता है।"} },
+    { q:{en:"If \\( z^3 = -i \\), find \\( \\sqrt{3}z + z^2 - \\dfrac{z^4}{2} \\)", hi:"यदि \\( z^3 = -i \\), तो \\( \\sqrt{3}z + z^2 - \\dfrac{z^4}{2} \\) ज्ञात करें।"}, opts:{en:["1.5 + i√3","1.5 - i√3","-1.5 + i√3","-1.5 - i√3"],hi:["1.5 + i√3","1.5 - i√3","-1.5 + i√3","-1.5 - i√3"]}, ans:0, sol:{en:"Put \\(z = i\\). Expression: \\(\\sqrt{3}(i) + (i)^2 - \\dfrac{(i)^4}{2} = i\\sqrt{3} - 1 - 1/2 = -1.5 + i\\sqrt{3}\\).", hi:"\\(z = i\\) रखें। व्यंजक: \\(\\sqrt{3}(i) + (i)^2 - \\dfrac{(i)^4}{2} = i\\sqrt{3} - 1 - 1/2 = -1.5 + i\\sqrt{3}\\)।"} },
+    { q:{en:"Evaluate: \\( \\left(\\dfrac{\\sqrt{3} - i}{\\sqrt{3} + i}\\right)^8 \\)", hi:"मान ज्ञात करें: \\( \\left(\\dfrac{\\sqrt{3} - i}{\\sqrt{3} + i}\\right)^8 \\)"}, opts:{en:["-1/2 - i√3/2","-1/2 + i√3/2","1/2 - i√3/2","1"],hi:["-1/2 - i√3/2","-1/2 + i√3/2","1/2 - i√3/2","1"]}, ans:0, sol:{en:"\\(e^{-i\\pi/3}\\) raised to 8 \\(= e^{-i8\\pi/3} = e^{-i2\\pi/3} = \\cos(240) + i\\sin(240) = -1/2 - i\\sqrt{3}/2\\).", hi:"\\(e^{-i\\pi/3}\\) की घात 8 \\(= e^{-i8\\pi/3} = e^{-i2\\pi/3} = \\cos(240) + i\\sin(240) = -1/2 - i\\sqrt{3}/2\\)।"} },
+    { q:{en:"Evaluate: \\( \\left(\\dfrac{\\sqrt{3}+i}{\\sqrt{3}-i}\\right)^4 + \\left(\\dfrac{\\sqrt{3}-i}{\\sqrt{3}+i}\\right)^4 \\)", hi:"मान ज्ञात करें: \\( \\left(\\dfrac{\\sqrt{3}+i}{\\sqrt{3}-i}\\right)^4 + \\left(\\dfrac{\\sqrt{3}-i}{\\sqrt{3}+i}\\right)^4 \\)"}, opts:{en:["-1","1","0","2"],hi:["-1","1","0","2"]}, ans:0, sol:{en:"\\(e^{i4\\pi/3} + e^{-i4\\pi/3} = 2\\cos(4\\pi/3) = 2(-1/2) = -1\\).", hi:"\\(e^{i4\\pi/3} + e^{-i4\\pi/3} = 2\\cos(4\\pi/3) = 2(-1/2) = -1\\)।"} },
+    { q:{en:"Evaluate: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{12} - \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^{12} \\)", hi:"मान ज्ञात करें: \\( \\left(\\dfrac{1+i}{\\sqrt{2}}\\right)^{12} - \\left(\\dfrac{1-i}{\\sqrt{2}}\\right)^{12} \\)"}, opts:{en:["0","2","-2","2i"],hi:["0","2","-2","2i"]}, ans:0, sol:{en:"\\(e^{i3\\pi} - e^{-i3\\pi} = (-1) - (-1) = 0\\).", hi:"\\(e^{i3\\pi} - e^{-i3\\pi} = (-1) - (-1) = 0\\)।"} },
+    { q:{en:"If \\( \\sqrt{a+ib} = x+iy \\), then \\( x^2 + y^2 \\) equals:", hi:"यदि \\( \\sqrt{a+ib} = x+iy \\), तो \\( x^2 + y^2 \\) बराबर है:"}, opts:{en:["√(a²+b²)","a²+b²","a+b","a²-b²"],hi:["√(a²+b²)","a²+b²","a+b","a²-b²"]}, ans:0, sol:{en:"Take modulus both sides: \\(\\sqrt{x^2+y^2} = |a+ib|^{1/2} \\implies x^2+y^2 = \\sqrt{a^2+b^2}\\).", hi:"दोनों तरफ मापांक लें: \\(\\sqrt{x^2+y^2} = |a+ib|^{1/2} \\implies x^2+y^2 = \\sqrt{a^2+b^2}\\)।"} },
+    { q:{en:"If \\( (a+ib)(c+id) = A+iB \\), then \\( (a^2+b^2)(c^2+d^2) \\) equals:", hi:"यदि \\( (a+ib)(c+id) = A+iB \\), तो \\( (a^2+b^2)(c^2+d^2) \\) बराबर है:"}, opts:{en:["A²+B²","A²-B²","(A+B)²","A+B"],hi:["A²+B²","A²-B²","(A+B)²","A+B"]}, ans:0, sol:{en:"Take modulus of both sides and square: \\(|a+ib|^2|c+id|^2 = |A+iB|^2\\).", hi:"दोनों तरफ का मापांक लें और वर्ग करें: \\(|a+ib|^2|c+id|^2 = |A+iB|^2\\)।"} },
+    { q:{en:"If \\( x-iy = \\sqrt{\\dfrac{a-ib}{c+id}} \\), then \\( x^2+y^2 \\) equals:", hi:"यदि \\( x-iy = \\sqrt{\\dfrac{a-ib}{c+id}} \\), तो \\( x^2+y^2 \\) बराबर है:"}, opts:{en:["√[(a²+b²)/(c²+d²)]","(a²+b²)/(c²+d²)","√(a²+b²)","√(c²+d²)"],hi:["√[(a²+b²)/(c²+d²)]","(a²+b²)/(c²+d²)","√(a²+b²)","√(c²+d²)"]}, ans:0, sol:{en:"Take modulus: \\(|x-iy| = \\sqrt{\\dfrac{|a-ib|}{|c+id|}} \\implies \\sqrt{x^2+y^2} = \\sqrt{\\dfrac{\\sqrt{a^2+b^2}}{\\sqrt{c^2+d^2}}}\\).", hi:"मापांक लें: \\(|x-iy| = \\sqrt{\\dfrac{|a-ib|}{|c+id|}} \\implies \\sqrt{x^2+y^2} = \\sqrt{\\dfrac{\\sqrt{a^2+b^2}}{\\sqrt{c^2+d^2}}}\\)।"} },
+    { q:{en:"If \\( a+ib = \\dfrac{(x-i)^2}{2x^2+1} \\), find \\( a^2 + b^2 \\)", hi:"यदि \\( a+ib = \\dfrac{(x-i)^2}{2x^2+1} \\), तो \\( a^2 + b^2 \\) ज्ञात करें।"}, opts:{en:["(x²+1)² / (2x²+1)²","(x²-1)² / (2x²+1)²","(x²+1) / (2x²+1)","0"],hi:["(x²+1)² / (2x²+1)²","(x²-1)² / (2x²+1)²","(x²+1) / (2x²+1)","0"]}, ans:0, sol:{en:"\\(a^2+b^2 = \\dfrac{|x-i|^4}{(2x^2+1)^2} = \\dfrac{(\\sqrt{x^2+1})^4}{(2x^2+1)^2} = \\dfrac{(x^2+1)^2}{(2x^2+1)^2}\\).", hi:"\\(a^2+b^2 = \\dfrac{|x-i|^4}{(2x^2+1)^2} = \\dfrac{(\\sqrt{x^2+1})^4}{(2x^2+1)^2} = \\dfrac{(x^2+1)^2}{(2x^2+1)^2}\\)।"} }
+  ]
+};
+      </script>
+      <script>
+let currentSet = "set1";
+let currentLang = "en";
+let questions = [];
+let currentQ = 0;
+let answers = [];
+
+document.querySelectorAll('input[name="lang"]').forEach(r => {
+  r.addEventListener('change', e => currentLang = e.target.value);
+});
+
+document.getElementById('setSelect').addEventListener('change', e => currentSet = e.target.value);
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  questions = QUIZ_DATA[currentSet];
+  answers = new Array(questions.length).fill(null);
+  currentQ = 0;
+  document.getElementById('introPage').style.display = 'none';
+  document.getElementById('quizPage').style.display = 'block';
+  renderQuestion();
+});
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('questionText').innerHTML = q.q[currentLang];
+  
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  q.opts[currentLang].forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[currentQ] === idx ? ' selected' : '');
+    div.innerHTML = String.fromCharCode(65 + idx) + '. ' + opt;
+    div.onclick = () => { answers[currentQ] = idx; renderQuestion(); };
+    box.appendChild(div);
+  });
+
+  if (window.MathJax) {
+    MathJax.typesetPromise([document.getElementById('questionText'), document.getElementById('optionsBox')]).catch(function (err) {
+      console.log(err.message);
+    });
+  }
+
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  const isLast = currentQ === questions.length - 1;
+  document.getElementById('nextBtn').style.display = isLast ? 'none' : 'block';
+  document.getElementById('submitBtn').style.display = isLast ? 'block' : 'none';
+}
+
+document.getElementById('prevBtn').onclick = () => { if (currentQ > 0) { currentQ--; renderQuestion(); } };
+document.getElementById('nextBtn').onclick = () => { if (currentQ < questions.length - 1) { currentQ++; renderQuestion(); } };
+      </script>
+      <script>
+document.getElementById('submitBtn').onclick = () => {
+  let correct = 0;
+  const solBox = document.getElementById('solutionsBox');
+  solBox.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.ans;
+    if (isCorrect) correct++;
+
+    const item = document.createElement('div');
+    item.className = 'sol-item';
+    item.innerHTML = `
+      <div class="sol-q">Q${i+1}. ${q.q[currentLang]}</div>
+      <div class="sol-ans">Your Answer: ${userAns !== null ? q.opts[currentLang][userAns] : 'Not Attempted'}
+        <span class="sol-tag ${isCorrect ? 'tag-correct' : 'tag-wrong'}">${isCorrect ? 'Correct' : 'Wrong'}</span>
+      </div>
+      <div class="sol-ans correct">Correct Answer: ${q.opts[currentLang][q.ans]}</div>
+      <div class="sol-exp">💡 Short Solution: ${q.sol[currentLang]}</div>
+    `;
+    solBox.appendChild(item);
+  });
+
+  if (window.MathJax) {
+    MathJax.typesetPromise([solBox]).catch(function (err) {
+      console.log(err.message);
+    });
+  }
+
+  const total = questions.length;
+  const accuracy = Math.round((correct / total) * 100);
+  document.getElementById('scoreValue').textContent = `${correct}/${total}`;
+  document.getElementById('accuracyValue').textContent = `${accuracy}%`;
+  document.getElementById('correctValue').textContent = correct;
+  document.getElementById('wrongValue').textContent = total - correct;
+
+  localStorage.setItem('lastScore_' + currentSet, JSON.stringify({
+    score: correct, total, accuracy, date: new Date().toLocaleString()
+  }));
+
+  const sName = prompt("Apna Poora Naam Likhein (Score bhejne ke liye):") || "Student";
+  const qTitle = document.title;
+  const scoreTxt = `${correct}/${total} (${accuracy}%)`;
+  
+  document.getElementById("google-form-link").href = 
+    `https://docs.google.com/forms/d/e/1FAIpQLSe2QByZqpoxHQE7A29K2ocbzgyfyoDpQDwOyk5yQmrDJYdczA/viewform?usp=pp_url&entry.366340186=${encodeURIComponent(sName)}&entry.1851452957=${encodeURIComponent(qTitle)}&entry.99245830=${encodeURIComponent(scoreTxt)}`;
+    
+  document.getElementById("google-form-link").onclick = function(e) {
+    e.preventDefault();
+    window.open(this.href, '_blank');
+  };
+
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'block';
+};
+
+document.getElementById('restartBtn').onclick = () => {
+  document.getElementById('resultPage').style.display = 'none';
+  document.getElementById('introPage').style.display = 'block';
+};
+</script>
+
+</body>
+</html>
