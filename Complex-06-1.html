@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Number - Modulus & Comparison Quiz</title>
+<!-- MathJax Equation Renderer -->
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- ===== INTRO PAGE ===== -->
+<div id="introPage" class="page">
+  <div class="intro-box">
+    <div class="intro-badge">📘 CBT QUIZ</div>
+    <h1>Complex Number</h1>
+    <p class="intro-sub">Chapter - Modulus & Comparison</p>
+
+    <div class="intro-details">
+      <h3>Topics Covered:</h3>
+      <ol>
+        <li>Modulus Properties Based Questions</li>
+        <li>Comparison of Complex Numbers</li>
+      </ol>
+    </div>
+
+    <div class="intro-details">
+      <h3>Quiz Sets:</h3>
+      <select id="setSelect">
+        <option value="set1">Set Quiz 01</option>
+        <option value="set2">Set Quiz 02</option>
+        <option value="set3">Set Quiz 03</option>
+      </select>
+    </div>
+
+    <div class="intro-details">
+      <h3>Select Language:</h3>
+      <label><input type="radio" name="lang" value="en" checked> English</label>
+      <label><input type="radio" name="lang" value="hi"> हिंदी</label>
+    </div>
+
+    <div class="intro-info">
+      <p>⏱️ 10 Questions &nbsp;|&nbsp; ✅ 1 Mark Each &nbsp;|&nbsp; ❌ No Negative Marking</p>
+    </div>
+
+    <button id="startBtn" class="start-btn">🚀 Start Quiz</button>
+  </div>
+</div>
+
+<!-- ===== QUIZ PAGE ===== -->
+<div id="quizPage" class="page" style="display:none;">
+  <div class="quiz-header">
+    <div class="quiz-title">Complex Number Quiz</div>
+    <div class="quiz-progress">Question <span id="qNum">1</span>/10</div>
+  </div>
+  <div class="quiz-body">
+    <div id="questionText" class="question-text"></div>
+    <div id="optionsBox" class="options-box"></div>
+  </div>
+  <div class="quiz-footer">
+    <button id="prevBtn" class="nav-btn">◀ Previous</button>
+    <button id="nextBtn" class="nav-btn next">Next ▶</button>
+    <button id="submitBtn" class="nav-btn submit" style="display:none;">✔ Submit Quiz</button>
+  </div>
+</div>
+
+<!-- ===== RESULT PAGE ===== -->
+<div id="resultPage" class="page" style="display:none;">
+  <div class="result-box">
+    <h1>📊 Quiz Analysis</h1>
+    <div class="score-cards">
+      <div class="score-card">
+        <div class="score-label">Score</div>
+        <div class="score-value" id="scoreValue">0/10</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Accuracy</div>
+        <div class="score-value" id="accuracyValue">0%</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Correct</div>
+        <div class="score-value" id="correctValue">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Wrong</div>
+        <div class="score-value" id="wrongValue">0</div>
+      </div>
+    </div>
+
+    <!-- Google Form Button -->
+    <div style="text-align:center; margin: 18px 0;">
+      <a id="google-form-link" href="#" target="_blank" style="text-decoration:none;">
+        <button style="background:#d97706; color:white; padding:12px 24px; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+          📤 Send My Score to Teacher
+        </button>
+      </a>
+    </div>
+
+    <h2 class="solutions-title">📝 Solutions (Ultra Short Method)</h2>
+    <div id="solutionsBox" class="solutions-box"></div>
+
+    <button id="restartBtn" class="start-btn">🔄 Restart Quiz</button>
+  </div>
+</div>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: #e8eef4; min-height:100vh; padding:20px; }
+.page { max-width:800px; margin:0 auto; }
+
+/* INTRO */
+.intro-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:30px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.intro-badge { display:inline-block; background:#1e3a8a; color:#fff; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; letter-spacing:1px; }
+.intro-box h1 { color:#1e3a8a; margin:12px 0 4px; font-size:26px; }
+.intro-sub { color:#666; margin-bottom:20px; font-size:14px; }
+.intro-details { margin:16px 0; padding:12px; background:#f1f5f9; border-left:4px solid #d97706; border-radius:6px; }
+.intro-details h3 { color:#1e3a8a; font-size:15px; margin-bottom:8px; }
+.intro-details ol { margin-left:20px; color:#333; font-size:14px; line-height:1.8; }
+.intro-details select { padding:8px; border:1px solid #ccc; border-radius:6px; font-size:14px; width:100%; max-width:250px; }
+.intro-details label { display:inline-block; margin-right:20px; font-size:14px; cursor:pointer; }
+.intro-info { background:#fef3c7; padding:10px; border-radius:6px; text-align:center; font-size:13px; color:#92400e; margin:16px 0; }
+.start-btn { width:100%; background:#1e3a8a; color:#fff; border:none; padding:14px; font-size:17px; font-weight:700; border-radius:8px; cursor:pointer; transition:0.2s; }
+.start-btn:hover { background:#d97706; }
+
+/* QUIZ */
+.quiz-header { display:flex; justify-content:space-between; align-items:center; background:#1e3a8a; color:#fff; padding:14px 20px; border-radius:10px 10px 0 0; }
+.quiz-title { font-weight:700; font-size:15px; }
+.quiz-progress { background:#d97706; padding:5px 12px; border-radius:20px; font-size:13px; font-weight:600; }
+.quiz-body { background:#fff; padding:25px; border:1px solid #ddd; border-top:none; }
+.question-text { font-size:17px; color:#111; margin-bottom:20px; line-height:1.6; font-weight:600; overflow-x: auto; }
+.options-box { display:flex; flex-direction:column; gap:12px; }
+.option { background:#f8fafc; border:2px solid #cbd5e1; padding:12px 16px; border-radius:8px; cursor:pointer; font-size:15px; transition:0.15s; overflow-x: auto; }
+.option:hover { border-color:#1e3a8a; background:#eff6ff; }
+.option.selected { background:#dbeafe; border-color:#1e3a8a; font-weight:600; }
+.quiz-footer { display:flex; gap:10px; margin-top:0; padding:16px 20px; background:#f1f5f9; border:1px solid #ddd; border-top:none; border-radius:0 0 10px 10px; }
+.nav-btn { flex:1; padding:11px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; background:#64748b; color:#fff; }
+.nav-btn.next { background:#1e3a8a; }
+.nav-btn.submit { background:#16a34a; }
+.nav-btn:disabled { opacity:0.4; cursor:not-allowed; }
+
+/* RESULT */
+.result-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:25px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.result-box h1 { color:#1e3a8a; text-align:center; margin-bottom:20px; }
+.score-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.score-card { background:#f1f5f9; border-radius:10px; padding:16px; text-align:center; border:1px solid #cbd5e1; }
+.score-label { font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase; }
+.score-value { font-size:22px; font-weight:800; color:#1e3a8a; margin-top:6px; }
+.solutions-title { color:#1e3a8a; border-bottom:2px solid #d97706; padding-bottom:8px; margin-bottom:16px; }
+.solutions-box { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
+.sol-item { border:1px solid #e2e8f0; border-radius:8px; padding:14px; background:#fafafa; }
+.sol-q { font-weight:600; margin-bottom:8px; color:#111; font-size:14px; }
+.sol-ans { font-size:14px; margin:4px 0; }
+.sol-ans.correct { color:#16a34a; font-weight:600; }
+.sol-ans.wrong { color:#dc2626; font-weight:600; }
+.sol-tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; color:#fff; margin-left:6px; }
+.tag-correct { background:#16a34a; }
+.tag-wrong { background:#dc2626; }
+.sol-exp { color:#475569; font-size:13px; margin-top:8px; font-style:italic; background:#f1f5f9; padding:8px; border-radius:4px; }
+@media(max-width:600px){ .score-cards{grid-template-columns:repeat(2,1fr);} .quiz-title {font-size:13px;} }
+                 </style>
+                 <script>
+const QUIZ_DATA = {
+  set1: [
+    { q:{en:"If z is a complex number, then which of the following is <b>not true</b>?", hi:"यदि z एक सम्मिश्र संख्या है, तो निम्नलिखित में से कौन सा <b>सत्य नहीं</b> है?"}, opts:{en:["\\( |z^2| = |z|^2 \\)","\\( |z^2| = |\\bar{z}|^2 \\)","\\( z = \\bar{z} \\)","\\( \\bar{z}^2 = \\overline{(z^2)} \\)"],hi:["\\( |z^2| = |z|^2 \\)","\\( |z^2| = |\\bar{z}|^2 \\)","\\( z = \\bar{z} \\)","\\( \\bar{z}^2 = \\overline{(z^2)} \\)"]}, ans:2, sol:{en:"\\(z = \\bar{z}\\) is true only for purely real numbers, not all complex numbers.", hi:"\\(z = \\bar{z}\\) केवल शुद्ध वास्तविक संख्याओं के लिए सत्य है, सभी के लिए नहीं।"} },
+    { q:{en:"If \\(z_1\\) and \\(z_2\\) are any two complex numbers, then \\(|z_1 + z_2|^2 + |z_1 - z_2|^2\\) is equal to:", hi:"यदि \\(z_1\\) और \\(z_2\\) कोई दो सम्मिश्र संख्याएँ हैं, तो \\(|z_1 + z_2|^2 + |z_1 - z_2|^2\\) किसके बराबर है?"}, opts:{en:["\\(2|z_1|^2|z_2|^2\\)","\\(2|z_1|^2 + 2|z_2|^2\\)","\\(|z_1|^2 + |z_2|^2\\)","\\(2|z_1||z_2|\\)"],hi:["\\(2|z_1|^2|z_2|^2\\)","\\(2|z_1|^2 + 2|z_2|^2\\)","\\(|z_1|^2 + |z_2|^2\\)","\\(2|z_1||z_2|\\)"]}, ans:1, sol:{en:"Standard identity: \\(|a+b|^2 + |a-b|^2 = 2(|a|^2 + |b|^2)\\).", hi:"मानक सर्वसमिका: \\(|a+b|^2 + |a-b|^2 = 2(|a|^2 + |b|^2)\\)।"} },
+    { q:{en:"Let \\(z_1, z_2\\) be complex numbers such that \\(z_1^2 + z_2^2 + z_1z_2 = 0\\). What is the value of \\(|z_1 / z_2|\\)?", hi:"मान लें कि \\(z_1, z_2\\) सम्मिश्र संख्याएँ हैं जैसे कि \\(z_1^2 + z_2^2 + z_1z_2 = 0\\). \\(|z_1 / z_2|\\) का मान क्या है?"}, opts:{en:["1","2","3","4"],hi:["1","2","3","4"]}, ans:0, sol:{en:"Divide by \\(z_2^2\\): \\((z_1/z_2)^2 + (z_1/z_2) + 1 = 0\\). This is cube root of unity \\((\\omega)\\). So \\(|z_1/z_2| = |\\omega| = 1\\).", hi:"\\(z_2^2\\) से भाग दें: \\((z_1/z_2)^2 + (z_1/z_2) + 1 = 0\\). यह इकाई का घनमूल \\((\\omega)\\) है। अतः \\(|z_1/z_2| = |\\omega| = 1\\)।"} },
+    { q:{en:"For the same condition \\(z_1^2 + z_2^2 + z_1z_2 = 0\\), what is the value of \\(1/2 + \\text{Re}(z_1 / z_2)\\)?", hi:"उसी शर्त \\(z_1^2 + z_2^2 + z_1z_2 = 0\\) के लिए, \\(1/2 + \\text{Re}(z_1 / z_2)\\) का मान क्या है?"}, opts:{en:["-1","0","1","2"],hi:["-1","0","1","2"]}, ans:1, sol:{en:"\\(z_1/z_2 = \\omega = -1/2 + i\\sqrt{3}/2\\). So \\(Re(z_1/z_2) = -1/2\\). Thus, \\(1/2 - 1/2 = 0\\).", hi:"\\(z_1/z_2 = \\omega = -1/2 + i\\sqrt{3}/2\\). तो \\(Re(z_1/z_2) = -1/2\\). इसलिए, \\(1/2 - 1/2 = 0\\)।"} },
+    { q:{en:"If z is a complex number such that \\(\\dfrac{z - 1}{z + 1}\\) is purely imaginary, then what is \\(|z|\\) equal to?", hi:"यदि z एक सम्मिश्र संख्या है जैसे कि \\(\\dfrac{z - 1}{z + 1}\\) शुद्ध काल्पनिक है, तो \\(|z|\\) किसके बराबर है?"}, opts:{en:["1/2","2/3","1","2"],hi:["1/2","2/3","1","2"]}, ans:2, sol:{en:"For \\(\\dfrac{z-a}{z+a}\\) to be purely imaginary, \\(|z| = |a|\\). Here \\(a=1\\), so \\(|z| = 1\\).", hi:"\\(\\dfrac{z-a}{z+a}\\) के शुद्ध काल्पनिक होने के लिए, \\(|z| = |a|\\). यहाँ \\(a=1\\), इसलिए \\(|z| = 1\\)।"} },
+    { q:{en:"If \\(\\dfrac{2z_1}{3z_2}\\) is a purely imaginary number, then \\(\\left|\\dfrac{z_1 - z_2}{z_1 + z_2}\\right| =\\)", hi:"यदि \\(\\dfrac{2z_1}{3z_2}\\) एक शुद्ध काल्पनिक संख्या है, तो \\(\\left|\\dfrac{z_1 - z_2}{z_1 + z_2}\\right| =\\)"}, opts:{en:["3/2","1","2/3","4/9"],hi:["3/2","1","2/3","4/9"]}, ans:1, sol:{en:"Let \\(z_1/z_2 = ik\\). Then \\(\\left|\\dfrac{ik - 1}{ik + 1}\\right| = 1\\), because numerator and denominator are conjugates.", hi:"मान लें \\(z_1/z_2 = ik\\). तो \\(\\left|\\dfrac{ik - 1}{ik + 1}\\right| = 1\\), क्योंकि अंश और हर संयुग्मी हैं।"} },
+    { q:{en:"For any two non-real complex numbers \\(z_1\\) and \\(z_2\\), which of the following is a valid comparison?", hi:"किन्हीं दो अवास्तविक सम्मिश्र संख्याओं \\(z_1\\) और \\(z_2\\) के लिए निम्नलिखित में से कौन-सी तुलना सही/मान्य है?"}, opts:{en:["\\(z_1 > z_2\\)","\\(z_1 < z_2\\)","\\(|z_1| > |z_2|\\)","\\(z_1 \\geq z_2\\)"],hi:["\\(z_1 > z_2\\)","\\(z_1 < z_2\\)","\\(|z_1| > |z_2|\\)","\\(z_1 \\geq z_2\\)"]}, ans:2, sol:{en:"Complex numbers cannot be compared directly (>, <). But their moduli (which are real numbers) can be compared.", hi:"सम्मिश्र संख्याओं की सीधे तुलना (>, <) नहीं की जा सकती। लेकिन उनके मापांक (जो वास्तविक संख्याएँ हैं) की तुलना की जा सकती है।"} },
+    { q:{en:"If \\(z_1 = 2 + 3i\\) and \\(z_2 = 1 - 4i\\), then which of the following statements is correct?", hi:"यदि \\(z_1 = 2 + 3i\\) और \\(z_2 = 1 - 4i\\) है, तो निम्नलिखित में से कौन-सा कथन सही है?"}, opts:{en:["\\(z_1 > z_2\\)","\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)"],hi:["\\(z_1 > z_2\\)","\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)"]}, ans:2, sol:{en:"\\(|z_1| = \\sqrt{4+9}=\\sqrt{13}\\). \\(|z_2| = \\sqrt{1+16}=\\sqrt{17}\\). Since \\(\\sqrt{13} < \\sqrt{17}\\), \\(|z_1| < |z_2|\\).", hi:"\\(|z_1| = \\sqrt{4+9}=\\sqrt{13}\\). \\(|z_2| = \\sqrt{1+16}=\\sqrt{17}\\). चूंकि \\(\\sqrt{13} < \\sqrt{17}\\), \\(|z_1| < |z_2|\\)।"} },
+    { q:{en:"Consider the statements for any two complex numbers \\(z_1, z_2\\):<br>1. Comparison like \\(z_1 > z_2\\) is meaningful only when both are purely real.<br>2. If \\(z_1 \\neq z_2\\), it is still possible that \\(|z_1| = |z_2|\\).<br>Which of the statements is/are correct?", hi:"किन्हीं दो सम्मिश्र संख्याओं \\(z_1, z_2\\) के लिए कथनों पर विचार करें:<br>1. \\(z_1 > z_2\\) जैसी तुलना केवल तभी सार्थक है जब दोनों शुद्ध वास्तविक हों।<br>2. यदि \\(z_1 \\neq z_2\\), तो यह अभी भी संभव है कि \\(|z_1| = |z_2|\\).<br>कौन सा/से कथन सही है/हैं?"}, opts:{en:["1 only","2 only","Both 1 and 2","Neither 1 nor 2"],hi:["केवल 1","केवल 2","1 और 2 दोनों","न तो 1 न ही 2"]}, ans:2, sol:{en:"Both are true. Comparison requires real numbers. Also, e.g., \\(1+0i \\neq 0+1i\\), but \\(|1| = |i| = 1\\).", hi:"दोनों सत्य हैं। तुलना के लिए वास्तविक संख्याओं की आवश्यकता होती है। साथ ही, उदाहरण के लिए, \\(1+0i \\neq 0+1i\\), लेकिन \\(|1| = |i| = 1\\)।"} },
+    { q:{en:"If \\(z = 3 + 4i\\), what is the value of \\(|z^2|\\)?", hi:"यदि \\(z = 3 + 4i\\), तो \\(|z^2|\\) का मान क्या है?"}, opts:{en:["25","5","13","7"],hi:["25","5","13","7"]}, ans:0, sol:{en:"\\(|z^2| = |z|^2 = (\\sqrt{3^2+4^2})^2 = (\\sqrt{25})^2 = 25\\).", hi:"\\(|z^2| = |z|^2 = (\\sqrt{3^2+4^2})^2 = (\\sqrt{25})^2 = 25\\)।"} }
+  ],
+  set2: [
+    { q:{en:"If \\(z_1\\) and \\(z_2\\) are complex numbers such that \\(|z_1+z_2| = |z_1-z_2|\\), then:", hi:"यदि \\(z_1\\) और \\(z_2\\) सम्मिश्र संख्याएँ हैं जैसे कि \\(|z_1+z_2| = |z_1-z_2|\\), तो:"}, opts:{en:["\\(z_1 z_2\\) is purely real","\\(z_1 z_2\\) is purely imaginary","\\(z_1 / z_2\\) is real","None of these"],hi:["\\(z_1 z_2\\) शुद्ध वास्तविक है","\\(z_1 z_2\\) शुद्ध काल्पनिक है","\\(z_1 / z_2\\) वास्तविक है","इनमें से कोई नहीं"]}, ans:1, sol:{en:"Square both sides: \\(|z_1|^2+|z_2|^2+2\\text{Re}(z_1\\bar{z_2}) = |z_1|^2+|z_2|^2-2\\text{Re}(z_1\\bar{z_2}) \\implies \\text{Re}(z_1\\bar{z_2}) = 0 \\implies z_1\\bar{z_2}\\) is purely imaginary.", hi:"दोनों पक्षों का वर्ग करें: \\(|z_1|^2+|z_2|^2+2\\text{Re}(z_1\\bar{z_2}) = |z_1|^2+|z_2|^2-2\\text{Re}(z_1\\bar{z_2}) \\implies \\text{Re}(z_1\\bar{z_2}) = 0 \\implies z_1\\bar{z_2}\\) शुद्ध काल्पनिक है।"} },
+    { q:{en:"If \\(|z| = 3\\), what is the value of \\(z \\bar{z}\\)?", hi:"यदि \\(|z| = 3\\), तो \\(z \\bar{z}\\) का मान क्या है?"}, opts:{en:["3","9","0","6"],hi:["3","9","0","6"]}, ans:1, sol:{en:"\\(z \\bar{z} = |z|^2 = 3^2 = 9\\).", hi:"\\(z \\bar{z} = |z|^2 = 3^2 = 9\\)।"} },
+    { q:{en:"Which of the following is NOT a property of modulus?", hi:"निम्नलिखित में से कौन सा मापांक (modulus) का गुण नहीं है?"}, opts:{en:["\\(|z_1 z_2| = |z_1||z_2|\\)","\\(|z_1 + z_2| \\le |z_1| + |z_2|\\)","\\(|z_1 - z_2| \\ge ||z_1| - |z_2||\\)","\\(|z_1 + z_2| = |z_1| + |z_2|\\) always"],hi:["\\(|z_1 z_2| = |z_1||z_2|\\)","\\(|z_1 + z_2| \\le |z_1| + |z_2|\\)","\\(|z_1 - z_2| \\ge ||z_1| - |z_2||\\)","\\(|z_1 + z_2| = |z_1| + |z_2|\\) हमेशा"]}, ans:3, sol:{en:"\\(|z_1 + z_2| = |z_1| + |z_2|\\) is true only when \\(z_1\\) and \\(z_2\\) are in the same direction, not always.", hi:"\\(|z_1 + z_2| = |z_1| + |z_2|\\) केवल तभी सत्य है जब \\(z_1\\) और \\(z_2\\) एक ही दिशा में हों, हमेशा नहीं।"} },
+    { q:{en:"If \\(z_1 = 3 + 4i\\) and \\(z_2 = 4 + 3i\\), which comparison is correct?", hi:"यदि \\(z_1 = 3 + 4i\\) और \\(z_2 = 4 + 3i\\), तो कौन सी तुलना सही है?"}, opts:{en:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","Cannot be compared"],hi:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","तुलना नहीं की जा सकती"]}, ans:2, sol:{en:"\\(|z_1| = \\sqrt{9+16} = 5\\), \\(|z_2| = \\sqrt{16+9} = 5\\). Thus, \\(|z_1| = |z_2|\\).", hi:"\\(|z_1| = \\sqrt{9+16} = 5\\), \\(|z_2| = \\sqrt{16+9} = 5\\). इस प्रकार, \\(|z_1| = |z_2|\\)।"} },
+    { q:{en:"If \\(z = x+iy\\) and \\(|z-2| = |z+2|\\), then what is the value of \\(x\\)?", hi:"यदि \\(z = x+iy\\) और \\(|z-2| = |z+2|\\), तो \\(x\\) का मान क्या है?"}, opts:{en:["0","1","2","-2"],hi:["0","1","2","-2"]}, ans:0, sol:{en:"Distance from 2 = Distance from -2. Locus is the perpendicular bisector of line segment joining (2,0) and (-2,0), which is the y-axis. Thus \\(x=0\\).", hi:"2 से दूरी = -2 से दूरी। बिंदुपथ (2,0) और (-2,0) को जोड़ने वाले रेखाखंड का लंब समद्विभाजक है, जो y-अक्ष है। इस प्रकार \\(x=0\\)।"} },
+    { q:{en:"What is the value of \\(|1+i|^2 + |1-i|^2\\)?", hi:"\\(|1+i|^2 + |1-i|^2\\) का मान क्या है?"}, opts:{en:["2","4","0","8"],hi:["2","4","0","8"]}, ans:1, sol:{en:"\\(|1+i|^2 = 1^2+1^2=2\\). \\(|1-i|^2 = 2\\). Sum = 4.", hi:"\\(|1+i|^2 = 1^2+1^2=2\\). \\(|1-i|^2 = 2\\). योग = 4।"} },
+    { q:{en:"If \\(z = -3i\\), what is \\(|z|\\)?", hi:"यदि \\(z = -3i\\), तो \\(|z|\\) क्या है?"}, opts:{en:["-3","3","0","9"],hi:["-3","3","0","9"]}, ans:1, sol:{en:"\\(|z| = \\sqrt{0^2 + (-3)^2} = 3\\).", hi:"\\(|z| = \\sqrt{0^2 + (-3)^2} = 3\\)।"} },
+    { q:{en:"If \\(z_1 = 1+i\\) and \\(z_2 = 2+2i\\), then:", hi:"यदि \\(z_1 = 1+i\\) और \\(z_2 = 2+2i\\), तो:"}, opts:{en:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","None"],hi:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","कोई नहीं"]}, ans:1, sol:{en:"\\(|z_1| = \\sqrt{2}\\), \\(|z_2| = \\sqrt{8} = 2\\sqrt{2}\\). So \\(|z_1| < |z_2|\\).", hi:"\\(|z_1| = \\sqrt{2}\\), \\(|z_2| = \\sqrt{8} = 2\\sqrt{2}\\). इसलिए \\(|z_1| < |z_2|\\)।"} },
+    { q:{en:"If \\(z = x+iy\\) and \\(z \\bar{z} = 25\\), what is the value of \\(|z|\\)?", hi:"यदि \\(z = x+iy\\) और \\(z \\bar{z} = 25\\), तो \\(|z|\\) का मान क्या है?"}, opts:{en:["5","25","0","\\sqrt{5}"],hi:["5","25","0","\\sqrt{5}"]}, ans:0, sol:{en:"\\(z \\bar{z} = |z|^2 = 25 \\implies |z| = 5\\).", hi:"\\(z \\bar{z} = |z|^2 = 25 \\implies |z| = 5\\)।"} },
+    { q:{en:"If \\(|z_1| = 2\\) and \\(|z_2| = 3\\), what is the value of \\(|z_1 z_2|\\)?", hi:"यदि \\(|z_1| = 2\\) और \\(|z_2| = 3\\), तो \\(|z_1 z_2|\\) का मान क्या है?"}, opts:{en:["5","6","1","36"],hi:["5","6","1","36"]}, ans:1, sol:{en:"\\(|z_1 z_2| = |z_1||z_2| = 2 \\times 3 = 6\\).", hi:"\\(|z_1 z_2| = |z_1||z_2| = 2 \\times 3 = 6\\)।"} }
+  ],
+  set3: [
+    { q:{en:"If \\(|z_1| = 4\\) and \\(|z_2| = 5\\), what is the maximum value of \\(|z_1 + z_2|\\)?", hi:"यदि \\(|z_1| = 4\\) और \\(|z_2| = 5\\), तो \\(|z_1 + z_2|\\) का अधिकतम मान क्या है?"}, opts:{en:["9","1","20","0"],hi:["9","1","20","0"]}, ans:0, sol:{en:"Max value of \\(|z_1 + z_2| = |z_1| + |z_2| = 4 + 5 = 9\\) (when they act in the same direction).", hi:"\\(|z_1 + z_2|\\) का अधिकतम मान = \\(|z_1| + |z_2| = 4 + 5 = 9\\) (जब वे एक ही दिशा में हों)।"} },
+    { q:{en:"If \\(|z_1| = 4\\) and \\(|z_2| = 5\\), what is the minimum value of \\(|z_1 - z_2|\\)?", hi:"यदि \\(|z_1| = 4\\) और \\(|z_2| = 5\\), तो \\(|z_1 - z_2|\\) का न्यूनतम मान क्या है?"}, opts:{en:["9","1","20","0"],hi:["9","1","20","0"]}, ans:1, sol:{en:"Min value of \\(|z_1 - z_2| = ||z_1| - |z_2|| = |4 - 5| = 1\\).", hi:"\\(|z_1 - z_2|\\) का न्यूनतम मान = \\(||z_1| - |z_2|| = |4 - 5| = 1\\)।"} },
+    { q:{en:"If \\(\\dfrac{z - 4}{z + 4}\\) is purely imaginary, then what is \\(|z|\\)?", hi:"यदि \\(\\dfrac{z - 4}{z + 4}\\) शुद्ध काल्पनिक है, तो \\(|z|\\) क्या है?"}, opts:{en:["4","2","8","16"],hi:["4","2","8","16"]}, ans:0, sol:{en:"For \\(\\dfrac{z-a}{z+a}\\) to be purely imaginary, \\(|z| = |a|\\). Here \\(a=4\\), so \\(|z|=4\\).", hi:"\\(\\dfrac{z-a}{z+a}\\) के शुद्ध काल्पनिक होने के लिए, \\(|z| = |a|\\). यहाँ \\(a=4\\), इसलिए \\(|z|=4\\)।"} },
+    { q:{en:"Compare the moduli of \\(z_1 = -2+3i\\) and \\(z_2 = 2-3i\\).", hi:"\\(z_1 = -2+3i\\) और \\(z_2 = 2-3i\\) के मापांक की तुलना करें।"}, opts:{en:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","None"],hi:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","कोई नहीं"]}, ans:2, sol:{en:"\\(z_2 = -\\bar{z_1}\\). Conjugates and their negatives have the same modulus. So \\(|z_1| = |z_2|\\).", hi:"\\(z_2 = -\\bar{z_1}\\). संयुग्मी और उनके ऋणात्मक का मापांक समान होता है। अतः \\(|z_1| = |z_2|\\)।"} },
+    { q:{en:"If \\(z = (1+i)(2+i)\\), what is \\(|z|\\)?", hi:"यदि \\(z = (1+i)(2+i)\\), तो \\(|z|\\) क्या है?"}, opts:{en:["\\(\\sqrt{10}\\)","10","\\(\\sqrt{5}\\)","5"],hi:["\\(\\sqrt{10}\\)","10","\\(\\sqrt{5}\\)","5"]}, ans:0, sol:{en:"\\(|z| = |1+i||2+i| = \\sqrt{2} \\times \\sqrt{5} = \\sqrt{10}\\).", hi:"\\(|z| = |1+i||2+i| = \\sqrt{2} \\times \\sqrt{5} = \\sqrt{10}\\)।"} },
+    { q:{en:"If \\(z_1 = 2+i\\) and \\(z_2 = 3+4i\\), which modulus is greater?", hi:"यदि \\(z_1 = 2+i\\) और \\(z_2 = 3+4i\\), तो कौन सा मापांक बड़ा है?"}, opts:{en:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","Cannot be compared"],hi:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","तुलना नहीं की जा सकती"]}, ans:1, sol:{en:"\\(|z_1| = \\sqrt{5} \\approx 2.23\\). \\(|z_2| = \\sqrt{25} = 5\\). So \\(|z_1| < |z_2|\\).", hi:"\\(|z_1| = \\sqrt{5} \\approx 2.23\\). \\(|z_2| = \\sqrt{25} = 5\\). इसलिए \\(|z_1| < |z_2|\\)।"} },
+    { q:{en:"If z is purely imaginary, then \\(z + \\bar{z} =\\)", hi:"यदि z शुद्ध काल्पनिक है, तो \\(z + \\bar{z} =\\)"}, opts:{en:["0","1","\\(2z\\)","\\(2\\bar{z}\\)"],hi:["0","1","\\(2z\\)","\\(2\\bar{z}\\)"]}, ans:0, sol:{en:"Let \\(z = iy\\). Then \\(\\bar{z} = -iy\\). \\(z + \\bar{z} = iy - iy = 0\\).", hi:"मान लें \\(z = iy\\). तो \\(\\bar{z} = -iy\\). \\(z + \\bar{z} = iy - iy = 0\\)।"} },
+    { q:{en:"If \\(z_1 = -1\\) and \\(z_2 = i\\), compare their moduli.", hi:"यदि \\(z_1 = -1\\) और \\(z_2 = i\\), उनके मापांक की तुलना करें।"}, opts:{en:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","None"],hi:["\\(|z_1| > |z_2|\\)","\\(|z_1| < |z_2|\\)","\\(|z_1| = |z_2|\\)","कोई नहीं"]}, ans:2, sol:{en:"\\(|z_1| = |-1| = 1\\). \\(|z_2| = |i| = 1\\). Thus \\(|z_1| = |z_2|\\).", hi:"\\(|z_1| = |-1| = 1\\). \\(|z_2| = |i| = 1\\). इस प्रकार \\(|z_1| = |z_2|\\)।"} },
+    { q:{en:"What is the value of \\(|i^2|\\)?", hi:"\\(|i^2|\\) का मान क्या है?"}, opts:{en:["1","-1","0","i"],hi:["1","-1","0","i"]}, ans:0, sol:{en:"\\(i^2 = -1\\), and \\(|-1| = 1\\).", hi:"\\(i^2 = -1\\), और \\(|-1| = 1\\)।"} },
+    { q:{en:"If \\(|z| = 1\\), then \\(1/z\\) is equal to:", hi:"यदि \\(|z| = 1\\), तो \\(1/z\\) बराबर है:"}, opts:{en:["\\(z\\)","\\(-z\\)","\\(\\bar{z}\\)","\\(-\\bar{z}\\)"],hi:["\\(z\\)","\\(-z\\)","\\(\\bar{z}\\)","\\(-\\bar{z}\\)"]}, ans:2, sol:{en:"\\(|z| = 1 \\implies z\\bar{z} = 1 \\implies 1/z = \\bar{z}\\).", hi:"\\(|z| = 1 \\implies z\\bar{z} = 1 \\implies 1/z = \\bar{z}\\)।"} }
+  ]
+};
+      </script>
+      <script>
+let currentSet = "set1";
+let currentLang = "en";
+let questions = [];
+let currentQ = 0;
+let answers = [];
+
+document.querySelectorAll('input[name="lang"]').forEach(r => {
+  r.addEventListener('change', e => currentLang = e.target.value);
+});
+
+document.getElementById('setSelect').addEventListener('change', e => currentSet = e.target.value);
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  questions = QUIZ_DATA[currentSet];
+  answers = new Array(questions.length).fill(null);
+  currentQ = 0;
+  document.getElementById('introPage').style.display = 'none';
+  document.getElementById('quizPage').style.display = 'block';
+  renderQuestion();
+});
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('questionText').innerHTML = q.q[currentLang];
+  
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  q.opts[currentLang].forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[currentQ] === idx ? ' selected' : '');
+    div.innerHTML = String.fromCharCode(65 + idx) + '. ' + opt;
+    div.onclick = () => { answers[currentQ] = idx; renderQuestion(); };
+    box.appendChild(div);
+  });
+
+  if (window.MathJax) {
+    MathJax.typesetPromise([document.getElementById('questionText'), document.getElementById('optionsBox')]).catch(function (err) {
+      console.log(err.message);
+    });
+  }
+
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  const isLast = currentQ === questions.length - 1;
+  document.getElementById('nextBtn').style.display = isLast ? 'none' : 'block';
+  document.getElementById('submitBtn').style.display = isLast ? 'block' : 'none';
+}
+
+document.getElementById('prevBtn').onclick = () => { if (currentQ > 0) { currentQ--; renderQuestion(); } };
+document.getElementById('nextBtn').onclick = () => { if (currentQ < questions.length - 1) { currentQ++; renderQuestion(); } };
+    </script>
+    <script>
+document.getElementById('submitBtn').onclick = () => {
+  let correct = 0;
+  const solBox = document.getElementById('solutionsBox');
+  solBox.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.ans;
+    if (isCorrect) correct++;
+
+    const item = document.createElement('div');
+    item.className = 'sol-item';
+    item.innerHTML = `
+      <div class="sol-q">Q${i+1}. ${q.q[currentLang]}</div>
+      <div class="sol-ans">Your Answer: ${userAns !== null ? q.opts[currentLang][userAns] : 'Not Attempted'}
+        <span class="sol-tag ${isCorrect ? 'tag-correct' : 'tag-wrong'}">${isCorrect ? 'Correct' : 'Wrong'}</span>
+      </div>
+      <div class="sol-ans correct">Correct Answer: ${q.opts[currentLang][q.ans]}</div>
+      <div class="sol-exp">💡 Short Solution: ${q.sol[currentLang]}</div>
+    `;
+    solBox.appendChild(item);
+  });
+
+  if (window.MathJax) {
+    MathJax.typesetPromise([solBox]).catch(function (err) {
+      console.log(err.message);
+    });
+  }
+
+  const total = questions.length;
+  const accuracy = Math.round((correct / total) * 100);
+  document.getElementById('scoreValue').textContent = `${correct}/${total}`;
+  document.getElementById('accuracyValue').textContent = `${accuracy}%`;
+  document.getElementById('correctValue').textContent = correct;
+  document.getElementById('wrongValue').textContent = total - correct;
+
+  localStorage.setItem('lastScore_' + currentSet, JSON.stringify({
+    score: correct, total, accuracy, date: new Date().toLocaleString()
+  }));
+
+  const sName = prompt("Apna Poora Naam Likhein (Score bhejne ke liye):") || "Student";
+  const qTitle = document.title;
+  const scoreTxt = `${correct}/${total} (${accuracy}%)`;
+  
+  document.getElementById("google-form-link").href = 
+    `https://docs.google.com/forms/d/e/1FAIpQLSe2QByZqpoxHQE7A29K2ocbzgyfyoDpQDwOyk5yQmrDJYdczA/viewform?usp=pp_url&entry.366340186=${encodeURIComponent(sName)}&entry.1851452957=${encodeURIComponent(qTitle)}&entry.99245830=${encodeURIComponent(scoreTxt)}`;
+    
+  document.getElementById("google-form-link").onclick = function(e) {
+    e.preventDefault();
+    window.open(this.href, '_blank');
+  };
+
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'block';
+};
+
+document.getElementById('restartBtn').onclick = () => {
+  document.getElementById('resultPage').style.display = 'none';
+  document.getElementById('introPage').style.display = 'block';
+};
+</script>
+
+</body>
+</html>
