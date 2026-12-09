@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Number - Arg, Square Root & Cube Roots Quiz</title>
+<!-- MathJax: SVG output (CSS/font conflict se bachne ke liye) -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']] },
+  svg: { scale: 1.1, fontCache: 'global' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: #e8eef4; min-height:100vh; padding:20px; }
+.page { max-width:800px; margin:0 auto; }
+
+/* INTRO */
+.intro-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:30px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.intro-badge { display:inline-block; background:#1e3a8a; color:#fff; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; letter-spacing:1px; }
+.intro-box h1 { color:#1e3a8a; margin:12px 0 4px; font-size:26px; }
+.intro-sub { color:#666; margin-bottom:20px; font-size:14px; }
+.intro-details { margin:16px 0; padding:12px; background:#f1f5f9; border-left:4px solid #d97706; border-radius:6px; }
+.intro-details h3 { color:#1e3a8a; font-size:15px; margin-bottom:8px; }
+.intro-details ol { margin-left:20px; color:#333; font-size:14px; line-height:1.8; }
+.intro-details select { padding:8px; border:1px solid #ccc; border-radius:6px; font-size:14px; width:100%; max-width:250px; }
+.intro-details label { display:inline-block; margin-right:20px; font-size:14px; cursor:pointer; }
+.intro-info { background:#fef3c7; padding:10px; border-radius:6px; text-align:center; font-size:13px; color:#92400e; margin:16px 0; }
+.start-btn { width:100%; background:#1e3a8a; color:#fff; border:none; padding:14px; font-size:17px; font-weight:700; border-radius:8px; cursor:pointer; transition:0.2s; }
+.start-btn:hover { background:#d97706; }
+
+/* QUIZ */
+.quiz-header { display:flex; justify-content:space-between; align-items:center; background:#1e3a8a; color:#fff; padding:14px 20px; border-radius:10px 10px 0 0; }
+.quiz-title { font-weight:700; font-size:15px; }
+.quiz-progress { background:#d97706; padding:5px 12px; border-radius:20px; font-size:13px; font-weight:600; }
+.quiz-body { background:#fff; padding:25px; border:1px solid #ddd; border-top:none; }
+.question-text { font-size:17px; color:#111; margin-bottom:20px; line-height: 2.6; font-weight:600; overflow-x: auto; }
+.options-box { display:flex; flex-direction:column; gap:12px; }
+.option { background:#f8fafc; border:2px solid #cbd5e1; padding:12px 16px; border-radius:8px; cursor:pointer; font-size:15px; line-height: 2.1; transition:0.15s; overflow-x: auto; }
+.option:hover { border-color:#1e3a8a; background:#eff6ff; }
+.option.selected { background:#dbeafe; border-color:#1e3a8a; font-weight:600; }
+.quiz-footer { display:flex; gap:10px; margin-top:0; padding:16px 20px; background:#f1f5f9; border:1px solid #ddd; border-top:none; border-radius:0 0 10px 10px; }
+.nav-btn { flex:1; padding:11px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; background:#64748b; color:#fff; }
+.nav-btn.next { background:#1e3a8a; }
+.nav-btn.submit { background:#16a34a; }
+.nav-btn:disabled { opacity:0.4; cursor:not-allowed; }
+
+/* RESULT */
+.result-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:25px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.result-box h1 { color:#1e3a8a; text-align:center; margin-bottom:20px; }
+.score-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.score-card { background:#f1f5f9; border-radius:10px; padding:16px; text-align:center; border:1px solid #cbd5e1; }
+.score-label { font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase; }
+.score-value { font-size:22px; font-weight:800; color:#1e3a8a; margin-top:6px; }
+.solutions-title { color:#1e3a8a; border-bottom:2px solid #d97706; padding-bottom:8px; margin-bottom:16px; }
+.solutions-box { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
+.sol-item { border:1px solid #e2e8f0; border-radius:8px; padding:14px; background:#fafafa; }
+.sol-q { font-weight:600; margin-bottom:8px; color:#111; font-size:14px; line-height: 2.2; }
+.sol-ans { font-size:14px; margin:4px 0; line-height: 1.6; }
+.sol-ans.correct { color:#16a34a; font-weight:600; }
+.sol-ans.wrong { color:#dc2626; font-weight:600; }
+.sol-tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; color:#fff; margin-left:6px; }
+.tag-correct { background:#16a34a; }
+.tag-wrong { background:#dc2626; }
+.sol-exp { color:#475569; font-size:13px; margin-top:8px; font-style:italic; background:#f1f5f9; padding:8px; border-radius:4px; line-height: 2.1; }
+
+/* ===== MATH FIX: global reset / bold / line-height MathJax ko todte the ===== */
+mjx-container, mjx-container * { box-sizing: content-box !important; }
+mjx-container { font-weight: 400 !important; font-style: normal; line-height: 0 !important; letter-spacing: normal; word-spacing: normal; text-indent: 0; margin: 0 2px !important; vertical-align: middle; }
+mjx-container svg { display: inline-block; overflow: visible; max-width: none; }
+.question-text, .option, .sol-q, .sol-exp { overflow-y: hidden; }
+@media(max-width:600px){ .score-cards{grid-template-columns:repeat(2,1fr);} .quiz-title {font-size:13px;} }
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO PAGE ===== -->
+<div id="introPage" class="page">
+  <div class="intro-box">
+    <div class="intro-badge">📘 CBT QUIZ</div>
+    <h1>Complex Number</h1>
+    <p class="intro-sub">Chapter - Argument &amp; Polar Form, Square Root &amp; Cube Roots of Unity</p>
+
+    <div class="intro-details">
+      <h3>Topics Covered:</h3>
+      <ol>
+        <li>Argument &amp; Polar Form (कोणांक और ध्रुवीय रूप)</li>
+        <li>Square Root of Complex Numbers (सम्मिश्र संख्या का वर्गमूल)</li>
+        <li>Cube Roots of Unity - \(\omega\) (इकाई के घनमूल)</li>
+      </ol>
+    </div>
+
+    <div class="intro-details">
+      <h3>Quiz Sets:</h3>
+      <select id="setSelect">
+        <option value="set1">Set Quiz 01</option>
+        <option value="set2">Set Quiz 02</option>
+        <option value="set3">Set Quiz 03</option>
+      </select>
+    </div>
+
+    <div class="intro-details">
+      <h3>Select Language:</h3>
+      <label><input type="radio" name="lang" value="en" checked> English</label>
+      <label><input type="radio" name="lang" value="hi"> हिंदी</label>
+    </div>
+
+    <div class="intro-info">
+      <p>⏱️ 10 Questions &nbsp;|&nbsp; ✅ 1 Mark Each &nbsp;|&nbsp; ❌ No Negative Marking</p>
+    </div>
+
+    <button id="startBtn" class="start-btn">🚀 Start Quiz</button>
+  </div>
+</div>
+
+<!-- ===== QUIZ PAGE ===== -->
+<div id="quizPage" class="page" style="display:none;">
+  <div class="quiz-header">
+    <div class="quiz-title">Complex Number Quiz</div>
+    <div class="quiz-progress">Question <span id="qNum">1</span>/10</div>
+  </div>
+  <div class="quiz-body">
+    <div id="questionText" class="question-text"></div>
+    <div id="optionsBox" class="options-box"></div>
+  </div>
+  <div class="quiz-footer">
+    <button id="prevBtn" class="nav-btn">◀ Previous</button>
+    <button id="nextBtn" class="nav-btn next">Next ▶</button>
+    <button id="submitBtn" class="nav-btn submit" style="display:none;">✔ Submit Quiz</button>
+  </div>
+</div>
+
+<!-- ===== RESULT PAGE ===== -->
+<div id="resultPage" class="page" style="display:none;">
+  <div class="result-box">
+    <h1>📊 Quiz Analysis</h1>
+    <div class="score-cards">
+      <div class="score-card">
+        <div class="score-label">Score</div>
+        <div class="score-value" id="scoreValue">0/10</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Accuracy</div>
+        <div class="score-value" id="accuracyValue">0%</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Correct</div>
+        <div class="score-value" id="correctValue">0</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Wrong</div>
+        <div class="score-value" id="wrongValue">0</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin: 18px 0;">
+      <a id="google-form-link" href="#" target="_blank" style="text-decoration:none;">
+        <button style="background:#d97706; color:white; padding:12px 24px; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+          📤 Send My Score to Teacher
+        </button>
+      </a>
+    </div>
+
+    <h2 class="solutions-title">📝 Solutions (Ultra Short Method)</h2>
+    <div id="solutionsBox" class="solutions-box"></div>
+    <button id="restartBtn" class="start-btn">🔄 Restart Quiz</button>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+const QUIZ_DATA = {
+  set1: [
+    {
+      q: {
+        en: "If \\( \\displaystyle \\arg(z) = \\theta \\), then \\( \\displaystyle \\arg(\\overline{z}) = ? \\)",
+        hi: "यदि \\( \\displaystyle \\arg(z) = \\theta \\), तो \\( \\displaystyle \\arg(\\overline{z}) = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle -\\theta \\)", "\\( \\displaystyle \\theta \\)", "\\( \\displaystyle \\pi - \\theta \\)", "\\( \\displaystyle \\pi + \\theta \\)"],
+        hi: ["\\( \\displaystyle -\\theta \\)", "\\( \\displaystyle \\theta \\)", "\\( \\displaystyle \\pi - \\theta \\)", "\\( \\displaystyle \\pi + \\theta \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "Conjugate \\( \\overline{z} \\) reflects \\( z \\) across the real axis, so \\( \\displaystyle \\arg(\\overline{z}) = -\\arg(z) = -\\theta \\).",
+        hi: "संयुग्मी \\( \\overline{z} \\) वास्तविक अक्ष पर परावर्तन देता है, अतः \\( \\displaystyle \\arg(\\overline{z}) = -\\arg(z) = -\\theta \\)।"
+      }
+    },
+    {
+      q: {
+        en: "If \\( \\displaystyle z = 1 + i \\) and \\( \\displaystyle z_1 = \\dfrac{1 + i\\overline{z}}{\\overline{z}(1 - z) + \\dfrac{1}{z}} \\), then \\( \\displaystyle \\dfrac{12}{\\pi}\\arg(z_1) \\) is equal to:",
+        hi: "यदि \\( \\displaystyle z = 1 + i \\) और \\( \\displaystyle z_1 = \\dfrac{1 + i\\overline{z}}{\\overline{z}(1 - z) + \\dfrac{1}{z}} \\), तो \\( \\displaystyle \\dfrac{12}{\\pi}\\arg(z_1) \\) किसके बराबर है?"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 6 \\)", "\\( \\displaystyle 9 \\)", "\\( \\displaystyle 3 \\)", "\\( \\displaystyle 12 \\)"],
+        hi: ["\\( \\displaystyle 6 \\)", "\\( \\displaystyle 9 \\)", "\\( \\displaystyle 3 \\)", "\\( \\displaystyle 12 \\)"]
+      },
+      ans: 1,
+      sol: {
+        en: "\\( \\displaystyle \\overline{z} = 1 - i \\). Num \\( \\displaystyle = 1 + i(1-i) = 2 + i \\), Den \\( \\displaystyle = (1-i)(-i) + \\dfrac{1-i}{2} = \\dfrac{-1-3i}{2} \\). So \\( \\displaystyle z_1 = -1 + i \\), \\( \\displaystyle \\arg(z_1) = \\dfrac{3\\pi}{4} \\) & answer \\( \\displaystyle = 9 \\).",
+        hi: "\\( \\displaystyle \\overline{z} = 1 - i \\). अंश \\( \\displaystyle = 2 + i \\), हर \\( \\displaystyle = \\dfrac{-1-3i}{2} \\). अतः \\( \\displaystyle z_1 = -1 + i \\), \\( \\displaystyle \\arg(z_1) = \\dfrac{3\\pi}{4} \\) और मान \\( \\displaystyle = 9 \\)।"
+      }
+    },
+    {
+      q: {
+        en: "If \\( \\displaystyle |z| = 4 \\) and \\( \\displaystyle \\arg(z) = \\dfrac{5\\pi}{6} \\), then \\( \\displaystyle z = ? \\)",
+        hi: "यदि \\( \\displaystyle |z| = 4 \\) और \\( \\displaystyle \\arg(z) = \\dfrac{5\\pi}{6} \\), तो \\( \\displaystyle z = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle -2\\sqrt{3} + 2i \\)", "\\( \\displaystyle 2\\sqrt{3} + 2i \\)", "\\( \\displaystyle -2\\sqrt{3} - 2i \\)", "\\( \\displaystyle 2 - 2\\sqrt{3}i \\)"],
+        hi: ["\\( \\displaystyle -2\\sqrt{3} + 2i \\)", "\\( \\displaystyle 2\\sqrt{3} + 2i \\)", "\\( \\displaystyle -2\\sqrt{3} - 2i \\)", "\\( \\displaystyle 2 - 2\\sqrt{3}i \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle z = 4\\left(\\cos\\dfrac{5\\pi}{6} + i\\sin\\dfrac{5\\pi}{6}\\right) = 4\\left(-\\dfrac{\\sqrt{3}}{2} + \\dfrac{i}{2}\\right) = -2\\sqrt{3} + 2i \\).",
+        hi: "\\( \\displaystyle z = 4\\left(\\cos\\dfrac{5\\pi}{6} + i\\sin\\dfrac{5\\pi}{6}\\right) = -2\\sqrt{3} + 2i \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle \\sqrt{-i} \\) (or \\( \\displaystyle i^{-1/2} \\)).",
+        hi: "\\( \\displaystyle \\sqrt{-i} \\) (या \\( \\displaystyle i^{-1/2} \\)) का मान ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pm\\dfrac{1 - i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm\\dfrac{1 + i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm(1 - i) \\)", "\\( \\displaystyle \\pm\\dfrac{1 - i}{2} \\)"],
+        hi: ["\\( \\displaystyle \\pm\\dfrac{1 - i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm\\dfrac{1 + i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm(1 - i) \\)", "\\( \\displaystyle \\pm\\dfrac{1 - i}{2} \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle |-i| = 1 \\). Real \\( \\displaystyle = \\sqrt{\\dfrac{1+0}{2}} = \\dfrac{1}{\\sqrt{2}} \\), Imag \\( \\displaystyle = -\\sqrt{\\dfrac{1-0}{2}} = -\\dfrac{1}{\\sqrt{2}} \\) \\( \\displaystyle \\Rightarrow \\pm\\dfrac{1 - i}{\\sqrt{2}} \\).",
+        hi: "\\( \\displaystyle |-i| = 1 \\). वास्तविक \\( \\displaystyle = \\dfrac{1}{\\sqrt{2}} \\), काल्पनिक \\( \\displaystyle = -\\dfrac{1}{\\sqrt{2}} \\) \\( \\displaystyle \\Rightarrow \\pm\\dfrac{1 - i}{\\sqrt{2}} \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the square root of \\( \\displaystyle -\\sqrt{-1} \\) (i.e., \\( \\displaystyle -i \\)).",
+        hi: "\\( \\displaystyle -\\sqrt{-1} \\) (अर्थात \\( \\displaystyle -i \\)) का वर्गमूल (Square root) ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pm\\dfrac{1 + i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm\\dfrac{1 - i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm\\dfrac{\\sqrt{3} - i}{2} \\)", "\\( \\displaystyle \\pm(1 + i) \\)"],
+        hi: ["\\( \\displaystyle \\pm\\dfrac{1 + i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm\\dfrac{1 - i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm\\dfrac{\\sqrt{3} - i}{2} \\)", "\\( \\displaystyle \\pm(1 + i) \\)"]
+      },
+      ans: 1,
+      sol: {
+        en: "\\( \\displaystyle -\\sqrt{-1} = -i \\), whose square roots are \\( \\displaystyle \\pm\\dfrac{1 - i}{\\sqrt{2}} \\).",
+        hi: "\\( \\displaystyle -\\sqrt{-1} = -i \\), जिसका वर्गमूल \\( \\displaystyle \\pm\\dfrac{1 - i}{\\sqrt{2}} \\) है।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle \\sqrt{8 + 6i} + \\sqrt{8 - 6i} \\).",
+        hi: "\\( \\displaystyle \\sqrt{8 + 6i} + \\sqrt{8 - 6i} = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 6 \\)", "\\( \\displaystyle 2i \\)", "\\( \\displaystyle 6i \\)", "\\( \\displaystyle 2 \\)"],
+        hi: ["\\( \\displaystyle 6 \\)", "\\( \\displaystyle 2i \\)", "\\( \\displaystyle 6i \\)", "\\( \\displaystyle 2 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle \\sqrt{8 + 6i} = \\pm(3 + i) \\) and \\( \\displaystyle \\sqrt{8 - 6i} = \\pm(3 - i) \\). Sum \\( \\displaystyle = (3 + i) + (3 - i) = 6 \\).",
+        hi: "\\( \\displaystyle \\sqrt{8 + 6i} = \\pm(3 + i) \\) और \\( \\displaystyle \\sqrt{8 - 6i} = \\pm(3 - i) \\). योग \\( \\displaystyle = 6 \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the square root of \\( \\displaystyle 2a + 2\\sqrt{a^2 + b^2} \\).",
+        hi: "\\( \\displaystyle 2a + 2\\sqrt{a^2 + b^2} \\) का वर्गमूल (Square root) ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pm\\sqrt{2\\left(a + \\sqrt{a^2 + b^2}\\right)} \\)", "\\( \\displaystyle \\pm\\left(a + \\sqrt{a^2 + b^2}\\right) \\)", "\\( \\displaystyle \\pm\\sqrt{a + b} \\)", "\\( \\displaystyle \\pm 2\\sqrt{a^2 + b^2} \\)"],
+        hi: ["\\( \\displaystyle \\pm\\sqrt{2\\left(a + \\sqrt{a^2 + b^2}\\right)} \\)", "\\( \\displaystyle \\pm\\left(a + \\sqrt{a^2 + b^2}\\right) \\)", "\\( \\displaystyle \\pm\\sqrt{a + b} \\)", "\\( \\displaystyle \\pm 2\\sqrt{a^2 + b^2} \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "Since \\( \\displaystyle \\sqrt{a^2 + b^2} > |a| \\), expression is positive; square root is \\( \\displaystyle \\pm\\sqrt{2\\left(a + \\sqrt{a^2 + b^2}\\right)} \\).",
+        hi: "चूँकि \\( \\displaystyle \\sqrt{a^2 + b^2} > |a| \\), व्यंजक धनात्मक है; वर्गमूल \\( \\displaystyle \\pm\\sqrt{2\\left(a + \\sqrt{a^2 + b^2}\\right)} \\) होगा।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle \\sqrt{12 + 5i} + \\sqrt{12 - 5i} \\).",
+        hi: "\\( \\displaystyle \\sqrt{12 + 5i} + \\sqrt{12 - 5i} = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 5\\sqrt{2} \\)", "\\( \\displaystyle \\sqrt{2}i \\)", "\\( \\displaystyle 10 \\)", "\\( \\displaystyle 5 \\)"],
+        hi: ["\\( \\displaystyle 5\\sqrt{2} \\)", "\\( \\displaystyle \\sqrt{2}i \\)", "\\( \\displaystyle 10 \\)", "\\( \\displaystyle 5 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle |12 + 5i| = 13 \\). \\( \\displaystyle \\sqrt{12 \\pm 5i} = \\pm\\dfrac{5 \\pm i}{\\sqrt{2}} \\). Adding gives \\( \\displaystyle \\dfrac{10}{\\sqrt{2}} = 5\\sqrt{2} \\).",
+        hi: "\\( \\displaystyle |12 + 5i| = 13 \\). \\( \\displaystyle \\sqrt{12 \\pm 5i} = \\pm\\dfrac{5 \\pm i}{\\sqrt{2}} \\). जोड़ने पर \\( \\displaystyle 5\\sqrt{2} \\)।"
+      }
+    },
+    {
+      q: {
+        en: "What can be the imaginary part of \\( \\displaystyle (3 + 2\\sqrt{-54})^{1/2} - (3 - 2\\sqrt{-54})^{1/2} \\)?",
+        hi: "\\( \\displaystyle (3 + 2\\sqrt{-54})^{1/2} - (3 - 2\\sqrt{-54})^{1/2} \\) का काल्पनिक भाग (Imaginary part) क्या हो सकता है?"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pm 2\\sqrt{6} \\)", "\\( \\displaystyle 0 \\)", "\\( \\displaystyle \\pm 3\\sqrt{6} \\)", "\\( \\displaystyle \\pm 6 \\)"],
+        hi: ["\\( \\displaystyle \\pm 2\\sqrt{6} \\)", "\\( \\displaystyle 0 \\)", "\\( \\displaystyle \\pm 3\\sqrt{6} \\)", "\\( \\displaystyle \\pm 6 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle 2\\sqrt{-54} = 6\\sqrt{6}i \\), modulus \\( \\displaystyle = 15 \\). Roots are \\( \\displaystyle \\pm(3 + \\sqrt{6}i) \\) and \\( \\displaystyle \\pm(3 - \\sqrt{6}i) \\). Imaginary part of difference is \\( \\displaystyle \\pm 2\\sqrt{6} \\).",
+        hi: "\\( \\displaystyle 2\\sqrt{-54} = 6\\sqrt{6}i \\), मापांक \\( \\displaystyle = 15 \\). वर्गमूल \\( \\displaystyle \\pm(3 \\pm \\sqrt{6}i) \\) हैं। अंतर का काल्पनिक भाग \\( \\displaystyle \\pm 2\\sqrt{6} \\) है।"
+      }
+    },
+    {
+      q: {
+        en: "Find the values of \\( \\displaystyle \\omega^{14}, \\; \\omega^{82}, \\; \\omega^{112}, \\; \\omega^{63} \\) respectively (where \\( \\omega \\) is a cube root of unity).",
+        hi: "निम्नलिखित के मान क्रमशः ज्ञात कीजिए: \\( \\displaystyle \\omega^{14}, \\; \\omega^{82}, \\; \\omega^{112}, \\; \\omega^{63} \\) (जहाँ \\( \\omega \\) इकाई का घनमूल है)।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\omega^2, \\; \\omega, \\; \\omega, \\; 1 \\)", "\\( \\displaystyle \\omega, \\; \\omega^2, \\; \\omega, \\; 1 \\)", "\\( \\displaystyle \\omega^2, \\; \\omega^2, \\; \\omega, \\; \\omega \\)", "\\( \\displaystyle 1, \\; \\omega, \\; \\omega^2, \\; 1 \\)"],
+        hi: ["\\( \\displaystyle \\omega^2, \\; \\omega, \\; \\omega, \\; 1 \\)", "\\( \\displaystyle \\omega, \\; \\omega^2, \\; \\omega, \\; 1 \\)", "\\( \\displaystyle \\omega^2, \\; \\omega^2, \\; \\omega, \\; \\omega \\)", "\\( \\displaystyle 1, \\; \\omega, \\; \\omega^2, \\; 1 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "Using \\( \\displaystyle \\omega^3 = 1 \\): \\( \\displaystyle \\omega^{14} = \\omega^2 \\), \\( \\displaystyle \\omega^{82} = \\omega \\), \\( \\displaystyle \\omega^{112} = \\omega \\), \\( \\displaystyle \\omega^{63} = 1 \\).",
+        hi: "\\( \\displaystyle \\omega^3 = 1 \\) से: \\( \\displaystyle \\omega^{14} = \\omega^2 \\), \\( \\displaystyle \\omega^{82} = \\omega \\), \\( \\displaystyle \\omega^{112} = \\omega \\), \\( \\displaystyle \\omega^{63} = 1 \\)।"
+      }
+    }
+  ],
+  set2: [
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle \\sum_{n=3}^{18} \\omega^{2n+1} \\).",
+        hi: "\\( \\displaystyle \\sum_{n=3}^{18} \\omega^{2n+1} = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\omega \\)", "\\( \\displaystyle \\omega^2 \\)", "\\( \\displaystyle 0 \\)", "\\( \\displaystyle 1 \\)"],
+        hi: ["\\( \\displaystyle \\omega \\)", "\\( \\displaystyle \\omega^2 \\)", "\\( \\displaystyle 0 \\)", "\\( \\displaystyle 1 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "16 terms in G.P. with common ratio \\( \\displaystyle \\omega^2 \\). Sum of 15 terms is 0; 16th term (\\(n=18\\)) is \\( \\displaystyle \\omega^{37} = \\omega \\).",
+        hi: "कुल 16 पद हैं। 15 पदों का योग 0 होगा, और 16वाँ पद (\\(n=18\\)) \\( \\displaystyle \\omega^{37} = \\omega \\) है।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle \\omega^4 + \\omega^5 + \\omega^6 + \\dots + \\omega^{51} \\).",
+        hi: "\\( \\displaystyle \\omega^4 + \\omega^5 + \\omega^6 + \\dots + \\omega^{51} \\) का मान ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 0 \\)", "\\( \\displaystyle 1 \\)", "\\( \\displaystyle \\omega \\)", "\\( \\displaystyle \\omega^2 \\)"],
+        hi: ["\\( \\displaystyle 0 \\)", "\\( \\displaystyle 1 \\)", "\\( \\displaystyle \\omega \\)", "\\( \\displaystyle \\omega^2 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "Total terms \\( \\displaystyle = 51 - 4 + 1 = 48 \\) (multiple of 3). Since \\( \\displaystyle 1 + \\omega + \\omega^2 = 0 \\), sum \\( \\displaystyle = 0 \\).",
+        hi: "कुल पद \\( \\displaystyle = 48 \\) (3 का गुणज)। चूँकि \\( \\displaystyle 1 + \\omega + \\omega^2 = 0 \\), अतः योग \\( \\displaystyle = 0 \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle (1 - \\omega + \\omega^2)(1 - \\omega^2 + \\omega^4)(1 - \\omega^4 + \\omega^8) \\dots \\) up to \\( \\displaystyle 2n \\) terms.",
+        hi: "\\( \\displaystyle (1 - \\omega + \\omega^2)(1 - \\omega^2 + \\omega^4)(1 - \\omega^4 + \\omega^8) \\dots \\) \\( \\displaystyle 2n \\) पदों तक का मान ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 2^{2n} \\)", "\\( \\displaystyle 2^n \\)", "\\( \\displaystyle 1 \\)", "\\( \\displaystyle -2^{2n} \\)"],
+        hi: ["\\( \\displaystyle 2^{2n} \\)", "\\( \\displaystyle 2^n \\)", "\\( \\displaystyle 1 \\)", "\\( \\displaystyle -2^{2n} \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle (-2\\omega)(-2\\omega^2) = 4\\omega^3 = 4 \\). For \\( \\displaystyle 2n \\) terms (\\(n\\) pairs), value \\( \\displaystyle = 4^n = 2^{2n} \\).",
+        hi: "\\( \\displaystyle (-2\\omega)(-2\\omega^2) = 4\\omega^3 = 4 \\). \\( \\displaystyle 2n \\) पदों (\\(n\\) जोड़ों) के लिए मान \\( \\displaystyle = 4^n = 2^{2n} \\)।"
+      }
+    },
+    {
+      q: {
+        en: "If \\( \\displaystyle \\arg(z) < 0 \\), then \\( \\displaystyle \\arg(-z) - \\arg(z) = ? \\)",
+        hi: "यदि \\( \\displaystyle \\arg(z) < 0 \\), तो \\( \\displaystyle \\arg(-z) - \\arg(z) = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pi \\)", "\\( \\displaystyle -\\pi \\)", "\\( \\displaystyle \\dfrac{\\pi}{2} \\)", "\\( \\displaystyle 0 \\)"],
+        hi: ["\\( \\displaystyle \\pi \\)", "\\( \\displaystyle -\\pi \\)", "\\( \\displaystyle \\dfrac{\\pi}{2} \\)", "\\( \\displaystyle 0 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "When \\( \\displaystyle \\arg(z) \\in (-\\pi, 0) \\), \\( \\displaystyle -z \\) lies in the upper half-plane so \\( \\displaystyle \\arg(-z) = \\arg(z) + \\pi \\), hence difference \\( \\displaystyle = \\pi \\).",
+        hi: "जब \\( \\displaystyle \\arg(z) \\in (-\\pi, 0) \\), तब \\( \\displaystyle \\arg(-z) = \\arg(z) + \\pi \\), अतः अंतर \\( \\displaystyle = \\pi \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Express \\( \\displaystyle z = -1 + i\\sqrt{3} \\) in polar form.",
+        hi: "\\( \\displaystyle z = -1 + i\\sqrt{3} \\) को ध्रुवीय रूप (Polar form) में व्यक्त कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 2\\left(\\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}\\right) \\)", "\\( \\displaystyle 2\\left(\\cos\\dfrac{\\pi}{3} + i\\sin\\dfrac{\\pi}{3}\\right) \\)", "\\( \\displaystyle 2\\left(\\cos\\dfrac{5\\pi}{6} + i\\sin\\dfrac{5\\pi}{6}\\right) \\)", "\\( \\displaystyle 2\\left(\\cos\\dfrac{-2\\pi}{3} + i\\sin\\dfrac{-2\\pi}{3}\\right) \\)"],
+        hi: ["\\( \\displaystyle 2\\left(\\cos\\dfrac{2\\pi}{3} + i\\sin\\dfrac{2\\pi}{3}\\right) \\)", "\\( \\displaystyle 2\\left(\\cos\\dfrac{\\pi}{3} + i\\sin\\dfrac{\\pi}{3}\\right) \\)", "\\( \\displaystyle 2\\left(\\cos\\dfrac{5\\pi}{6} + i\\sin\\dfrac{5\\pi}{6}\\right) \\)", "\\( \\displaystyle 2\\left(\\cos\\dfrac{-2\\pi}{3} + i\\sin\\dfrac{-2\\pi}{3}\\right) \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle r = \\sqrt{1 + 3} = 2 \\), 2nd quadrant \\( \\displaystyle \\theta = \\pi - \\dfrac{\\pi}{3} = \\dfrac{2\\pi}{3} \\).",
+        hi: "\\( \\displaystyle r = 2 \\), द्वितीय चतुर्थांश \\( \\displaystyle \\theta = \\pi - \\dfrac{\\pi}{3} = \\dfrac{2\\pi}{3} \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the square root of \\( \\displaystyle 7 - 24i \\).",
+        hi: "\\( \\displaystyle 7 - 24i \\) का वर्गमूल ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pm(4 - 3i) \\)", "\\( \\displaystyle \\pm(3 - 4i) \\)", "\\( \\displaystyle \\pm(4 + 3i) \\)", "\\( \\displaystyle \\pm(3 + 4i) \\)"],
+        hi: ["\\( \\displaystyle \\pm(4 - 3i) \\)", "\\( \\displaystyle \\pm(3 - 4i) \\)", "\\( \\displaystyle \\pm(4 + 3i) \\)", "\\( \\displaystyle \\pm(3 + 4i) \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle |z| = 25 \\). Real \\( \\displaystyle = \\sqrt{\\dfrac{25+7}{2}} = 4 \\), Imag \\( \\displaystyle = -\\sqrt{\\dfrac{25-7}{2}} = -3 \\) \\( \\displaystyle \\Rightarrow \\pm(4 - 3i) \\).",
+        hi: "\\( \\displaystyle |z| = 25 \\). वास्तविक \\( \\displaystyle = 4 \\), काल्पनिक \\( \\displaystyle = -3 \\) \\( \\displaystyle \\Rightarrow \\pm(4 - 3i) \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the square root of \\( \\displaystyle -15 - 8i \\).",
+        hi: "\\( \\displaystyle -15 - 8i \\) का वर्गमूल ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pm(1 - 4i) \\)", "\\( \\displaystyle \\pm(4 - i) \\)", "\\( \\displaystyle \\pm(1 + 4i) \\)", "\\( \\displaystyle \\pm(4 + i) \\)"],
+        hi: ["\\( \\displaystyle \\pm(1 - 4i) \\)", "\\( \\displaystyle \\pm(4 - i) \\)", "\\( \\displaystyle \\pm(1 + 4i) \\)", "\\( \\displaystyle \\pm(4 + i) \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle |z| = 17 \\). Real \\( \\displaystyle = \\sqrt{\\dfrac{17-15}{2}} = 1 \\), Imag \\( \\displaystyle = -\\sqrt{\\dfrac{17+15}{2}} = -4 \\) \\( \\displaystyle \\Rightarrow \\pm(1 - 4i) \\).",
+        hi: "\\( \\displaystyle |z| = 17 \\). वास्तविक \\( \\displaystyle = 1 \\), काल्पनिक \\( \\displaystyle = -4 \\) \\( \\displaystyle \\Rightarrow \\pm(1 - 4i) \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle (1 + \\omega - \\omega^2)^7 \\).",
+        hi: "\\( \\displaystyle (1 + \\omega - \\omega^2)^7 \\) का मान ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle -128\\omega^2 \\)", "\\( \\displaystyle 128\\omega^2 \\)", "\\( \\displaystyle -128\\omega \\)", "\\( \\displaystyle 128\\omega \\)"],
+        hi: ["\\( \\displaystyle -128\\omega^2 \\)", "\\( \\displaystyle 128\\omega^2 \\)", "\\( \\displaystyle -128\\omega \\)", "\\( \\displaystyle 128\\omega \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle (1 + \\omega - \\omega^2)^7 = (-2\\omega^2)^7 = -128\\omega^{14} = -128\\omega^2 \\).",
+        hi: "\\( \\displaystyle (1 + \\omega - \\omega^2)^7 = (-2\\omega^2)^7 = -128\\omega^{14} = -128\\omega^2 \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle \\dfrac{a + b\\omega + c\\omega^2}{b + c\\omega + a\\omega^2} \\).",
+        hi: "\\( \\displaystyle \\dfrac{a + b\\omega + c\\omega^2}{b + c\\omega + a\\omega^2} \\) का मान ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\omega \\)", "\\( \\displaystyle \\omega^2 \\)", "\\( \\displaystyle 1 \\)", "\\( \\displaystyle 0 \\)"],
+        hi: ["\\( \\displaystyle \\omega \\)", "\\( \\displaystyle \\omega^2 \\)", "\\( \\displaystyle 1 \\)", "\\( \\displaystyle 0 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "Multiply numerator and denominator by \\( \\omega^2 \\): \\( \\displaystyle \\dfrac{\\omega(a + b\\omega + c\\omega^2)}{b\\omega + c\\omega^2 + a\\omega^3} = \\omega \\).",
+        hi: "अंश और हर को \\( \\omega^2 \\) से गुणा करने पर मान \\( \\displaystyle \\omega \\) प्राप्त होता है।"
+      }
+    },
+    {
+      q: {
+        en: "Find the argument of \\( \\displaystyle z = \\dfrac{1 + i\\sqrt{3}}{1 - i\\sqrt{3}} \\).",
+        hi: "\\( \\displaystyle z = \\dfrac{1 + i\\sqrt{3}}{1 - i\\sqrt{3}} \\) का कोणांक ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\dfrac{2\\pi}{3} \\)", "\\( \\displaystyle -\\dfrac{2\\pi}{3} \\)", "\\( \\displaystyle \\dfrac{\\pi}{3} \\)", "\\( \\displaystyle \\pi \\)"],
+        hi: ["\\( \\displaystyle \\dfrac{2\\pi}{3} \\)", "\\( \\displaystyle -\\dfrac{2\\pi}{3} \\)", "\\( \\displaystyle \\dfrac{\\pi}{3} \\)", "\\( \\displaystyle \\pi \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle \\arg(1 + i\\sqrt{3}) - \\arg(1 - i\\sqrt{3}) = \\dfrac{\\pi}{3} - \\left(-\\dfrac{\\pi}{3}\\right) = \\dfrac{2\\pi}{3} \\).",
+        hi: "\\( \\displaystyle \\arg(1 + i\\sqrt{3}) - \\arg(1 - i\\sqrt{3}) = \\dfrac{\\pi}{3} - \\left(-\\dfrac{\\pi}{3}\\right) = \\dfrac{2\\pi}{3} \\)।"
+      }
+    }
+  ],
+  set3: [
+    {
+      q: {
+        en: "If \\( \\displaystyle \\arg(z_1) = \\dfrac{\\pi}{3} \\) and \\( \\displaystyle \\arg(z_2) = \\dfrac{\\pi}{4} \\), then \\( \\displaystyle \\arg(z_1 \\cdot \\overline{z_2}) = ? \\)",
+        hi: "यदि \\( \\displaystyle \\arg(z_1) = \\dfrac{\\pi}{3} \\) और \\( \\displaystyle \\arg(z_2) = \\dfrac{\\pi}{4} \\), तो \\( \\displaystyle \\arg(z_1 \\cdot \\overline{z_2}) = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\dfrac{\\pi}{12} \\)", "\\( \\displaystyle \\dfrac{7\\pi}{12} \\)", "\\( \\displaystyle -\\dfrac{\\pi}{12} \\)", "\\( \\displaystyle \\dfrac{\\pi}{6} \\)"],
+        hi: ["\\( \\displaystyle \\dfrac{\\pi}{12} \\)", "\\( \\displaystyle \\dfrac{7\\pi}{12} \\)", "\\( \\displaystyle -\\dfrac{\\pi}{12} \\)", "\\( \\displaystyle \\dfrac{\\pi}{6} \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle \\arg(z_1 \\cdot \\overline{z_2}) = \\arg(z_1) + \\arg(\\overline{z_2}) = \\dfrac{\\pi}{3} - \\dfrac{\\pi}{4} = \\dfrac{\\pi}{12} \\).",
+        hi: "\\( \\displaystyle \\arg(z_1 \\cdot \\overline{z_2}) = \\arg(z_1) - \\arg(z_2) = \\dfrac{\\pi}{3} - \\dfrac{\\pi}{4} = \\dfrac{\\pi}{12} \\)।"
+      }
+    },
+    {
+      q: {
+        en: "What is the polar form of \\( \\displaystyle z = -2 - 2i \\)?",
+        hi: "\\( \\displaystyle z = -2 - 2i \\) का ध्रुवीय रूप (Polar form) क्या है?"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 2\\sqrt{2}\\left(\\cos\\left(-\\dfrac{3\\pi}{4}\\right) + i\\sin\\left(-\\dfrac{3\\pi}{4}\\right)\\right) \\)", "\\( \\displaystyle 2\\sqrt{2}\\left(\\cos\\dfrac{3\\pi}{4} + i\\sin\\dfrac{3\\pi}{4}\\right) \\)", "\\( \\displaystyle 2\\left(\\cos\\dfrac{\\pi}{4} + i\\sin\\dfrac{\\pi}{4}\\right) \\)", "\\( \\displaystyle 2\\sqrt{2}\\left(\\cos\\left(-\\dfrac{\\pi}{4}\\right) + i\\sin\\left(-\\dfrac{\\pi}{4}\\right)\\right) \\)"],
+        hi: ["\\( \\displaystyle 2\\sqrt{2}\\left(\\cos\\left(-\\dfrac{3\\pi}{4}\\right) + i\\sin\\left(-\\dfrac{3\\pi}{4}\\right)\\right) \\)", "\\( \\displaystyle 2\\sqrt{2}\\left(\\cos\\dfrac{3\\pi}{4} + i\\sin\\dfrac{3\\pi}{4}\\right) \\)", "\\( \\displaystyle 2\\left(\\cos\\dfrac{\\pi}{4} + i\\sin\\dfrac{\\pi}{4}\\right) \\)", "\\( \\displaystyle 2\\sqrt{2}\\left(\\cos\\left(-\\dfrac{\\pi}{4}\\right) + i\\sin\\left(-\\dfrac{\\pi}{4}\\right)\\right) \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle |z| = \\sqrt{4 + 4} = 2\\sqrt{2} \\). 3rd quadrant: \\( \\displaystyle \\theta = -\\pi + \\dfrac{\\pi}{4} = -\\dfrac{3\\pi}{4} \\).",
+        hi: "\\( \\displaystyle |z| = 2\\sqrt{2} \\). तृतीय चतुर्थांश: \\( \\displaystyle \\theta = -\\pi + \\dfrac{\\pi}{4} = -\\dfrac{3\\pi}{4} \\)।"
+      }
+    },
+    {
+      q: {
+        en: "If \\( \\displaystyle z = \\dfrac{1 - i}{1 + i} \\), then \\( \\displaystyle \\arg(z) = ? \\)",
+        hi: "यदि \\( \\displaystyle z = \\dfrac{1 - i}{1 + i} \\), तो \\( \\displaystyle \\arg(z) = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle -\\dfrac{\\pi}{2} \\)", "\\( \\displaystyle \\dfrac{\\pi}{2} \\)", "\\( \\displaystyle \\pi \\)", "\\( \\displaystyle 0 \\)"],
+        hi: ["\\( \\displaystyle -\\dfrac{\\pi}{2} \\)", "\\( \\displaystyle \\dfrac{\\pi}{2} \\)", "\\( \\displaystyle \\pi \\)", "\\( \\displaystyle 0 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle \\dfrac{1 - i}{1 + i} = -i \\), which lies on negative y-axis, so \\( \\displaystyle \\arg(z) = -\\dfrac{\\pi}{2} \\).",
+        hi: "\\( \\displaystyle \\dfrac{1 - i}{1 + i} = -i \\), जो ऋणात्मक y-अक्ष पर है, अतः \\( \\displaystyle \\arg(z) = -\\dfrac{\\pi}{2} \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the square root of \\( \\displaystyle 5 + 12i \\).",
+        hi: "\\( \\displaystyle 5 + 12i \\) का वर्गमूल ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pm(3 + 2i) \\)", "\\( \\displaystyle \\pm(2 + 3i) \\)", "\\( \\displaystyle \\pm(3 - 2i) \\)", "\\( \\displaystyle \\pm(2 - 3i) \\)"],
+        hi: ["\\( \\displaystyle \\pm(3 + 2i) \\)", "\\( \\displaystyle \\pm(2 + 3i) \\)", "\\( \\displaystyle \\pm(3 - 2i) \\)", "\\( \\displaystyle \\pm(2 - 3i) \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle |z| = 13 \\). Real \\( \\displaystyle = \\sqrt{\\dfrac{13+5}{2}} = 3 \\), Imag \\( \\displaystyle = \\sqrt{\\dfrac{13-5}{2}} = 2 \\) \\( \\displaystyle \\Rightarrow \\pm(3 + 2i) \\).",
+        hi: "\\( \\displaystyle |z| = 13 \\). वास्तविक \\( \\displaystyle = 3 \\), काल्पनिक \\( \\displaystyle = 2 \\) \\( \\displaystyle \\Rightarrow \\pm(3 + 2i) \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the square root of \\( \\displaystyle -7 + 24i \\).",
+        hi: "\\( \\displaystyle -7 + 24i \\) का वर्गमूल ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pm(3 + 4i) \\)", "\\( \\displaystyle \\pm(4 + 3i) \\)", "\\( \\displaystyle \\pm(3 - 4i) \\)", "\\( \\displaystyle \\pm(4 - 3i) \\)"],
+        hi: ["\\( \\displaystyle \\pm(3 + 4i) \\)", "\\( \\displaystyle \\pm(4 + 3i) \\)", "\\( \\displaystyle \\pm(3 - 4i) \\)", "\\( \\displaystyle \\pm(4 - 3i) \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle |z| = 25 \\). Real \\( \\displaystyle = \\sqrt{\\dfrac{25-7}{2}} = 3 \\), Imag \\( \\displaystyle = \\sqrt{\\dfrac{25+7}{2}} = 4 \\) \\( \\displaystyle \\Rightarrow \\pm(3 + 4i) \\).",
+        hi: "\\( \\displaystyle |z| = 25 \\). वास्तविक \\( \\displaystyle = 3 \\), काल्पनिक \\( \\displaystyle = 4 \\) \\( \\displaystyle \\Rightarrow \\pm(3 + 4i) \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle \\sqrt{3 + 4i} + \\sqrt{3 - 4i} \\).",
+        hi: "\\( \\displaystyle \\sqrt{3 + 4i} + \\sqrt{3 - 4i} = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 4 \\)", "\\( \\displaystyle 2 \\)", "\\( \\displaystyle 2i \\)", "\\( \\displaystyle 4i \\)"],
+        hi: ["\\( \\displaystyle 4 \\)", "\\( \\displaystyle 2 \\)", "\\( \\displaystyle 2i \\)", "\\( \\displaystyle 4i \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle \\sqrt{3 + 4i} = \\pm(2 + i) \\) and \\( \\displaystyle \\sqrt{3 - 4i} = \\pm(2 - i) \\). Adding gives \\( \\displaystyle (2 + i) + (2 - i) = 4 \\).",
+        hi: "\\( \\displaystyle \\sqrt{3 + 4i} = \\pm(2 + i) \\) और \\( \\displaystyle \\sqrt{3 - 4i} = \\pm(2 - i) \\). जोड़ने पर \\( \\displaystyle 4 \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the square root of \\( \\displaystyle 2i \\).",
+        hi: "\\( \\displaystyle 2i \\) का वर्गमूल ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle \\pm(1 + i) \\)", "\\( \\displaystyle \\pm(1 - i) \\)", "\\( \\displaystyle \\pm\\dfrac{1 + i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm 2(1 + i) \\)"],
+        hi: ["\\( \\displaystyle \\pm(1 + i) \\)", "\\( \\displaystyle \\pm(1 - i) \\)", "\\( \\displaystyle \\pm\\dfrac{1 + i}{\\sqrt{2}} \\)", "\\( \\displaystyle \\pm 2(1 + i) \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle (1 + i)^2 = 1 + 2i + i^2 = 2i \\), so \\( \\displaystyle \\sqrt{2i} = \\pm(1 + i) \\).",
+        hi: "\\( \\displaystyle (1 + i)^2 = 2i \\), अतः \\( \\displaystyle \\sqrt{2i} = \\pm(1 + i) \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle (1 + \\omega)(1 + \\omega^2)(1 + \\omega^4)(1 + \\omega^8) \\).",
+        hi: "\\( \\displaystyle (1 + \\omega)(1 + \\omega^2)(1 + \\omega^4)(1 + \\omega^8) \\) का मान ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 1 \\)", "\\( \\displaystyle 0 \\)", "\\( \\displaystyle \\omega \\)", "\\( \\displaystyle \\omega^2 \\)"],
+        hi: ["\\( \\displaystyle 1 \\)", "\\( \\displaystyle 0 \\)", "\\( \\displaystyle \\omega \\)", "\\( \\displaystyle \\omega^2 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "\\( \\displaystyle (1 + \\omega)(1 + \\omega^2)(1 + \\omega)(1 + \\omega^2) = (-\\omega^2)(-\\omega)(-\\omega^2)(-\\omega) = \\omega^6 = 1 \\).",
+        hi: "\\( \\displaystyle (-\\omega^2)(-\\omega)(-\\omega^2)(-\\omega) = \\omega^6 = 1 \\)।"
+      }
+    },
+    {
+      q: {
+        en: "If \\( \\displaystyle x = a + b \\), \\( \\displaystyle y = a\\omega + b\\omega^2 \\), \\( \\displaystyle z = a\\omega^2 + b\\omega \\), then \\( \\displaystyle xyz = ? \\)",
+        hi: "यदि \\( \\displaystyle x = a + b \\), \\( \\displaystyle y = a\\omega + b\\omega^2 \\), \\( \\displaystyle z = a\\omega^2 + b\\omega \\), तो \\( \\displaystyle xyz = ? \\)"
+      },
+      opts: {
+        en: ["\\( \\displaystyle a^3 + b^3 \\)", "\\( \\displaystyle a^3 - b^3 \\)", "\\( \\displaystyle 3ab \\)", "\\( \\displaystyle 0 \\)"],
+        hi: ["\\( \\displaystyle a^3 + b^3 \\)", "\\( \\displaystyle a^3 - b^3 \\)", "\\( \\displaystyle 3ab \\)", "\\( \\displaystyle 0 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "Standard identity: \\( \\displaystyle (a + b)(a\\omega + b\\omega^2)(a\\omega^2 + b\\omega) = a^3 + b^3 \\).",
+        hi: "मानक सर्वसमिका: \\( \\displaystyle (a + b)(a\\omega + b\\omega^2)(a\\omega^2 + b\\omega) = a^3 + b^3 \\)।"
+      }
+    },
+    {
+      q: {
+        en: "Find the value of \\( \\displaystyle \\left(\\dfrac{-1 + i\\sqrt{3}}{2}\\right)^{15} + \\left(\\dfrac{-1 - i\\sqrt{3}}{2}\\right)^{15} \\).",
+        hi: "\\( \\displaystyle \\left(\\dfrac{-1 + i\\sqrt{3}}{2}\\right)^{15} + \\left(\\dfrac{-1 - i\\sqrt{3}}{2}\\right)^{15} \\) का मान ज्ञात कीजिए।"
+      },
+      opts: {
+        en: ["\\( \\displaystyle 2 \\)", "\\( \\displaystyle -1 \\)", "\\( \\displaystyle 0 \\)", "\\( \\displaystyle 1 \\)"],
+        hi: ["\\( \\displaystyle 2 \\)", "\\( \\displaystyle -1 \\)", "\\( \\displaystyle 0 \\)", "\\( \\displaystyle 1 \\)"]
+      },
+      ans: 0,
+      sol: {
+        en: "The two terms are \\( \\omega \\) and \\( \\omega^2 \\). Thus \\( \\displaystyle \\omega^{15} + (\\omega^2)^{15} = 1 + 1 = 2 \\).",
+        hi: "ये दोनों पद \\( \\omega \\) और \\( \\omega^2 \\) हैं। अतः \\( \\displaystyle \\omega^{15} + \\omega^{30} = 1 + 1 = 2 \\)।"
+      }
+    }
+  ]
+};
+let currentSet = "set1";
+let currentLang = "en";
+let questions = [];
+let currentQ = 0;
+let answers = [];
+
+document.querySelectorAll('input[name="lang"]').forEach(r => {
+  r.addEventListener('change', e => currentLang = e.target.value);
+});
+
+document.getElementById('setSelect').addEventListener('change', e => currentSet = e.target.value);
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  try {
+    questions = QUIZ_DATA[currentSet];
+    if (!questions) throw new Error("Quiz data not found for the selected set.");
+    answers = new Array(questions.length).fill(null);
+    currentQ = 0;
+    document.getElementById('introPage').style.display = 'none';
+    document.getElementById('quizPage').style.display = 'block';
+    renderQuestion();
+  } catch(error) {
+    alert("Error starting quiz: " + error.message);
+  }
+});
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('questionText').innerHTML = q.q[currentLang];
+  
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  q.opts[currentLang].forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[currentQ] === idx ? ' selected' : '');
+    div.innerHTML = String.fromCharCode(65 + idx) + '. ' + opt;
+    div.onclick = () => { answers[currentQ] = idx; renderQuestion(); };
+    box.appendChild(div);
+  });
+
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    MathJax.typesetPromise([document.getElementById('questionText'), document.getElementById('optionsBox')]).catch(function (err) {
+      console.log(err.message);
+    });
+  }
+
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  const isLast = currentQ === questions.length - 1;
+  document.getElementById('nextBtn').style.display = isLast ? 'none' : 'block';
+  document.getElementById('submitBtn').style.display = isLast ? 'block' : 'none';
+}
+
+document.getElementById('prevBtn').onclick = () => { if (currentQ > 0) { currentQ--; renderQuestion(); } };
+document.getElementById('nextBtn').onclick = () => { if (currentQ < questions.length - 1) { currentQ++; renderQuestion(); } };
+
+document.getElementById('submitBtn').onclick = () => {
+  let correct = 0;
+  const solBox = document.getElementById('solutionsBox');
+  solBox.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.ans;
+    if (isCorrect) correct++;
+
+    const item = document.createElement('div');
+    item.className = 'sol-item';
+    item.innerHTML = `
+      <div class="sol-q">Q${i+1}. ${q.q[currentLang]}</div>
+      <div class="sol-ans">Your Answer: ${userAns !== null ? q.opts[currentLang][userAns] : 'Not Attempted'}
+        <span class="sol-tag ${isCorrect ? 'tag-correct' : 'tag-wrong'}">${isCorrect ? 'Correct' : 'Wrong'}</span>
+      </div>
+      <div class="sol-ans correct">Correct Answer: ${q.opts[currentLang][q.ans]}</div>
+      <div class="sol-exp">💡 Short Solution: ${q.sol[currentLang]}</div>
+    `;
+    solBox.appendChild(item);
+  });
+
+  if (window.MathJax && window.MathJax.typesetPromise) {
+    MathJax.typesetPromise([solBox]).catch(function (err) {
+      console.log(err.message);
+    });
+  }
+
+  const total = questions.length;
+  const accuracy = Math.round((correct / total) * 100);
+  document.getElementById('scoreValue').textContent = `${correct}/${total}`;
+  document.getElementById('accuracyValue').textContent = `${accuracy}%`;
+  document.getElementById('correctValue').textContent = correct;
+  document.getElementById('wrongValue').textContent = total - correct;
+
+  localStorage.setItem('lastScore_' + currentSet, JSON.stringify({
+    score: correct, total, accuracy, date: new Date().toLocaleString()
+  }));
+
+  const sName = prompt("Apna Poora Naam Likhein (Score bhejne ke liye):") || "Student";
+  const qTitle = document.title;
+  const scoreTxt = `${correct}/${total} (${accuracy}%)`;
+  
+  document.getElementById("google-form-link").href = 
+    `https://docs.google.com/forms/d/e/1FAIpQLSe2QByZqpoxHQE7A29K2ocbzgyfyoDpQDwOyk5yQmrDJYdczA/viewform?usp=pp_url&entry.366340186=${encodeURIComponent(sName)}&entry.1851452957=${encodeURIComponent(qTitle)}&entry.99245830=${encodeURIComponent(scoreTxt)}`;
+    
+  document.getElementById("google-form-link").onclick = function(e) {
+    e.preventDefault();
+    window.open(this.href, '_blank');
+  };
+
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'block';
+};
+
+document.getElementById('restartBtn').onclick = () => {
+  document.getElementById('resultPage').style.display = 'none';
+  document.getElementById('introPage').style.display = 'block';
+};
+</script>
+</body>
+</html>
+
+  
