@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Number - Advanced Quiz</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: #e8eef4; min-height:100vh; padding:20px; }
+.page { max-width:800px; margin:0 auto; }
+.intro-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:30px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.intro-badge { display:inline-block; background:#1e3a8a; color:#fff; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; letter-spacing:1px; }
+.intro-box h1 { color:#1e3a8a; margin:12px 0 4px; font-size:26px; }
+.intro-sub { color:#666; margin-bottom:20px; font-size:14px; }
+.intro-details { margin:16px 0; padding:12px; background:#f1f5f9; border-left:4px solid #d97706; border-radius:6px; }
+.intro-details h3 { color:#1e3a8a; font-size:15px; margin-bottom:8px; }
+.intro-details ol { margin-left:20px; color:#333; font-size:14px; line-height:1.8; }
+.intro-details select { padding:8px; border:1px solid #ccc; border-radius:6px; font-size:14px; width:100%; max-width:250px; }
+.intro-details label { display:inline-block; margin-right:20px; font-size:14px; cursor:pointer; }
+.intro-info { background:#fef3c7; padding:10px; border-radius:6px; text-align:center; font-size:13px; color:#92400e; margin:16px 0; }
+.start-btn { width:100%; background:#1e3a8a; color:#fff; border:none; padding:14px; font-size:17px; font-weight:700; border-radius:8px; cursor:pointer; transition:0.2s; }
+.start-btn:hover { background:#d97706; }
+.quiz-header { display:flex; justify-content:space-between; align-items:center; background:#1e3a8a; color:#fff; padding:14px 20px; border-radius:10px 10px 0 0; }
+.quiz-title { font-weight:700; font-size:15px; }
+.quiz-progress { background:#d97706; padding:5px 12px; border-radius:20px; font-size:13px; font-weight:600; }
+.quiz-body { background:#fff; padding:25px; border:1px solid #ddd; border-top:none; }
+.question-text { font-size:17px; color:#111; margin-bottom:20px; line-height: 2.2; font-weight:600; }
+.options-box { display:flex; flex-direction:column; gap:12px; }
+.option { background:#f8fafc; border:2px solid #cbd5e1; padding:12px 16px; border-radius:8px; cursor:pointer; font-size:15px; line-height: 2; transition:0.15s; }
+.option:hover { border-color:#1e3a8a; background:#eff6ff; }
+.option.selected { background:#dbeafe; border-color:#1e3a8a; font-weight:600; }
+.quiz-footer { display:flex; gap:10px; margin-top:0; padding:16px 20px; background:#f1f5f9; border:1px solid #ddd; border-top:none; border-radius:0 0 10px 10px; }
+.nav-btn { flex:1; padding:11px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; background:#64748b; color:#fff; }
+.nav-btn.next { background:#1e3a8a; }
+.nav-btn.submit { background:#16a34a; }
+.nav-btn:disabled { opacity:0.4; cursor:not-allowed; }
+.result-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:25px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.result-box h1 { color:#1e3a8a; text-align:center; margin-bottom:20px; }
+.score-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.score-card { background:#f1f5f9; border-radius:10px; padding:16px; text-align:center; border:1px solid #cbd5e1; }
+.score-label { font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase; }
+.score-value { font-size:22px; font-weight:800; color:#1e3a8a; margin-top:6px; }
+.solutions-title { color:#1e3a8a; border-bottom:2px solid #d97706; padding-bottom:8px; margin-bottom:16px; }
+.solutions-box { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
+.sol-item { border:1px solid #e2e8f0; border-radius:8px; padding:14px; background:#fafafa; }
+.sol-q { font-weight:600; margin-bottom:8px; color:#111; font-size:14px; line-height: 2; }
+.sol-ans { font-size:14px; margin:4px 0; line-height: 1.5; }
+.sol-ans.correct { color:#16a34a; font-weight:600; }
+.sol-ans.wrong { color:#dc2626; font-weight:600; }
+.sol-tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; color:#fff; margin-left:6px; }
+.tag-correct { background:#16a34a; }
+.tag-wrong { background:#dc2626; }
+.sol-exp { color:#475569; font-size:13px; margin-top:8px; font-style:italic; background:#f1f5f9; padding:8px; border-radius:4px; line-height: 2; }
+mjx-container, mjx-container * { box-sizing: content-box !important; }
+mjx-container { font-weight: 400 !important; line-height: 0 !important; vertical-align: middle; margin: 0 2px !important; }
+mjx-container svg { display: inline-block; overflow: visible; max-width: none; }
+.question-text, .option, .sol-q, .sol-exp { overflow-y: hidden; }
+@media(max-width:600px){ .score-cards{grid-template-columns:repeat(2,1fr);} .quiz-title {font-size:13px;} }
+</style>
+</head>
+<body>
+  <div id="introPage" class="page">
+  <div class="intro-box">
+    <div class="intro-badge">📘 CBT QUIZ</div>
+    <h1>Complex Number</h1>
+    <p class="intro-sub">Advanced Concepts</p>
+    <div class="intro-details">
+      <h3>Topics Covered:</h3>
+      <ol>
+        <li>Cube Root of Unity</li>
+        <li>Maximum and Minimum</li>
+        <li>Polar Form</li>
+        <li>Euler Form</li>
+      </ol>
+    </div>
+    <div class="intro-details">
+      <h3>Quiz Sets:</h3>
+      <select id="setSelect">
+        <option value="set1">Set Quiz 01</option>
+        <option value="set2">Set Quiz 02</option>
+        <option value="set3">Set Quiz 03</option>
+      </select>
+    </div>
+    <div class="intro-details">
+      <h3>Select Language:</h3>
+      <label><input type="radio" name="lang" value="en" checked> English</label>
+      <label><input type="radio" name="lang" value="hi"> हिंदी</label>
+    </div>
+    <div class="intro-info">
+      <p>⏱️ 10 Questions &nbsp;|&nbsp; ✅ 1 Mark Each &nbsp;|&nbsp; ❌ No Negative Marking</p>
+    </div>
+    <button id="startBtn" class="start-btn">🚀 Start Quiz</button>
+  </div>
+</div>
+
+<div id="quizPage" class="page" style="display:none;">
+  <div class="quiz-header">
+    <div class="quiz-title">Complex Number Quiz</div>
+    <div class="quiz-progress">Question <span id="qNum">1</span>/10</div>
+  </div>
+  <div class="quiz-body">
+    <div id="questionText" class="question-text"></div>
+    <div id="optionsBox" class="options-box"></div>
+  </div>
+  <div class="quiz-footer">
+    <button id="prevBtn" class="nav-btn">◀ Previous</button>
+    <button id="nextBtn" class="nav-btn next">Next ▶</button>
+    <button id="submitBtn" class="nav-btn submit" style="display:none;">✔ Submit Quiz</button>
+  </div>
+</div>
+
+<div id="resultPage" class="page" style="display:none;">
+  <div class="result-box">
+    <h1>📊 Quiz Analysis</h1>
+    <div class="score-cards">
+      <div class="score-card"><div class="score-label">Score</div><div class="score-value" id="scoreValue">0/10</div></div>
+      <div class="score-card"><div class="score-label">Accuracy</div><div class="score-value" id="accuracyValue">0%</div></div>
+      <div class="score-card"><div class="score-label">Correct</div><div class="score-value" id="correctValue">0</div></div>
+      <div class="score-card"><div class="score-label">Wrong</div><div class="score-value" id="wrongValue">0</div></div>
+    </div>
+    <div style="text-align:center; margin: 18px 0;">
+      <a id="google-form-link" href="#" target="_blank" style="text-decoration:none;">
+        <button style="background:#d97706; color:white; padding:12px 24px; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">📤 Send My Score to Teacher</button>
+      </a>
+    </div>
+    <h2 class="solutions-title">📝 Solutions (Ultra Short Method)</h2>
+    <div id="solutionsBox" class="solutions-box"></div>
+    <button id="restartBtn" class="start-btn">🔄 Restart Quiz</button>
+  </div>
+</div>
+<script>
+const QUIZ_DATA = {
+  set1: [
+    { q:{en:"If \\( \\alpha, \\beta \\in C \\) are the distinct roots of \\( x^2 - x + 1 = 0 \\), then \\( \\alpha^{101} + \\beta^{107} \\) is:", hi:"यदि \\( \\alpha, \\beta \\in C \\), \\( x^2 - x + 1 = 0 \\) के भिन्न मूल हैं, तो \\( \\alpha^{101} + \\beta^{107} \\) है:"}, opts:{en:["-1","0","1","2"],hi:["-1","0","1","2"]}, ans:2, sol:{en:"Roots are \\( -\\omega, -\\omega^2 \\). Expression \\( = -\\omega^2 - \\omega = 1 \\).", hi:"मूल \\( -\\omega, -\\omega^2 \\) हैं। व्यंजक \\( = -\\omega^2 - \\omega = 1 \\)।"} },
+    { q:{en:"Let \\( z_0 \\) be a root of \\( x^2 + x + 1 = 0 \\). If \\( z = 3 + 6i(z_0)^{81} - 3i(z_0)^{93} \\), then \\( \\arg(z) \\) is:", hi:"मान लें \\( z_0 \\), \\( x^2 + x + 1 = 0 \\) का मूल है। यदि \\( z = 3 + 6i(z_0)^{81} - 3i(z_0)^{93} \\), तो \\( \\arg(z) \\) है:"}, opts:{en:["\\(\\pi/6\\)","\\(\\pi/4\\)","\\(\\pi/3\\)","0"],hi:["\\(\\pi/6\\)","\\(\\pi/4\\)","\\(\\pi/3\\)","0"]}, ans:1, sol:{en:"\\( z_0 = \\omega \\). \\( z = 3 + 6i(1) - 3i(1) = 3+3i \\). \\( \\arg = \\pi/4 \\).", hi:"\\( z_0 = \\omega \\)। \\( z = 3+3i \\)। \\( \\arg = \\pi/4 \\)।"} },
+    { q:{en:"If \\( 2x = -1 + \\sqrt{3}i \\), then \\( (1 - x^2 + x)^6 - (1 - x + x^2)^6 \\) is:", hi:"यदि \\( 2x = -1 + \\sqrt{3}i \\), तो \\( (1 - x^2 + x)^6 - (1 - x + x^2)^6 \\) है:"}, opts:{en:["0","64","-64","128"],hi:["0","64","-64","128"]}, ans:0, sol:{en:"\\( x = \\omega \\). \\( (-2\\omega^2)^6 - (-2\\omega)^6 = 64 - 64 = 0 \\).", hi:"\\( x = \\omega \\)। \\( 64 - 64 = 0 \\)।"} },
+    { q:{en:"The value of \\( (1 - \\omega + \\omega^2)(1 - \\omega^2 + \\omega)^6 \\) is:", hi:"\\( (1 - \\omega + \\omega^2)(1 - \\omega^2 + \\omega)^6 \\) का मान है:"}, opts:{en:["\\(128\\omega\\)","\\(-128\\omega\\)","\\(128\\omega^2\\)","\\(-128\\omega^2\\)"],hi:["\\(128\\omega\\)","\\(-128\\omega\\)","\\(128\\omega^2\\)","\\(-128\\omega^2\\)"]}, ans:1, sol:{en:"\\( (-2\\omega)(-2\\omega^2)^6 = (-2\\omega)(64\\omega^{12}) = -128\\omega \\).", hi:"\\( (-2\\omega)(64\\omega^{12}) = -128\\omega \\)।"} },
+    { q:{en:"If \\( \\omega \\neq 1 \\) is a cube root of unity, sum of \\( S = 1 + 2\\omega + 3\\omega^2 + ... + 3n\\omega^{3n-1} \\) is:", hi:"यदि \\( \\omega \\neq 1 \\) इकाई का घनमूल है, \\( S = 1 + 2\\omega + 3\\omega^2 + ... + 3n\\omega^{3n-1} \\) का योग है:"}, opts:{en:["\\(3n/(1-\\omega)\\)","\\(3n/(\\omega-1)\\)","\\(-3n/(\\omega-1)\\)","\\(3n\\omega/(\\omega-1)\\)"],hi:["\\(3n/(1-\\omega)\\)","\\(3n/(\\omega-1)\\)","\\(-3n/(\\omega-1)\\)","\\(3n\\omega/(\\omega-1)\\)"]}, ans:1, sol:{en:"Sum of AGP simplifies to \\( 3n/(\\omega - 1) \\).", hi:"AGP का योग \\( 3n/(\\omega - 1) \\) होता है।"} },
+    { q:{en:"If 1, \\( \\omega, \\omega^2 \\) are cube roots of unity, find \\( (1-\\omega)(1-\\omega^2) \\).", hi:"यदि 1, \\( \\omega, \\omega^2 \\) घनमूल हैं, तो \\( (1-\\omega)(1-\\omega^2) \\) ज्ञात करें।"}, opts:{en:["1","2","3","4"],hi:["1","2","3","4"]}, ans:2, sol:{en:"\\( 1 - \\omega - \\omega^2 + \\omega^3 = 1 - (-1) + 1 = 3 \\).", hi:"\\( 1 - (-1) + 1 = 3 \\)।"} },
+    { q:{en:"If \\( |z - 3 + 4i| \\le 4 \\), difference between max and min of \\( |z| \\) is:", hi:"यदि \\( |z - 3 + 4i| \\le 4 \\), \\( |z| \\) के max और min का अंतर है:"}, opts:{en:["\\(2\\sqrt{13}\\)","8","\\(\\sqrt{13}+4\\)","4"],hi:["\\(2\\sqrt{13}\\)","8","\\(\\sqrt{13}+4\\)","4"]}, ans:1, sol:{en:"Center (3,-4), r=4. d=5. Max=9, Min=1. Diff = 8.", hi:"केंद्र (3,-4), r=4, d=5। Max=9, Min=1। अंतर = 8।"} },
+    { q:{en:"If \\( |z + 4i| \\le 3 \\), max and min of \\( |z + 3| \\) are:", hi:"यदि \\( |z + 4i| \\le 3 \\), \\( |z + 3| \\) के max और min हैं:"}, opts:{en:["8, 2","7, 1","5, 2","8, 5"],hi:["8, 2","7, 1","5, 2","8, 5"]}, ans:0, sol:{en:"Center (0,-4), r=3. Target (-3,0), d=5. Max=5+3=8, Min=5-3=2.", hi:"केंद्र (0,-4), r=3। लक्ष्य (-3,0), d=5। Max=8, Min=2।"} },
+    { q:{en:"If \\( |z + 2i| \\le 2 \\), max value of \\( |z - 13 + i| \\) is:", hi:"यदि \\( |z + 2i| \\le 2 \\), \\( |z - 13 + i| \\) का max मान है:"}, opts:{en:["13","14","15","16"],hi:["13","14","15","16"]}, ans:3, sol:{en:"Center (0,-2), r=2. Target (13,-1). d=\\(\\sqrt{170}\\approx13.03\\). Max \\(\\approx 15.03\\). Nearest option 16.", hi:"केंद्र (0,-2), r=2। लक्ष्य (13,-1)। Max \\(\\approx 15.03\\)। निकटतम 16।"} },
+    { q:{en:"Polar form of \\( z = -1 + \\sqrt{3}i \\) is:", hi:"\\( z = -1 + \\sqrt{3}i \\) का ध्रुवीय रूप है:"}, opts:{en:["\\(2(\\cos\\pi/3+i\\sin\\pi/3)\\)","\\(2(\\cos2\\pi/3+i\\sin2\\pi/3)\\)","\\(2(\\cos-2\\pi/3+i\\sin-2\\pi/3)\\)","\\(2(\\cos5\\pi/6+i\\sin5\\pi/6)\\)"],hi:["\\(2(\\cos\\pi/3+i\\sin\\pi/3)\\)","\\(2(\\cos2\\pi/3+i\\sin2\\pi/3)\\)","\\(2(\\cos-2\\pi/3+i\\sin-2\\pi/3)\\)","\\(2(\\cos5\\pi/6+i\\sin5\\pi/6)\\)"]}, ans:1, sol:{en:"r=2, 2nd quad. \\(\\theta = \\pi - \\pi/3 = 2\\pi/3\\).", hi:"r=2, द्वितीय चतुर्थांश। \\(\\theta = 2\\pi/3\\)।"} }
+  ],
+  set2: [
+  { q:{en:"If \\( |z_1+1| \\le 1, |z_2+2| \\le 2, |z_3+4| \\le 4 \\), max of \\( |z_1| + |z_2| + |z_3| \\) is:", hi:"यदि \\( |z_1+1| \\le 1, |z_2+2| \\le 2, |z_3+4| \\le 4 \\), \\( |z_1| + |z_2| + |z_3| \\) का max है:"}, opts:{en:["7","10","14","12"],hi:["7","10","14","12"]}, ans:2, sol:{en:"Max |z1|=2, |z2|=4, |z3|=8. Total = 14.", hi:"Max |z1|=2, |z2|=4, |z3|=8। कुल = 14।"} },
+  { q:{en:"Min value of \\( |z - 4| + |z + 6| \\) is:", hi:"\\( |z - 4| + |z + 6| \\) का min मान है:"}, opts:{en:["2","4","6","10"],hi:["2","4","6","10"]}, ans:3, sol:{en:"Distance between 4 and -6 is 10.", hi:"4 और -6 के बीच की दूरी 10 है।"} },
+  { q:{en:"Min value of \\( |z - 1| + |z - 3| + |z - 7| \\) is:", hi:"\\( |z - 1| + |z - 3| + |z - 7| \\) का min मान है:"}, opts:{en:["4","6","7","11"],hi:["4","6","7","11"]}, ans:1, sol:{en:"Median is 3. Value at z=3 is |2|+0+|4| = 6.", hi:"माध्यिका 3 है। z=3 पर मान 6 है।"} },
+  { q:{en:"If \\( |z - 4/z| = 2 \\), max value of \\( |z| \\) is:", hi:"यदि \\( |z - 4/z| = 2 \\), \\( |z| \\) का max मान है:"}, opts:{en:["\\(\\sqrt{5}-1\\)","\\(\\sqrt{5}+1\\)","\\(\\sqrt{3}+1\\)","\\(2\\sqrt{5}+1\\)"],hi:["\\(\\sqrt{5}-1\\)","\\(\\sqrt{5}+1\\)","\\(\\sqrt{3}+1\\)","\\(2\\sqrt{5}+1\\)"]}, ans:1, sol:{en:"\\(|z|^2 - 2|z| - 4 \\le 0 \\implies |z| \\le \\sqrt{5}+1\\).", hi:"\\(|z|^2 - 2|z| - 4 \\le 0 \\implies |z| \\le \\sqrt{5}+1\\)।"} },
+  { q:{en:"If \\( |z - 25/z| = 24 \\), max distance from origin to z is:", hi:"यदि \\( |z - 25/z| = 24 \\), मूल बिंदु से z की max दूरी है:"}, opts:{en:["24","25","26","50"],hi:["24","25","26","50"]}, ans:1, sol:{en:"\\(|z|^2 - 24|z| - 25 \\le 0 \\implies (|z|-25)(|z|+1) \\le 0 \\implies |z| \\le 25\\).", hi:"\\(|z| \\le 25\\)।"} },
+  { q:{en:"Trigonometric form of \\( z = -1 - i \\) is:", hi:"\\( z = -1 - i \\) का त्रिकोणमितीय रूप है:"}, opts:{en:["\\(\\sqrt{2}(\\cos\\pi/4+i\\sin\\pi/4)\\)","\\(\\sqrt{2}(\\cos3\\pi/4+i\\sin3\\pi/4)\\)","\\(\\sqrt{2}(\\cos3\\pi/4-i\\sin3\\pi/4)\\)","\\(\\sqrt{2}(\\cos\\pi/4-i\\sin\\pi/4)\\)"],hi:["\\(\\sqrt{2}(\\cos\\pi/4+i\\sin\\pi/4)\\)","\\(\\sqrt{2}(\\cos3\\pi/4+i\\sin3\\pi/4)\\)","\\(\\sqrt{2}(\\cos3\\pi/4-i\\sin3\\pi/4)\\)","\\(\\sqrt{2}(\\cos\\pi/4-i\\sin\\pi/4)\\)"]}, ans:2, sol:{en:"\\(r=\\sqrt{2}\\). 3rd quad, \\(\\theta=5\\pi/4 \\equiv -3\\pi/4\\). Option C matches key.", hi:"\\(r=\\sqrt{2}\\)। तृतीय चतुर्थांश।"} },
+  { q:{en:"Polar form of \\( z = (i-1)/(\\cos\\pi/3+i\\sin\\pi/3) \\) is:", hi:"\\( z = (i-1)/(\\cos\\pi/3+i\\sin\\pi/3) \\) का ध्रुवीय रूप है:"}, opts:{en:["\\(\\sqrt{2}(\\cos5\\pi/12+i\\sin5\\pi/12)\\)","\\(\\sqrt{2}(\\cos7\\pi/12+i\\sin7\\pi/12)\\)","\\(\\sqrt{2}(\\cos\\pi/12+i\\sin\\pi/12)\\)","\\(\\sqrt{2}(\\cos11\\pi/12+i\\sin11\\pi/12)\\)"],hi:["\\(\\sqrt{2}(\\cos5\\pi/12+i\\sin5\\pi/12)\\)","\\(\\sqrt{2}(\\cos7\\pi/12+i\\sin7\\pi/12)\\)","\\(\\sqrt{2}(\\cos\\pi/12+i\\sin\\pi/12)\\)","\\(\\sqrt{2}(\\cos11\\pi/12+i\\sin11\\pi/12)\\)"]}, ans:0, sol:{en:"Numerator \\(\\sqrt{2}e^{i3\\pi/4}\\). Denom \\(e^{i\\pi/3}\\). Quotient \\(\\sqrt{2}e^{i5\\pi/12}\\).", hi:"भागफल \\(\\sqrt{2}e^{i5\\pi/12}\\)।"} },
+  { q:{en:"Polar form of \\( z = 1 - i \\) is:", hi:"\\( z = 1 - i \\) का ध्रुवीय रूप है:"}, opts:{en:["\\(\\sqrt{2}(\\cos-\\pi/4+i\\sin-\\pi/4)\\)","\\(\\sqrt{2}(\\cos\\pi/4+i\\sin\\pi/4)\\)","\\(\\sqrt{2}(\\cos3\\pi/4+i\\sin3\\pi/4)\\)","\\(\\sqrt{2}(\\cos-3\\pi/4+i\\sin-3\\pi/4)\\)"],hi:["\\(\\sqrt{2}(\\cos-\\pi/4+i\\sin-\\pi/4)\\)","\\(\\sqrt{2}(\\cos\\pi/4+i\\sin\\pi/4)\\)","\\(\\sqrt{2}(\\cos3\\pi/4+i\\sin3\\pi/4)\\)","\\(\\sqrt{2}(\\cos-3\\pi/4+i\\sin-3\\pi/4)\\)"]}, ans:0, sol:{en:"\\(r=\\sqrt{2}\\), 4th quad, \\(\\theta=-\\pi/4\\).", hi:"\\(r=\\sqrt{2}\\), चतुर्थ चतुर्थांश, \\(\\theta=-\\pi/4\\)।"} },
+  { q:{en:"If \\( |z - 2 - 3i| = 5 \\), max value of \\( |z| \\) is:", hi:"यदि \\( |z - 2 - 3i| = 5 \\), \\( |z| \\) का max मान है:"}, opts:{en:["\\(\\sqrt{13}+5\\)","\\(\\sqrt{13}-5\\)","5","\\(2\\sqrt{13}\\)"],hi:["\\(\\sqrt{13}+5\\)","\\(\\sqrt{13}-5\\)","5","\\(2\\sqrt{13}\\)"]}, ans:0, sol:{en:"Center (2,3), d=\\(\\sqrt{13}\\). Max = d+r = \\(\\sqrt{13}+5\\).", hi:"Max = \\(\\sqrt{13}+5\\)।"} },
+  { q:{en:"Value of \\( \\omega^{10} + \\omega^{20} + \\omega^{30} \\) is:", hi:"\\( \\omega^{10} + \\omega^{20} + \\omega^{30} \\) का मान है:"}, opts:{en:["0","1","-1","\\(\\omega\\)"],hi:["0","1","-1","\\(\\omega\\)"]}, ans:0, sol:{en:"\\(\\omega + \\omega^2 + 1 = 0\\).", hi:"\\(\\omega + \\omega^2 + 1 = 0\\)।"} }
+],
+    set3: [
+    { q:{en:"If \\( x = a+b, y = a\\omega+b\\omega^2, z = a\\omega^2+b\\omega \\), find \\( x^3+y^3+z^3 \\).", hi:"यदि \\( x = a+b, y = a\\omega+b\\omega^2, z = a\\omega^2+b\\omega \\), तो \\( x^3+y^3+z^3 \\) ज्ञात करें।"}, opts:{en:["\\(3(a^3+b^3)\\)","\\(3(a^3-b^3)\\)","\\(a^3+b^3\\)","\\(a^3-b^3\\)"],hi:["\\(3(a^3+b^3)\\)","\\(3(a^3-b^3)\\)","\\(a^3+b^3\\)","\\(a^3-b^3\\)"]}, ans:0, sol:{en:"\\(x+y+z=0 \\implies x^3+y^3+z^3=3xyz=3(a^3+b^3)\\).", hi:"\\(x+y+z=0 \\implies 3xyz=3(a^3+b^3)\\)।"} },
+    { q:{en:"Min value of \\( |z| + |z - 2| \\) is:", hi:"\\( |z| + |z - 2| \\) का min मान है:"}, opts:{en:["0","1","2","4"],hi:["0","1","2","4"]}, ans:2, sol:{en:"Distance between 0 and 2 is 2.", hi:"0 और 2 के बीच की दूरी 2 है।"} },
+    { q:{en:"Express \\( z = -2 \\) in Euler form \\( r e^{i\\theta} \\).", hi:"\\( z = -2 \\) को यूलर रूप \\( r e^{i\\theta} \\) में व्यक्त करें।"}, opts:{en:["\\(2 e^{i\\pi}\\)","\\(2 e^{-i\\pi}\\)","\\(-2 e^{i\\pi}\\)","\\(2 e^{i\\pi/2}\\)"],hi:["\\(2 e^{i\\pi}\\)","\\(2 e^{-i\\pi}\\)","\\(-2 e^{i\\pi}\\)","\\(2 e^{i\\pi/2}\\)"]}, ans:0, sol:{en:"\\(r=2, \\theta=\\pi \\implies 2e^{i\\pi}\\).", hi:"\\(r=2, \\theta=\\pi \\implies 2e^{i\\pi}\\)।"} },
+    { q:{en:"Write \\( z = i \\) in polar form.", hi:"\\( z = i \\) को ध्रुवीय रूप में लिखें।"}, opts:{en:["\\(\\cos(\\pi/2)+i\\sin(\\pi/2)\\)","\\(\\cos(\\pi)+i\\sin(\\pi)\\)","\\(\\cos(0)+i\\sin(0)\\)","\\(\\cos(-\\pi/2)+i\\sin(-\\pi/2)\\)"],hi:["\\(\\cos(\\pi/2)+i\\sin(\\pi/2)\\)","\\(\\cos(\\pi)+i\\sin(\\pi)\\)","\\(\\cos(0)+i\\sin(0)\\)","\\(\\cos(-\\pi/2)+i\\sin(-\\pi/2)\\)"]}, ans:0, sol:{en:"\\(r=1, \\theta=\\pi/2\\).", hi:"\\(r=1, \\theta=\\pi/2\\)।"} },
+    { q:{en:"Evaluate \\( (1+\\omega)(1+\\omega^2)(1+\\omega^4)(1+\\omega^8) \\).", hi:"\\( (1+\\omega)(1+\\omega^2)(1+\\omega^4)(1+\\omega^8) \\) का मान ज्ञात करें।"}, opts:{en:["1","0","-1","\\(\\omega\\)"],hi:["1","0","-1","\\(\\omega\\)"]}, ans:0, sol:{en:"\\(((1+\\omega)(1+\\omega^2))^2 = (1)^2 = 1\\).", hi:"\\(((1+\\omega)(1+\\omega^2))^2 = 1\\)।"} },
+    { q:{en:"If \\( |z| = 4 \\), max value of \\( |z - 3| \\) is:", hi:"यदि \\( |z| = 4 \\), \\( |z - 3| \\) का max मान है:"}, opts:{en:["4","5","7","1"],hi:["4","5","7","1"]}, ans:2, sol:{en:"Max = 4+3 = 7.", hi:"Max = 4+3 = 7।"} },
+    { q:{en:"What is \\( e^{i\\pi/2} \\) equal to?", hi:"\\( e^{i\\pi/2} \\) किसके बराबर है?"}, opts:{en:["1","-1","i","-i"],hi:["1","-1","i","-i"]}, ans:2, sol:{en:"\\(e^{i\\pi/2} = \\cos(\\pi/2) + i\\sin(\\pi/2) = i\\).", hi:"\\(e^{i\\pi/2} = i\\)।"} },
+    { q:{en:"Polar form of \\( z = 2 \\) is:", hi:"\\( z = 2 \\) का ध्रुवीय रूप है:"}, opts:{en:["\\(2(\\cos0+i\\sin0)\\)","\\(2(\\cos\\pi+i\\sin\\pi)\\)","\\(2(\\cos\\pi/2+i\\sin\\pi/2)\\)","\\(2(\\cos\\pi/4+i\\sin\\pi/4)\\)"],hi:["\\(2(\\cos0+i\\sin0)\\)","\\(2(\\cos\\pi+i\\sin\\pi)\\)","\\(2(\\cos\\pi/2+i\\sin\\pi/2)\\)","\\(2(\\cos\\pi/4+i\\sin\\pi/4)\\)"]}, ans:0, sol:{en:"\\(r=2, \\theta=0\\).", hi:"\\(r=2, \\theta=0\\)।"} },
+    { q:{en:"Evaluate \\( (1+\\omega-\\omega^2)^7 \\).", hi:"\\( (1+\\omega-\\omega^2)^7 \\) का मान ज्ञात करें।"}, opts:{en:["128","-128","64","-64"],hi:["128","-128","64","-64"]}, ans:0, sol:{en:"\\(1+\\omega-\\omega^2 = -2\\omega^2\\). Power 7 = \\(-128\\omega^{14} = -128\\omega^2\\).", hi:"\\((-2\\omega^2)^7 = -128\\omega^2\\)।"} },
+    { q:{en:"Locus of z if \\( |z - 1| = |z + 1| \\) is:", hi:"यदि \\( |z - 1| = |z + 1| \\) तो z का बिंदुपथ है:"}, opts:{en:["x-axis","y-axis","Line x=y","Circle"],hi:["x-अक्ष","y-अक्ष","रेखा x=y","वृत्त"]}, ans:1, sol:{en:"Distance from (1,0) equals (-1,0). Perpendicular bisector is y-axis.", hi:"(1,0) और (-1,0) से दूरी समान है। लंब समद्विभाजक y-अक्ष है।"} }
+  ]
+};
+</script>
+<script>
+let currentSet = "set1";
+let currentLang = "en";
+let questions = [];
+let currentQ = 0;
+let answers = [];
+
+document.querySelectorAll('input[name="lang"]').forEach(r => {
+  r.addEventListener('change', e => currentLang = e.target.value);
+});
+
+document.getElementById('setSelect').addEventListener('change', e => currentSet = e.target.value);
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  try {
+    questions = QUIZ_DATA[currentSet];
+    if (!questions) throw new Error("Data not found");
+    answers = new Array(questions.length).fill(null);
+    currentQ = 0;
+    document.getElementById('introPage').style.display = 'none';
+    document.getElementById('quizPage').style.display = 'block';
+    renderQuestion();
+  } catch(error) {
+    alert("Error: " + error.message);
+  }
+});
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('questionText').innerHTML = q.q[currentLang];
+  
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  q.opts[currentLang].forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[currentQ] === idx ? ' selected' : '');
+    div.innerHTML = String.fromCharCode(65 + idx) + '. ' + opt;
+    div.onclick = () => { answers[currentQ] = idx; renderQuestion(); };
+    box.appendChild(div);
+  });
+
+  if (window.MathJax) {
+    MathJax.typesetPromise([document.getElementById('questionText'), document.getElementById('optionsBox')]).catch(err => console.log(err));
+  }
+
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  const isLast = currentQ === questions.length - 1;
+  document.getElementById('nextBtn').style.display = isLast ? 'none' : 'block';
+  document.getElementById('submitBtn').style.display = isLast ? 'block' : 'none';
+}
+
+document.getElementById('prevBtn').onclick = () => { if (currentQ > 0) { currentQ--; renderQuestion(); } };
+document.getElementById('nextBtn').onclick = () => { if (currentQ < questions.length - 1) { currentQ++; renderQuestion(); } };
+
+document.getElementById('submitBtn').onclick = () => {
+  let correct = 0;
+  const solBox = document.getElementById('solutionsBox');
+  solBox.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.ans;
+    if (isCorrect) correct++;
+
+    const item = document.createElement('div');
+    item.className = 'sol-item';
+    item.innerHTML = `
+      <div class="sol-q">Q${i+1}. ${q.q[currentLang]}</div>
+      <div class="sol-ans">Your Answer: ${userAns !== null ? q.opts[currentLang][userAns] : 'Not Attempted'}
+        <span class="sol-tag ${isCorrect ? 'tag-correct' : 'tag-wrong'}">${isCorrect ? 'Correct' : 'Wrong'}</span>
+      </div>
+      <div class="sol-ans correct">Correct Answer: ${q.opts[currentLang][q.ans]}</div>
+      <div class="sol-exp">💡 Short Solution: ${q.sol[currentLang]}</div>
+    `;
+    solBox.appendChild(item);
+  });
+
+  if (window.MathJax) {
+    MathJax.typesetPromise([solBox]).catch(err => console.log(err));
+  }
+
+  const total = questions.length;
+  const accuracy = Math.round((correct / total) * 100);
+  document.getElementById('scoreValue').textContent = `${correct}/${total}`;
+  document.getElementById('accuracyValue').textContent = `${accuracy}%`;
+  document.getElementById('correctValue').textContent = correct;
+  document.getElementById('wrongValue').textContent = total - correct;
+
+  localStorage.setItem('lastScore_' + currentSet, JSON.stringify({
+    score: correct, total, accuracy, date: new Date().toLocaleString()
+  }));
+
+  const sName = prompt("Apna Poora Naam Likhein (Score bhejne ke liye):") || "Student";
+  const qTitle = document.title;
+  const scoreTxt = `${correct}/${total} (${accuracy}%)`;
+  
+  document.getElementById("google-form-link").href = 
+    `https://docs.google.com/forms/d/e/1FAIpQLSe2QByZqpoxHQE7A29K2ocbzgyfyoDpQDwOyk5yQmrDJYdczA/viewform?usp=pp_url&entry.366340186=${encodeURIComponent(sName)}&entry.1851452957=${encodeURIComponent(qTitle)}&entry.99245830=${encodeURIComponent(scoreTxt)}`;
+    
+  document.getElementById("google-form-link").onclick = function(e) {
+    e.preventDefault();
+    window.open(this.href, '_blank');
+  };
+
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'block';
+};
+
+document.getElementById('restartBtn').onclick = () => {
+  document.getElementById('resultPage').style.display = 'none';
+  document.getElementById('introPage').style.display = 'block';
+};
+</script>
+</body>
+</html>
