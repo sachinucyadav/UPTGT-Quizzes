@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Set Theory</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+  body { min-height:100vh; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); display:flex; justify-content:center; align-items:flex-start; padding:20px; transition:background 0.4s; }
+  .container { width:100%; max-width:820px; background:#fff; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,0.3); overflow:hidden; }
+  .header { background:linear-gradient(135deg,#5b6ee1,#8e54e9); color:#fff; padding:24px 28px; text-align:center; position:relative; }
+  .header h1 { font-size:26px; margin-bottom:6px; }
+  .header p { opacity:0.92; font-size:14px; }
+  .top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 24px; background:#f8f9fe; border-bottom:1px solid #eceef8; }
+  .hub-btn { background:#eef1ff; color:#4a5bd4; border:1.5px solid #cfd6f8; padding:7px 16px; border-radius:20px; font-size:13px; font-weight:600; cursor:pointer; }
+  .lang-toggle { display:flex; gap:8px; }
+  .lang-btn { padding:7px 18px; border:2px solid #5b6ee1; background:#fff; color:#5b6ee1; border-radius:20px; cursor:pointer; font-weight:600; font-size:13px; }
+  .lang-btn.active { background:#5b6ee1; color:#fff; }
+  .hub-area { padding:26px; }
+  .set-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; }
+  .set-card { border:2px solid #e4e8f7; border-radius:14px; padding:16px; text-align:center; cursor:pointer; transition:0.25s; background:#fff; }
+  .set-card:hover { transform:translateY(-3px); border-color:#5b6ee1; box-shadow:0 8px 20px rgba(91,110,225,0.15); }
+  .set-num { font-size:20px; font-weight:800; color:#5b6ee1; margin-bottom:4px; }
+  .set-lvl { font-size:12px; font-weight:600; color:#666; background:#f3f5fc; display:inline-block; padding:3px 10px; border-radius:12px; margin-bottom:8px; }
+  .set-score { font-size:12.5px; color:#11998e; font-weight:600; }
+  .intro { padding:36px 28px; text-align:center; display:none; }
+  .intro .badge { display:inline-block; background:#eef1ff; color:#5b6ee1; padding:7px 18px; border-radius:30px; font-weight:600; margin-bottom:16px; font-size:13px; }
+  .intro h2 { color:#333; margin-bottom:12px; font-size:22px; }
+  .intro p { color:#666; line-height:1.65; margin-bottom:18px; }
+  .details { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin:20px 0; }
+  .detail-card { background:#f7f8ff; border-radius:12px; padding:14px 22px; min-width:105px; }
+  .detail-card .num { font-size:22px; font-weight:700; color:#5b6ee1; }
+  .detail-card .lbl { font-size:12px; color:#888; margin-top:3px; }
+  .start-btn { background:linear-gradient(135deg,#5b6ee1,#8e54e9); color:#fff; border:none; padding:15px 44px; border-radius:30px; font-size:17px; font-weight:600; cursor:pointer; margin-top:10px; box-shadow:0 8px 20px rgba(91,110,225,0.35); }
+  .quiz-area, .result-area { padding:28px; display:none; }
+  .progress-bar { height:8px; background:#eee; border-radius:10px; margin-bottom:10px; overflow:hidden; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,#5b6ee1,#8e54e9); width:0%; transition:0.35s; }
+  .q-counter { font-size:13px; color:#888; margin-bottom:18px; text-align:right; }
+  .question { font-size:18.5px; color:#222; font-weight:600; margin-bottom:22px; line-height:1.5; }
+  .options { display:flex; flex-direction:column; gap:11px; }
+  .option { padding:14px 18px; border:2px solid #e0e3f0; border-radius:12px; cursor:pointer; font-size:15.5px; color:#333; display:flex; align-items:center; gap:12px; }
+  .option.selected { border-color:#5b6ee1; background:#eef1ff; }
+  .option .letter { width:28px; height:28px; border-radius:50%; background:#f0f0f5; display:flex; align-items:center; justify-content:center; font-weight:700; color:#666; flex-shrink:0; }
+  .option.selected .letter { background:#5b6ee1; color:#fff; }
+  .nav-btns { display:flex; justify-content:space-between; margin-top:26px; gap:10px; flex-wrap:wrap; }
+  .nav-btn { padding:12px 26px; border:none; border-radius:30px; font-weight:600; cursor:pointer; font-size:14.5px; }
+  .prev-btn { background:#f0f0f5; color:#555; }
+  .next-btn { background:linear-gradient(135deg,#5b6ee1,#8e54e9); color:#fff; }
+  .submit-btn { background:linear-gradient(135deg,#11998e,#38ef7d); color:#fff; }
+  .score-circle { width:144px; height:144px; border-radius:50%; background:conic-gradient(#5b6ee1 0deg,#5b6ee1 var(--deg),#eee var(--deg)); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; }
+  .score-inner { width:114px; height:114px; border-radius:50%; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .score-inner .big { font-size:30px; font-weight:800; color:#5b6ee1; }
+  .stats-row { display:flex; justify-content:center; gap:14px; margin:22px 0 26px; flex-wrap:wrap; }
+  .stat-box { background:#f7f8ff; border-radius:14px; padding:15px 22px; text-align:center; min-width:110px; }
+  .stat-box .val { font-size:24px; font-weight:700; color:#5b6ee1; }
+  .review-item { border:1px solid #eee; border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+  .review-q { font-weight:600; margin-bottom:6px; color:#222; }
+  .review-ans { font-size:14px; margin-top:4px; }
+  .solution-box { background:#f7f8ff; border-radius:8px; padding:10px 14px; margin-top:10px; font-size:14px; color:#555; line-height:1.55; border-left:3px solid #5b6ee1; }
+  .restart-btn { display:inline-block; margin:20px 8px 0; background:linear-gradient(135deg,#5b6ee1,#8e54e9); color:#fff; border:none; padding:13px 32px; border-radius:30px; font-size:15px; font-weight:600; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header" id="mainHeader">
+    <h1 id="headerTitle">Set Theory</h1>
+    <p id="headerSub">Select Set 01 to Set 08</p>
+  </div>
+  <div class="top-bar">
+    <button class="hub-btn" id="allSetsBtn" onclick="showHub()">☰ All Sets (01–08)</button>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnEn" onclick="setLang('en',this)">English</button>
+      <button class="lang-btn" id="btnHi" onclick="setLang('hi',this)">हिंदी</button>
+    </div>
+  </div>
+  <div class="hub-area" id="hubPage">
+    <div class="set-grid" id="setCardsBox"></div>
+  </div>
+  <div class="intro" id="introPage">
+    <div class="badge" id="badgeTxt"></div>
+    <h2 id="introTitle"></h2>
+    <p id="introDesc"></p>
+    <div class="details">
+      <div class="detail-card"><div class="num">10</div><div class="lbl" id="lblQ"></div></div>
+      <div class="detail-card"><div class="num">MCQ</div><div class="lbl" id="lblType"></div></div>
+      <div class="detail-card"><div class="num" id="lvlVal">Basic</div><div class="lbl" id="lblLvl"></div></div>
+    </div>
+    <button class="start-btn" onclick="startQuiz()" id="startBtn"></button>
+  </div>
+  <div class="quiz-area" id="quizPage">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="q-counter" id="qCounter"></div>
+    <div class="question" id="questionText"></div>
+    <div class="options" id="optionsBox"></div>
+    <div class="nav-btns">
+      <button class="nav-btn prev-btn" id="prevBtn" onclick="prevQ()"></button>
+      <button class="nav-btn next-btn" id="nextBtn" onclick="nextQ()"></button>
+      <button class="nav-btn submit-btn" id="submitBtn" onclick="submitQuiz()" style="display:none;"></button>
+    </div>
+  </div>
+  <div class="result-area" id="resultPage">
+    <div style="font-size:40px; text-align:center; margin-bottom:10px;" id="confetti">🎉</div>
+    <div class="score-circle" id="scoreCircle"><div class="score-inner"><div class="big" id="scoreBig"></div><div class="small" id="scoreLbl"></div></div></div>
+    <h2 style="text-align:center;" id="resultTitle"></h2>
+    <p style="text-align:center;" id="resultMsg"></p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="val" id="statScore"></div><div class="lbl" id="lblScore"></div></div>
+      <div class="stat-box"><div class="val" id="statAccuracy"></div><div class="lbl" id="lblAcc"></div></div>
+      <div class="stat-box"><div class="val" id="statCorrect"></div><div class="lbl" id="lblCorrect"></div></div>
+      <div class="stat-box"><div class="val" id="statWrong"></div><div class="lbl" id="lblWrong"></div></div>
+    </div>
+    <h3 id="reviewTitle" style="margin-bottom:15px; border-left:4px solid #5b6ee1; padding-left:10px;"></h3>
+    <div id="reviewBox"></div>
+    <div style="text-align:center;">
+      <button class="restart-btn" onclick="restartQuiz()" id="restartBtn"></button>
+      <button class="restart-btn" onclick="showHub()" id="backHubBtn"></button>
+    </div>
+  </div>
+</div>
+<script>
+const setsMeta = [
+  { id:1, num:"01", key:"setQuiz1_last", bg:"linear-gradient(135deg,#667eea,#764ba2)", hdr:"linear-gradient(135deg,#5b6ee1,#8e54e9)", accent:"#5b6ee1", lvlEn:"Basic", lvlHi:"प्रारंभिक", ans:[2,1,2,0,1,1,1,1,1,1], descEn:"This is your first step into the world of Sets. These 10 basic questions will test your understanding. No timer, no pressure. Just learn!", descHi:"यह समुच्चय (Sets) की दुनिया में आपका पहला कदम है। आराम से करें — कोई टाइमर नहीं, कोई दबाव नहीं। बस सीखें!" },
+  { id:2, num:"02", key:"setQuiz2_last", bg:"linear-gradient(135deg,#1e3c72,#2a5298)", hdr:"linear-gradient(135deg,#1e3c72,#2a5298)", accent:"#1e3c72", lvlEn:"Inter.", lvlHi:"मध्यम", ans:[2,1,1,0,0,1,1,3,1,0], descEn:"Now that you know the basics, let's step it up! This quiz covers subsets, power sets, proper subsets, and cardinality.", descHi:"अब जब आप मूल बातें जानते हैं, तो चलिए इसे आगे बढ़ाते हैं! इस क्विज़ में उपसमुच्चय, घात समुच्चय और कार्डिनैलिटी शामिल हैं।" },
+  { id:3, num:"03", key:"setQuiz3_last", bg:"linear-gradient(135deg,#3a1c71 0%,#d76d77 50%,#ffaf7b 100%)", hdr:"linear-gradient(135deg,#3a1c71,#d76d77)", accent:"#3a1c71", lvlEn:"Adv.", lvlHi:"उन्नत", ans:[0,1,1,1,2,1,0,2,0,1], descEn:"Now it's time for Set Operations, Venn Diagrams, and De Morgan's Laws.", descHi:"अब समुच्चय संक्रियाओं, वेन आरेखों और डी मॉर्गन के नियमों का समय है।" },
+  { id:4, num:"04", key:"setQuiz4_last", bg:"linear-gradient(135deg,#0f2027 0%,#203a43 50%,#2c5364 100%)", hdr:"linear-gradient(135deg,#0f2027,#2c5364)", accent:"#0f2027", lvlEn:"Expert", lvlHi:"विशेषज्ञ", ans:[2,0,1,2,0,1,1,3,2,2], descEn:"Cartesian products, symmetric differences, and 3-set Venn diagram formulas.", descHi:"कार्तीय गुणनफल, सममित अंतर और 3-समुच्चय वेन आरेख सूत्र।" },
+  { id:5, num:"05", key:"setQuiz5_last", bg:"linear-gradient(135deg,#FF416C,#FF4B2B)", hdr:"linear-gradient(135deg,#FF416C,#FF4B2B)", accent:"#d32f2f", lvlEn:"Adv+", lvlHi:"उन्नत+", ans:[0,0,0,1,1,2,1,2,0,0], descEn:"Sharpen your logic with Set Operations and Venn diagram word problems.", descHi:"समुच्चय संक्रियाओं और वेन आरेख शब्द समस्याओं के साथ अपने तर्क को तेज करें।" },
+  { id:6, num:"06", key:"setQuiz6_last", bg:"linear-gradient(135deg,#11998e,#38ef7d)", hdr:"linear-gradient(135deg,#0f9b0f,#11998e)", accent:"#2e7d32", lvlEn:"Exam", lvlHi:"परीक्षा", ans:[1,0,1,1,2,1,0,0,2,0], descEn:"Exam-oriented questions involving counting, set identities, and multi-set operations.", descHi:"परीक्षा-उन्मुख प्रश्न: गिनती, समुच्चय सर्वसमिकाएँ और बहु-समुच्चय संक्रियाएँ।" },
+  { id:7, num:"07", key:"setQuiz7_last", bg:"linear-gradient(135deg,#8E2DE2,#4A00E0)", hdr:"linear-gradient(135deg,#4A00E0,#8E2DE2)", accent:"#6a1b9a", lvlEn:"Master", lvlHi:"मास्टर", ans:[0,0,1,0,2,0,3,2,0,1], descEn:"Complex word problems, symmetric differences, and tricky identities.", descHi:"जटिल शब्द समस्याएँ, सममित अंतर और मुश्किल सर्वसमिकाएँ।" },
+  { id: 8, num:"08", key:"setQuiz8_last", bg:"linear-gradient(135deg,#232526,#414345)", hdr:"linear-gradient(135deg,#232526,#414345)", accent:"#333333", lvlEn:"Grand", lvlHi:"भव्य", ans:[0,1,2,1,1,1,0,0,1,0], descEn:"Grand finale with realistic exam word problems and Venn diagram formulas.", descHi:"भव्य समापन: यथार्थवादी परीक्षा शब्द समस्याएँ और वेन आरेख सूत्र।" }
+];
+
+const allQuestions = {
+  1: [
+    { en:{q:"Which of the following is a well-defined collection?",opts:["The set of all tall students","The set of all beautiful flowers","The set of all even numbers less than 10","The set of all good books"],sol:"A set must be well-defined. 'Even numbers less than 10' = {2,4,6,8} is clear. 'Tall', 'beautiful' are subjective."}, hi:{q:"निम्न में से कौन सा एक सुपरिभाषित संग्रह है?",opts:["सभी लंबे छात्रों का समुच्चय","सभी सुंदर फूलों का समुच्चय","10 से छोटी सभी सम संख्याओं का समुच्चय","सभी अच्छी किताबों का समुच्चय"],sol:"समुच्चय सुपरिभाषित होना चाहिए। '10 से छोटी सम संख्याएँ' = {2,4,6,8} स्पष्ट है।"} },
+    { en:{q:"The set A = {1, 2, 3, 4, 5} has how many elements?",opts:["4","5","6","Infinite"],sol:"Count the elements: 1,2,3,4,5. So n(A) = 5."}, hi:{q:"समुच्चय A = {1, 2, 3, 4, 5} में कितने अवयव हैं?",opts:["4","5","6","अनंत"],sol:"अवयव गिनें: 1,2,3,4,5 → कुल 5 अवयव हैं।"} },
+    { en:{q:"Which of these is the empty (null) set?",opts:["{0}","{∅}","The set of odd numbers divisible by 2","{1}"],sol:"An odd number can never be divisible by 2, so that set has no elements = ∅."}, hi:{q:"इनमें से कौन सा रिक्त समुच्चय है?",opts:["{0}","{∅}","2 से विभाज्य विषम संख्याओं का समुच्चय","{1}"],sol:"विषम संख्या 2 से कभी विभाज्य नहीं हो सकती, अतः वह समुच्चय रिक्त है।"} },
+    { en:{q:"If A = {a, b, c}, which of the following is TRUE?",opts:["a ∈ A","a ⊂ A","{a} ∈ A","A ∈ a"],sol:"'a' is an element of A, so a ∈ A."}, hi:{q:"यदि A = {a, b, c}, तो कौन सा सत्य है?",opts:["a ∈ A","a ⊂ A","{a} ∈ A","A ∈ a"],sol:"'a', A का अवयव है, इसलिए a ∈ A।"} },
+    { en:{q:"The set of all natural numbers is an example of:",opts:["Finite set","Infinite set","Empty set","Singleton set"],sol:"Natural numbers go on forever. So it is an infinite set."}, hi:{q:"सभी प्राकृत संख्याओं का समुच्चय किसका उदाहरण है?",opts:["परिमित समुच्चय","अपरिमित समुच्चय","रिक्त समुच्चय","एकल समुच्चय"],sol:"प्राकृत संख्याएँ अनंत तक चलती हैं। अतः यह अपरिमित समुच्चय है।"} },
+    { en:{q:"A set containing exactly one element is called:",opts:["Null set","Singleton set","Finite set","Universal set"],sol:"A set with exactly one element is called a singleton set."}, hi:{q:"ठीक एक अवयव वाले समुच्चय को क्या कहते हैं?",opts:["शून्य समुच्चय","एकल समुच्चय","परिमित समुच्चय","सार्वत्रिक समुच्चय"],sol:"ठीक एक अवयव वाले समुच्चय को एकल समुच्चय कहते हैं।"} },
+    { en:{q:"Which symbol means 'is a subset of'?",opts:["∈","⊂","∪","∩"],sol:"⊂ means 'is a subset of'. ∈ means 'is an element of'."}, hi:{q:"कौन सा चिह्न 'उपसमुच्चय है' को दर्शाता है?",opts:["∈","⊂","∪","∩"],sol:"⊂ का अर्थ है 'उपसमुच्चय है'।"} },
+    { en:{q:"If A = {1,2,3} and B = {2,3,4}, then A ∩ B = ?",opts:["{1,2,3,4}","{2,3}","{1,4}","{ }"],sol:"∩ means intersection (common elements). Common are 2 and 3."}, hi:{q:"यदि A = {1,2,3} और B = {2,3,4}, तो A ∩ B = ?",opts:["{1,2,3,4}","{2,3}","{1,4}","{ }"],sol:"∩ का अर्थ सर्वनिष्ठ है। सामान्य अवयव 2 और 3 हैं।"} },
+    { en:{q:"If A = {1,2,3} and B = {2,3,4}, then A ∪ B = ?",opts:["{2,3}","{1,2,3,4}","{1,4}","{ }"],sol:"∪ means union. Combining gives {1,2,3,4}."}, hi:{q:"यदि A = {1,2,3} और B = {2,3,4}, तो A ∪ B = ?",opts:["{2,3}","{1,2,3,4}","{1,4}","{ }"],sol:"∪ का अर्थ संघ है। मिलाने पर {1,2,3,4} प्राप्त होता है।"} },
+    { en:{q:"The order of elements in a set:",opts:["Matters","Does not matter","Depends on the set","Only matters for finite sets"],sol:"In set theory, order does NOT matter."}, hi:{q:"समुच्चय में अवयवों का क्रम:",opts:["मायने रखता है","मायने नहीं रखता","समुच्चय पर निर्भर करता है","केवल परिमित समुच्चय के लिए"],sol:"समुच्चय सिद्धांत में क्रम मायने नहीं रखता।"} }
+  ],
+  2: [
+    { en:{q:"If A = {1, 2, 3}, how many subsets does set A have?",opts:["3","6","8","9"],sol:"Formula for number of subsets is 2^n. Here n=3, so 2^3 = 8 subsets."}, hi:{q:"यदि A = {1, 2, 3}, तो समुच्चय A के कितने उपसमुच्चय होंगे?",opts:["3","6","8","9"],sol:"उपसमुच्चयों की संख्या का सूत्र 2^n है। यहाँ n=3, इसलिए 2^3 = 8 उपसमुच्चय।"} },
+    { en:{q:"The set of all subsets of a set A is called:",opts:["Universal set","Power set","Superset","Null set"],sol:"The collection of all subsets of a set A is called the power set of A, denoted by P(A)."}, hi:{q:"किसी समुच्चय A के सभी उपसमुच्चयों के समुच्चय को क्या कहते हैं?",opts:["सार्वत्रिक समुच्चय","घात समुच्चय (Power set)","महासमुच्चय","रिक्त समुच्चय"],sol:"समुच्चय A के सभी उपसमुच्चयों के संग्रह को A का घात समुच्चय कहते हैं।"} },
+    { en:{q:"What is the number of elements in the power set of an empty set?",opts:["0","1","2","Infinite"],sol:"Empty set ∅ has 0 elements. Power set P(∅) = {∅}, which has 1 element."}, hi:{q:"रिक्त समुच्चय के घात समुच्चय में कितने अवयव होते हैं?",opts:["0","1","2","अनंत"],sol:"रिक्त समुच्चय ∅ में 0 अवयव हैं। P(∅) = {∅}, जिसमें 1 अवयव होता है।"} },
+    { en:{q:"If A = {1, 2} and B = {1, 2, 3, 4}, then:",opts:["A ⊂ B","B ⊂ A","A = B","A ∉ B"],sol:"All elements of A are in B, and B has extra elements, so A ⊂ B."}, hi:{q:"यदि A = {1, 2} और B = {1, 2, 3, 4}, तो:",opts:["A ⊂ B","B ⊂ A","A = B","A ∉ B"],sol:"A के सभी अवयव B में हैं और B में अतिरिक्त अवयव हैं, इसलिए A ⊂ B।"} },
+    { en:{q:"Which of the following is true for any set A?",opts:["A ⊆ A","A ⊂ A","A = ∅","A ∉ A"],sol:"Every set is a subset of itself. Therefore, A ⊆ A is always true."}, hi:{q:"किसी भी समुच्चय A के लिए निम्न में से कौन सा सत्य है?",opts:["A ⊆ A","A ⊂ A","A = ∅","A ∉ A"],sol:"प्रत्येक समुच्चय स्वयं का उपसमुच्चय होता है। इसलिए A ⊆ A सत्य है।"} },
+    { en:{q:"If n(A) = 4, what is the number of proper subsets of A?",opts:["16","15","8","7"],sol:"Number of proper subsets = 2^n - 1. Here 2^4 - 1 = 15."}, hi:{q:"यदि n(A) = 4, तो A के उचित उपसमुच्चयों (proper subsets) की संख्या क्या है?",opts:["16","15","8","7"],sol:"उचित उपसमुच्चयों की संख्या = 2^n - 1। यहाँ 2^4 - 1 = 15।"} },
+    { en:{q:"If A = {1, 2, 3}, which of the following is NOT a subset of A?",opts:["{1, 2}","{∅}","{1, 3}","{1, 2, 3}"],sol:"{∅} contains the empty set as an element, which is not in A. So {∅} is not a subset of A."}, hi:{q:"यदि A = {1, 2, 3}, तो निम्न में से कौन A का उपसमुच्चय नहीं है?",opts:["{1, 2}","{∅}","{1, 3}","{1, 2, 3}"],sol:"{∅} में रिक्त समुच्चय अवयव के रूप में है जो A में नहीं है।"} },
+    { en:{q:"The number of elements in the power set of a set with 'n' elements is:",opts:["n","2n","n^2","2^n"],sol:"A set with n elements has 2^n subsets, so P(A) has 2^n elements."}, hi:{q:"'n' अवयवों वाले समुच्चय के घात समुच्चय में अवयवों की संख्या होती है:",opts:["n","2n","n^2","2^n"],sol:"n अवयवों वाले समुच्चय के घात समुच्चय में 2^n अवयव होते हैं।"} },
+    { en:{q:"If A ⊆ B and B ⊆ A, then:",opts:["A ≠ B","A = B","A ⊂ B","B ⊂ A"],sol:"If A ⊆ B and B ⊆ A, then both sets have the same elements, so A = B."}, hi:{q:"यदि A ⊆ B और B ⊆ A, तो:",opts:["A ≠ B","A = B","A ⊂ B","B ⊂ A"],sol:"दोनों समुच्चयों में बिल्कुल समान अवयव हैं, इसलिए A = B।"} },
+    { en:{q:"Which of the following is a universal set for A = {2, 4, 6}?",opts:["{1, 2, 3, 4, 5, 6, 7}","{2, 4}","{6}","{1, 3, 5}"],sol:"{1, 2, 3, 4, 5, 6, 7} contains all elements of A = {2, 4, 6}."}, hi:{q:"निम्न में से कौन A = {2, 4, 6} के लिए सार्वत्रिक समुच्चय (universal set) है?",opts:["{1, 2, 3, 4, 5, 6, 7}","{2, 4}","{6}","{1, 3, 5}"],sol:"{1, 2, 3, 4, 5, 6, 7} में A के सभी अवयव 2, 4, 6 मौजूद हैं।"} }
+  ],
+  3: [
+    { en:{q:"If A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7}, what is A - B?",opts:["{1, 2, 3}","{4, 5}","{6, 7}","{1, 2, 3, 4, 5, 6, 7}"],sol:"A - B means elements in A that are NOT in B → {1, 2, 3}."}, hi:{q:"यदि A = {1, 2, 3, 4, 5} और B = {4, 5, 6, 7}, तो A - B क्या है?",opts:["{1, 2, 3}","{4, 5}","{6, 7}","{1, 2, 3, 4, 5, 6, 7}"],sol:"A - B में A के वे अवयव आते हैं जो B में नहीं हैं → {1, 2, 3}।"} },
+    { en:{q:"What is the complement of the Universal Set (U)?",opts:["U","Empty set (∅)","Infinite set","Singleton set"],sol:"Complement of U is U' = ∅."}, hi:{q:"सार्वत्रिक समुच्चय (U) का पूरक क्या होता है?",opts:["U","रिक्त समुच्चय (∅)","अनंत समुच्चय","एकल समुच्चय"],sol:"सार्वत्रिक समुच्चय U का पूरक U' = ∅ होता है।"} },
+    { en:{q:"According to De Morgan's Law, (A ∪ B)' is equal to:",opts:["A' ∪ B'","A' ∩ B'","A ∩ B","A ∪ B"],sol:"De Morgan's Law: (A ∪ B)' = A' ∩ B'."}, hi:{q:"डी मॉर्गन के नियम के अनुसार, (A ∪ B)' किसके बराबर है?",opts:["A' ∪ B'","A' ∩ B'","A ∩ B","A ∪ B"],sol:"डी मॉर्गन के नियम से: (A ∪ B)' = A' ∩ B'।"} },
+    { en:{q:"If A ⊂ B, then A ∪ B = ?",opts:["A","B","Empty Set","Universal Set"],sol:"If A ⊂ B, then A ∪ B = B."}, hi:{q:"यदि A ⊂ B, तो A ∪ B = ?",opts:["A","B","रिक्त समुच्चय","सार्वत्रिक समुच्चय"],sol:"यदि A, B का उपसमुच्चय है, तो A ∪ B = B।"} },
+    { en:{q:"If A and B are disjoint sets, then A ∩ B = ?",opts:["A","B","∅","U"],sol:"Disjoint sets have no common elements, so A ∩ B = ∅."}, hi:{q:"यदि A और B असंयुक्त समुच्चय हैं, तो A ∩ B = ?",opts:["A","B","∅","U"],sol:"असंयुक्त समुच्चयों में कोई सामान्य अवयव नहीं होता, अतः A ∩ B = ∅।"} },
+    { en:{q:"What is A ∩ ∅?",opts:["A","∅","U","A'"],sol:"Intersection with empty set is always ∅."}, hi:{q:"A ∩ ∅ क्या है?",opts:["A","∅","U","A'"],sol:"रिक्त समुच्चय के साथ सर्वनिष्ठ हमेशा ∅ होता है।"} },
+    { en:{q:"If A = {1, 2, 3} and B = {3, 4, 5}, what is (A ∪ B) - (A ∩ B)?",opts:["{1, 2, 4, 5}","{3}","{1, 2, 3, 4, 5}","∅"],sol:"A ∪ B = {1,2,3,4,5}, A ∩ B = {3}. Difference = {1,2,4,5}."}, hi:{q:"यदि A = {1, 2, 3} और B = {3, 4, 5}, तो (A ∪ B) - (A ∩ B) क्या है?",opts:["{1, 2, 4, 5}","{3}","{1, 2, 3, 4, 5}","∅"],sol:"A ∪ B = {1,2,3,4,5}, A ∩ B = {3}। अंतर = {1,2,4,5}।"} },
+    { en:{q:"The set (A ∪ B)' is represented in a Venn diagram by the region:",opts:["Inside both circles","Inside at least one circle","Outside both circles","Only inside A"],sol:"(A ∪ B)' is outside both circles inside U."}, hi:{q:"वेन आरेख में (A ∪ B)' को किस क्षेत्र द्वारा दर्शाया जाता है?",opts:["दोनों वृत्तों के अंदर","कम से कम एक वृत्त के अंदर","दोनों वृत्तों के बाहर","केवल A के अंदर"],sol:"(A ∪ B)' दोनों वृत्तों के बाहर के क्षेत्र को दर्शाता है।"} },
+    { en:{q:"A - B is equivalent to:",opts:["A ∩ B'","A' ∩ B","A ∪ B'","A' ∪ B"],sol:"A - B = A ∩ B'."}, hi:{q:"A - B किसके बराबर है?",opts:["A ∩ B'","A' ∩ B","A ∪ B'","A' ∪ B"],sol:"A - B, A ∩ B' के तुल्य है।"} },
+    { en:{q:"In a class of 40 students, 20 play Cricket, 15 play Football, and 5 play both. How many play at least one game?",opts:["35","30","25","40"],sol:"n(A ∪ B) = 20 + 15 - 5 = 30."}, hi:{q:"40 छात्रों की कक्षा में, 20 क्रिकेट, 15 फुटबॉल और 5 दोनों खेलते हैं। कम से कम एक खेल कितने खेलते हैं?",opts:["35","30","25","40"],sol:"n(A ∪ B) = 20 + 15 - 5 = 30।"} }
+  ],
+  4: [
+    { en:{q:"If A = {1, 2, 3, 4}, how many elements are in P(A) × A?",opts:["16","32","64","128"],sol:"n(P(A)) = 2^4 = 16, n(A) = 4 → 16 × 4 = 64."}, hi:{q:"यदि A = {1, 2, 3, 4}, तो P(A) × A में कितने अवयव हैं?",opts:["16","32","64","128"],sol:"n(P(A)) = 16, n(A) = 4 → 16 × 4 = 64।"} },
+    { en:{q:"Simplify: (A ∪ B) ∩ (A ∪ B')",opts:["A","B","A ∪ B","A ∩ B"],sol:"A ∪ (B ∩ B') = A ∪ ∅ = A."}, hi:{q:"सरल करें: (A ∪ B) ∩ (A ∪ B')",opts:["A","B","A ∪ B","A ∩ B"],sol:"A ∪ (B ∩ B') = A ∪ ∅ = A।"} },
+    { en:{q:"In a survey of 100 people, 60 read English, 50 read Hindi, and 30 read both. How many read NEITHER?",opts:["10","20","30","40"],sol:"n(E ∪ H) = 60 + 50 - 30 = 80. Neither = 100 - 80 = 20."}, hi:{q:"100 लोगों में 60 अंग्रेजी, 50 हिंदी और 30 दोनों पढ़ते हैं। कितने कोई भी नहीं पढ़ते?",opts:["10","20","30","40"],sol:"n(E ∪ H) = 80। कोई नहीं = 100 - 80 = 20।"} },
+    { en:{q:"If A and B are subsets of U, then A ∩ (A ∪ B)' is:",opts:["A","B","∅","U"],sol:"A ∩ (A' ∩ B') = ∅."}, hi:{q:"यदि A और B, U के उपसमुच्चय हैं, तो A ∩ (A ∪ B)' क्या है?",opts:["A","B","∅","U"],sol:"A ∩ (A' ∩ B') = ∅।"} },
+    { en:{q:"What is the Cartesian product A × B if A = {1, 2} and B = {a, b}?",opts:["{(1,a), (1,b), (2,a), (2,b)}","{(1,a), (2,b)}","{(a,1), (b,2)}","{1,2,a,b}"],sol:"A × B = {(1,a), (1,b), (2,a), (2,b)}."}, hi:{q:"यदि A = {1, 2} और B = {a, b}, तो कार्तीय गुणनफल A × B क्या है?",opts:["{(1,a), (1,b), (2,a), (2,b)}","{(1,a), (2,b)}","{(a,1), (b,2)}","{1,2,a,b}"],sol:"A × B = {(1,a), (1,b), (2,a), (2,b)}।"} },
+    { en:{q:"If n(A) = 8, n(B) = 6, and n(A ∩ B) = 4, find n(A Δ B).",opts:["4","6","8","10"],sol:"n(A Δ B) = 8 + 6 - 2(4) = 6."}, hi:{q:"यदि n(A) = 8, n(B) = 6, और n(A ∩ B) = 4, तो n(A Δ B) ज्ञात करें।",opts:["4","6","8","10"],sol:"n(A Δ B) = 8 + 6 - 2(4) = 6।"} },
+    { en:{q:"The set A ∪ B can be expressed as:",opts:["(A - B) ∪ (B - A)","(A ∩ B) ∪ (A - B) ∪ (B - A)","(A - B) ∩ B","(A ∩ B) - B"],sol:"A ∪ B = (A ∩ B) ∪ (A - B) ∪ (B - A)."}, hi:{q:"समुच्चय A ∪ B को इस प्रकार व्यक्त किया जा सकता है:",opts:["(A - B) ∪ (B - A)","(A ∩ B) ∪ (A - B) ∪ (B - A)","(A - B) ∩ B","(A ∩ B) - B"],sol:"A ∪ B = (A ∩ B) ∪ (A - B) ∪ (B - A)।"} },
+    { en:{q:"If A ⊂ B, then which of the following is FALSE?",opts:["A ∪ B = B","A ∩ B = A","A - B = ∅","B - A = ∅"],sol:"If A ⊂ B, B has extra elements, so B - A ≠ ∅."}, hi:{q:"यदि A ⊂ B, तो निम्न में से कौन सा असत्य है?",opts:["A ∪ B = B","A ∩ B = A","A - B = ∅","B - A = ∅"],sol:"यदि A ⊂ B, तो B - A ≠ ∅ होता है।"} },
+    { en:{q:"In a group of 50 people, 30 like tea, 25 like coffee, and 10 like neither. How many like BOTH?",opts:["5","10","15","20"],sol:"40 = 30 + 25 - x → x = 15."}, hi:{q:"50 लोगों में 30 को चाय, 25 को कॉफी और 10 को कुछ नहीं पसंद। कितनों को दोनों पसंद हैं?",opts:["5","10","15","20"],sol:"40 = 30 + 25 - x → x = 15।"} },
+    { en:{q:"For three sets A, B, and C, n(A ∪ B ∪ C) is:",opts:["n(A)+n(B)+n(C)","n(A)+n(B)+n(C) - n(A∩B) - n(B∩C) - n(A∩C)","n(A)+n(B)+n(C) - n(A∩B) - n(B∩C) - n(A∩C) + n(A∩B∩C)","n(A)+n(B)+n(C) + n(A∩B∩C)"],sol:"Inclusion-exclusion adds triple intersection back at the end."}, hi:{q:"तीन समुच्चयों A, B और C के लिए n(A ∪ B ∪ C) क्या है?",opts:["n(A)+n(B)+n(C)","n(A)+n(B)+n(C) - n(A∩B) - n(B∩C) - n(A∩C)","n(A)+n(B)+n(C) - n(A∩B) - n(B∩C) - n(A∩C) + n(A∩B∩C)","n(A)+n(B)+n(C) + n(A∩B∩C)"],sol:"समावेशन-अपवर्जन सूत्र में अंत में + n(A∩B∩C) जुड़ता है।"} }
+  ]
+};
+Object.assign(allQuestions, {
+  5: [
+    { en:{q:"If A = {1, 2, 3}, B = {3, 4, 5}, what is A - B?",opts:["{1, 2}","{4, 5}","{3}","{1, 2, 3, 4, 5}"],sol:"Remove '3' from A → {1, 2}."}, hi:{q:"यदि A = {1, 2, 3}, B = {3, 4, 5}, तो A - B क्या है?",opts:["{1, 2}","{4, 5}","{3}","{1, 2, 3, 4, 5}"],sol:"A से '3' हटाने पर {1, 2} प्राप्त होता है।"} },
+    { en:{q:"Simplify: A ∩ (B ∪ A')",opts:["A ∩ B","A ∪ B","A","B"],sol:"(A ∩ B) ∪ (A ∩ A') = A ∩ B."}, hi:{q:"सरल करें: A ∩ (B ∪ A')",opts:["A ∩ B","A ∪ B","A","B"],sol:"(A ∩ B) ∪ (A ∩ A') = A ∩ B।"} },
+    { en:{q:"In a class, 40 like Maths, 30 like Science, 15 like both. How many like ONLY Maths?",opts:["25","15","10","40"],sol:"Only Maths = 40 - 15 = 25."}, hi:{q:"एक कक्षा में 40 को गणित, 30 को विज्ञान, 15 को दोनों पसंद हैं। कितनों को केवल गणित पसंद है?",opts:["25","15","10","40"],sol:"केवल गणित = 40 - 15 = 25।"} },
+    { en:{q:"What is the complement of the empty set (∅')?",opts:["∅","U (Universal Set)","A","None"],sol:"Complement of empty set is U."}, hi:{q:"रिक्त समुच्चय (∅') का पूरक क्या है?",opts:["∅","U (सार्वत्रिक समुच्चय)","A","कोई नहीं"],sol:"रिक्त समुच्चय का पूरक सार्वत्रिक समुच्चय U होता है।"} },
+    { en:{q:"If A = {x, y, z}, what is P(A) (Power set)?",opts:["{x, y, z}","{∅, {x}, {y}, {z}, {x,y}, {y,z}, {x,z}, {x,y,z}}","{∅, {x}, {y}, {z}}","{x, y, z, ∅}"],sol:"Power set has all 2^3 = 8 subsets including ∅ and A."}, hi:{q:"यदि A = {x, y, z}, तो P(A) (घात समुच्चय) क्या है?",opts:["{x, y, z}","{∅, {x}, {y}, {z}, {x,y}, {y,z}, {x,z}, {x,y,z}}","{∅, {x}, {y}, {z}}","{x, y, z, ∅}"],sol:"घात समुच्चय में सभी 8 उपसमुच्चय होते हैं।"} },
+    { en:{q:"Which of the following is an identity for sets?",opts:["A ∪ A = A","A ∩ A = A","Both A and B","A ∪ ∅ = A"],sol:"A ∪ A = A, A ∩ A = A, and A ∪ ∅ = A are all identities."}, hi:{q:"निम्न में से कौन समुच्चयों के लिए एक सर्वसमिका है?",opts:["A ∪ A = A","A ∩ A = A","A और B दोनों","A ∪ ∅ = A"],sol:"A ∪ A = A और A ∩ A = A दोनों सर्वसमिकाएँ हैं।"} },
+    { en:{q:"If A ⊆ B, then A ∩ B = ?",opts:["B","A","∅","U"],sol:"If A ⊆ B, then A ∩ B = A."}, hi:{q:"यदि A ⊆ B, तो A ∩ B = ?",opts:["B","A","∅","U"],sol:"यदि A, B का उपसमुच्चय है, तो A ∩ B = A।"} },
+    { en:{q:"In a survey, 70% like tea, 60% like coffee. If everyone likes at least one, what % like both?",opts:["10%","20%","30%","40%"],sol:"100 = 70 + 60 - x → x = 30%."}, hi:{q:"एक सर्वेक्षण में 70% चाय, 60% कॉफी पसंद करते हैं। यदि सभी को कम से कम एक पसंद है, तो कितने % को दोनों पसंद हैं?",opts:["10%","20%","30%","40%"],sol:"100 = 70 + 60 - x → x = 30%।"} },
+    { en:{q:"The sets {1, 2} and {2, 1} are:",opts:["Equal","Disjoint","Equivalent but not equal","Infinite"],sol:"Order of elements does not matter, so {1,2} = {2,1}."}, hi:{q:"समुच्चय {1, 2} और {2, 1} हैं:",opts:["बराबर","असंयुक्त","समतुल्य लेकिन बराबर नहीं","अनंत"],sol:"क्रम बदलने से समुच्चय नहीं बदलता, अतः वे बराबर हैं।"} },
+    { en:{q:"For sets A and B, A - (A - B) equals:",opts:["A ∩ B","A ∪ B","A - B","B - A"],sol:"A - (A - B) = A ∩ B."}, hi:{q:"समुच्चय A और B के लिए, A - (A - B) किसके बराबर है?",opts:["A ∩ B","A ∪ B","A - B","B - A"],sol:"A - (A - B) हमेशा A ∩ B के बराबर होता है।"} }
+  ],
+  6: [
+    { en:{q:"If a set A has 3 elements, how many subsets does A have?",opts:["2","8","4","5"],sol:"Number of subsets = 2^n. For n = 3, 2^3 = 8."}, hi:{q:"यदि समुच्चय A में 3 अवयव हैं, तो A के कितने उपसमुच्चय होंगे?",opts:["2","8","4","5"],sol:"उपसमुच्चयों की संख्या = 2^n। यहाँ n = 3 के लिए 2^3 = 8।"} },
+    { en:{q:"Which of the following is equivalent to (A ∩ B) ∪ (A ∩ B')?",opts:["A","B","A ∪ B","∅"],sol:"A ∩ (B ∪ B') = A ∩ U = A."}, hi:{q:"निम्न में से कौन (A ∩ B) ∪ (A ∩ B') के बराबर है?",opts:["A","B","A ∪ B","∅"],sol:"A ∩ (B ∪ B') = A ∩ U = A।"} },
+    { en:{q:"If n(A) = 12, n(B) = 15, and n(A ∪ B) = 20, find n(A ∩ B).",opts:["5","7","8","10"],sol:"20 = 12 + 15 - x → x = 7."}, hi:{q:"यदि n(A) = 12, n(B) = 15, और n(A ∪ B) = 20, तो n(A ∩ B) ज्ञात करें।",opts:["5","7","8","10"],sol:"20 = 12 + 15 - x → x = 7।"} },
+    { en:{q:"If A = {1, 2, 3, 4, 5}, how many proper subsets does A have?",opts:["32","31","30","16"],sol:"2^5 - 1 = 32 - 1 = 31."}, hi:{q:"यदि A = {1, 2, 3, 4, 5}, तो A के कितने उचित उपसमुच्चय हैं?",opts:["32","31","30","16"],sol:"2^5 - 1 = 32 - 1 = 31।"} },
+    { en:{q:"What is A ∪ A'?",opts:["∅","A","U (Universal Set)","A'"],sol:"A ∪ A' = U."}, hi:{q:"A ∪ A' क्या है?",opts:["∅","A","U (सार्वत्रिक समुच्चय)","A'"],sol:"A ∪ A' = U होता है।"} },
+    { en:{q:"In a class, 60% passed English, 50% passed Maths, 30% passed both. What % failed in both?",opts:["10%","20%","30%","40%"],sol:"Passed at least one = 80% → Failed in both = 20%."}, hi:{q:"एक कक्षा में 60% अंग्रेजी, 50% गणित और 30% दोनों में पास हुए। कितने % दोनों में फेल हुए?",opts:["10%","20%","30%","40%"],sol:"कम से कम एक में पास = 80% → दोनों में फेल = 20%।"} },
+    { en:{q:"Simplify: (A ∪ B)' ∪ (A' ∩ B)",opts:["A'","B'","A","B"],sol:"(A' ∩ B') ∪ (A' ∩ B) = A' ∩ U = A'."}, hi:{q:"सरल करें: (A ∪ B)' ∪ (A' ∩ B)",opts:["A'","B'","A","B"],sol:"(A' ∩ B') ∪ (A' ∩ B) = A'।"} },
+    { en:{q:"If n(A) = 25, n(B) = 20, and n(A ∩ B) = 10, then n(A Δ B) is:",opts:["25","35","15","45"],sol:"25 + 20 - 2(10) = 25."}, hi:{q:"यदि n(A) = 25, n(B) = 20, और n(A ∩ B) = 10, तो n(A Δ B) है:",opts:["25","35","15","45"],sol:"25 + 20 - 2(10) = 25।"} },
+    { en:{q:"The number of elements in P(P(∅)) is:",opts:["0","1","2","4"],sol:"P(∅) has 1 element, so P(P(∅)) has 2^1 = 2 elements."}, hi:{q:"P(P(∅)) में अवयवों की संख्या है:",opts:["0","1","2","4"],sol:"P(∅) में 1 अवयव है, अतः P(P(∅)) में 2^1 = 2 अवयव हैं।"} },
+    { en:{q:"If A = {1, 2, 3}, B = {3, 4}, C = {4, 5, 6}, what is A ∩ (B ∪ C)?",opts:["{3}","{4}","{3, 4}","∅"],sol:"B ∪ C = {3,4,5,6}. Common with A is {3}."}, hi:{q:"यदि A = {1, 2, 3}, B = {3, 4}, C = {4, 5, 6}, तो A ∩ (B ∪ C) क्या है?",opts:["{3}","{4}","{3, 4}","∅"],sol:"B ∪ C = {3,4,5,6}। A के साथ सामान्य अवयव {3} है।"} }
+  ],
+  7: [
+    { en:{q:"In a group of 100 people, 60 speak Hindi, 40 speak English, and 20 speak both. How many speak only ONE language?",opts:["60","70","80","40"],sol:"Only Hindi = 40, Only English = 20 → Total = 60."}, hi:{q:"100 लोगों में 60 हिंदी, 40 अंग्रेजी और 20 दोनों बोलते हैं। कितने केवल एक भाषा बोलते हैं?",opts:["60","70","80","40"],sol:"केवल हिंदी = 40, केवल अंग्रेजी = 20 → कुल = 60।"} },
+    { en:{q:"If n(A) = 10, n(B) = 15, and A and B are disjoint sets, then n(A ∪ B) is:",opts:["25","5","10","15"],sol:"Disjoint sets: n(A ∪ B) = 10 + 15 = 25."}, hi:{q:"यदि n(A) = 10, n(B) = 15, और A और B असंयुक्त समुच्चय हैं, तो n(A ∪ B) है:",opts:["25","5","10","15"],sol:"असंयुक्त समुच्चयों के लिए n(A ∪ B) = 10 + 15 = 25।"} },
+    { en:{q:"If A = {1, 2, 3} and B = {4, 5}, what is the number of elements in A × B?",opts:["5","6","8","2"],sol:"3 × 2 = 6 ordered pairs."}, hi:{q:"यदि A = {1, 2, 3} और B = {4, 5}, तो A × B में अवयवों की संख्या क्या है?",opts:["5","6","8","2"],sol:"3 × 2 = 6 क्रमित युग्म।"} },
+    { en:{q:"The symmetric difference A Δ B is equal to:",opts:["(A ∪ B) - (A ∩ B)","(A - B) ∩ (B - A)","A ∪ B","A ∩ B"],sol:"A Δ B = (A ∪ B) - (A ∩ B)."}, hi:{q:"सममित अंतर A Δ B किसके बराबर है:",opts:["(A ∪ B) - (A ∩ B)","(A - B) ∩ (B - A)","A ∪ B","A ∩ B"],sol:"A Δ B = (A ∪ B) - (A ∩ B)।"} },
+    { en:{q:"If A has 3 elements and B has 4 elements, what is the maximum number of elements in A ∪ B?",opts:["3","4","7","12"],sol:"Maximum occurs when disjoint: 3 + 4 = 7."}, hi:{q:"यदि A में 3 और B में 4 अवयव हैं, तो A ∪ B में अधिकतम कितने अवयव हो सकते हैं?",opts:["3","4","7","12"],sol:"अधिकतम मान = 3 + 4 = 7।"} },
+    { en:{q:"In a class of 50 students, 30 play Cricket, 25 play Football. If 10 play neither, how many play BOTH?",opts:["15","10","5","20"],sol:"40 = 30 + 25 - x → x = 15."}, hi:{q:"50 छात्रों में 30 क्रिकेट, 25 फुटबॉल खेलते हैं। यदि 10 कोई नहीं खेलते, तो कितने दोनों खेलते हैं?",opts:["15","10","5","20"],sol:"40 = 30 + 25 - x → x = 15।"} },
+    { en:{q:"What is (A ∪ B)' ∩ A'?",opts:["A' ∩ B'","A'","B'","(A ∪ B)'"],sol:"(A' ∩ B') ∩ A' = A' ∩ B' = (A ∪ B)'."}, hi:{q:"(A ∪ B)' ∩ A' क्या है?",opts:["A' ∩ B'","A'","B'","(A ∪ B)'"],sol:"(A ∪ B)' ∩ A' = (A ∪ B)'।"} },
+    { en:{q:"If A ⊆ B, then A ∩ B' is:",opts:["A","B","∅","A'"],sol:"If A ⊆ B, there are no elements in A outside B, so A ∩ B' = ∅."}, hi:{q:"यदि A ⊆ B, तो A ∩ B' क्या है?",opts:["A","B","∅","A'"],sol:"यदि A ⊆ B, तो A ∩ B' = ∅ होता है।"} },
+    { en:{q:"In a survey, 65% read Newspaper A, 50% read Newspaper B, and 25% read both. What % read neither?",opts:["10%","15%","20%","25%"],sol:"At least one = 90% → Neither = 10%."}, hi:{q:"65% अखबार A, 50% अखबार B और 25% दोनों पढ़ते हैं। कितने % कोई भी नहीं पढ़ते?",opts:["10%","15%","20%","25%"],sol:"कम से कम एक = 90% → कोई नहीं = 10%।"} },
+    { en:{q:"If P(A) has 32 elements, how many elements does set A have?",opts:["4","5","6","32"],sol:"2^n = 32 → n = 5."}, hi:{q:"यदि P(A) में 32 अवयव हैं, तो समुच्चय A में कितने अवयव हैं?",opts:["4","5","6","32"],sol:"2^n = 32 → n = 5।"} }
+  ],
+  8: [
+    { en:{q:"In a town of 500 people, 200 read A, 150 read B, 100 read C. 50 read A&B, 40 read B&C, 30 read A&C, 20 read all three. At least one?",opts:["350","420","370","400"],sol:"450 - 120 + 20 = 350."}, hi:{q:"500 लोगों में 200 A, 150 B, 100 C पढ़ते हैं। 50 A&B, 40 B&C, 30 A&C, 20 तीनों पढ़ते हैं। कम से कम एक?",opts:["350","420","370","400"],sol:"450 - 120 + 20 = 350।"} },
+    { en:{q:"If n(A) = 20, n(B) = 30, and n(A ∪ B) = 40, find n(A ∩ B).",opts:["5","10","15","20"],sol:"20 + 30 - 40 = 10."}, hi:{q:"यदि n(A) = 20, n(B) = 30, और n(A ∪ B) = 40, तो n(A ∩ B) ज्ञात करें।",opts:["5","10","15","20"],sol:"20 + 30 - 40 = 10।"} },
+    { en:{q:"If A = {1, 2, 3}, how many elements are there in P(A) × P(A)?",opts:["8","16","64","81"],sol:"8 × 8 = 64."}, hi:{q:"यदि A = {1, 2, 3}, तो P(A) × P(A) में कितने अवयव हैं?",opts:["8","16","64","81"],sol:"8 × 8 = 64।"} },
+    { en:{q:"In a group of 100 students, 60 like Math, 40 like Physics. If 20 like both, how many like NEITHER?",opts:["10","20","30","40"],sol:"80 like at least one → 100 - 80 = 20 like neither."}, hi:{q:"100 छात्रों में 60 गणित, 40 भौतिकी पसंद करते हैं। यदि 20 दोनों पसंद करते हैं, तो कितनों को कोई नहीं?",opts:["10","20","30","40"],sol:"कम से कम एक = 80 → कोई नहीं = 20।"} },
+    { en:{q:"If A - B = {1, 2} and B - A = {3, 4}, and A ∩ B = {5}, what is A ∪ B?",opts:["{1, 2, 3, 4}","{1, 2, 3, 4, 5}","{1, 2, 5}","{3, 4, 5}"],sol:"A ∪ B = {1, 2, 3, 4, 5}."}, hi:{q:"यदि A - B = {1, 2}, B - A = {3, 4} और A ∩ B = {5}, तो A ∪ B क्या है?",opts:["{1, 2, 3, 4}","{1, 2, 3, 4, 5}","{1, 2, 5}","{3, 4, 5}"],sol:"A ∪ B = {1, 2, 3, 4, 5}।"} },
+    { en:{q:"Which of the following is always true for any two sets A and B?",opts:["A - B = B - A","(A ∪ B)' = A' ∩ B'","A ⊆ B always","A ∩ B = A ∪ B"],sol:"De Morgan's Law (A ∪ B)' = A' ∩ B' is always true."}, hi:{q:"किन्हीं दो समुच्चयों A और B के लिए निम्न में से कौन सा हमेशा सत्य है?",opts:["A - B = B - A","(A ∪ B)' = A' ∩ B'","A ⊆ B हमेशा","A ∩ B = A ∪ B"],sol:"डी मॉर्गन का नियम हमेशा सत्य होता है।"} },
+    { en:{q:"If n(U) = 100, n(A) = 60, find n(A').",opts:["40","60","100","20"],sol:"100 - 60 = 40."}, hi:{q:"यदि n(U) = 100, n(A) = 60, तो n(A') ज्ञात करें।",opts:["40","60","100","20"],sol:"100 - 60 = 40।"} },
+    { en:{q:"In a class of 40, 25 passed Maths, 20 Science, 10 both. How many passed in EXACTLY one subject?",opts:["25","30","20","35"],sol:"(25 - 10) + (20 - 10) = 15 + 10 = 25."}, hi:{q:"40 में 25 गणित, 20 विज्ञान, 10 दोनों में पास। कितने ठीक एक विषय में पास हुए?",opts:["25","30","20","35"],sol:"(25 - 10) + (20 - 10) = 25।"} },
+    { en:{q:"If A = {1, 2} and B = {3, 4}, what is A × B?",opts:["{1, 2, 3, 4}","{(1,3), (1,4), (2,3), (2,4)}","{(1,2), (3,4)}","{ }"],sol:"A × B = {(1,3), (1,4), (2,3), (2,4)}."}, hi:{q:"यदि A = {1, 2} और B = {3, 4}, तो A × B क्या है?",opts:["{1, 2, 3, 4}","{(1,3), (1,4), (2,3), (2,4)}","{(1,2), (3,4)}","{ }"],sol:"A × B = {(1,3), (1,4), (2,3), (2,4)}।"} },
+    { en:{q:"In a survey of 100 people, 60 like Tea, 50 like Coffee, and 30 like both. How many like ONLY Tea?",opts:["30","40","50","20"],sol:"Only Tea = 60 - 30 = 30."}, hi:{q:"100 लोगों में 60 को चाय, 50 को कॉफी और 30 को दोनों पसंद हैं। कितनों को केवल चाय पसंद है?",opts:["30","40","50","20"],sol:"केवल चाय = 60 - 30 = 30।"} }
+  ]
+});
+let lang = 'en', activeSetId = null, current = 0, answers = new Array(10).fill(null), mode = 'hub';
+
+const ui = {
+  en:{ hubSub:"Select Set 01 to Set 08", qLbl:"Questions", tLbl:"Type", lLbl:"Level", start:"🚀 Start Quiz", qCnt:(c,t)=>`Question ${c} of ${t}`, prev:"← Previous", next:"Next →", submit:"✅ Submit Quiz", resTitle:"Quiz Complete!", score:"Score", acc:"Accuracy", corr:"Correct", wrg:"Wrong", rev:"📝 Solutions & Review", retry:"🔄 Try Again", backHub:"📚 All Sets", yourAns:"Your answer", corrAns:"Correct answer", noAtt:"Not attempted", cTxt:"Correct", wTxt:"Wrong", sol:"Solution", lastSc:s=>`Last Score: ${s}/10`, noSc:"Not attempted yet", setWord:"Set", m1:"🏆 Excellent! Great job!", m2:"👏 Good job! Keep practicing.", m3:"👍 Nice try! Review solutions.", m4:"📖 Read the solutions and try again!" },
+  hi:{ hubSub:"Set 01 से Set 08 चुनें", qLbl:"प्रश्न", tLbl:"प्रकार", lLbl:"स्तर", start:"🚀 क्विज़ शुरू करें", qCnt:(c,t)=>`प्रश्न ${c} / ${t}`, prev:"← पिछला", next:"अगला →", submit:"✅ क्विज़ सबमिट करें", resTitle:"क्विज़ पूर्ण!", score:"स्कोर", acc:"सटीकता", corr:"सही", wrg:"गलत", rev:"📝 समाधान और समीक्षा", retry:"🔄 फिर से प्रयास करें", backHub:"📚 सभी सेट", yourAns:"आपका उत्तर", corrAns:"सही उत्तर", noAtt:"प्रयास नहीं किया", cTxt:"सही", wTxt:"गलत", sol:"समाधान", lastSc:s=>`पिछला स्कोर: ${s}/10`, noSc:"अभी प्रयास नहीं किया", setWord:"सेट", m1:"🏆 शानदार! बहुत बढ़िया!", m2:"👏 अच्छा किया! अभ्यास जारी रखें।", m3:"👍 अच्छा प्रयास! समाधान देखें।", m4:"📖 समाधान पढ़ें और फिर प्रयास करें!" }
+};
+
+function getSetMeta(){ return setsMeta.find(s=>s.id===activeSetId) || setsMeta[0]; }
+
+function setLang(l, btn){
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderUI();
+}
+
+function applyTheme(meta){
+  document.body.style.background = meta ? meta.bg : "linear-gradient(135deg,#667eea 0%,#764ba2 100%)";
+  document.getElementById('mainHeader').style.background = meta ? meta.hdr : "linear-gradient(135deg,#5b6ee1,#8e54e9)";
+}
+
+function showHub(){
+  mode = 'hub';
+  applyTheme(null);
+  document.getElementById('hubPage').style.display='block';
+  document.getElementById('introPage').style.display='none';
+  document.getElementById('quizPage').style.display='none';
+  document.getElementById('resultPage').style.display='none';
+  renderUI();
+}
+
+function openSet(id){
+  activeSetId = id;
+  mode = 'intro';
+  current = 0;
+  answers = new Array(10).fill(null);
+  applyTheme(getSetMeta());
+  document.getElementById('hubPage').style.display='none';
+  document.getElementById('introPage').style.display='block';
+  document.getElementById('quizPage').style.display='none';
+  document.getElementById('resultPage').style.display='none';
+  renderUI();
+}
+
+function renderUI(){
+  const t = ui[lang];
+  document.getElementById('setCardsBox').innerHTML = setsMeta.map(m=>{
+    const sc = localStorage.getItem(m.key);
+    return `<div class="set-card" onclick="openSet(${m.id})">
+      <div class="set-num" style="color:${m.accent}">${t.setWord} ${m.num}</div>
+      <div class="set-lvl">${lang==='en'?m.lvlEn:m.lvlHi}</div>
+      <div class="set-score">${sc!==null?'✔ '+t.lastSc(sc):t.noSc}</div>
+    </div>`;
+  }).join('');
+
+  const m = getSetMeta();
+  document.getElementById('headerTitle').textContent = mode==='hub' ? 'Set Theory' : `${t.setWord} ${m.num}`;
+  document.getElementById('headerSub').textContent = mode==='hub' ? t.hubSub : `${lang==='en'?m.lvlEn:m.lvlHi} · 10 ${t.qLbl}`;
+  document.getElementById('badgeTxt').textContent = `${(lang==='en'?m.lvlEn:m.lvlHi).toUpperCase()} · ${t.setWord.toUpperCase()} ${m.num}`;
+  document.getElementById('introTitle').textContent = `Set Theory — ${t.setWord} ${m.num}`;
+  document.getElementById('introDesc').textContent = lang==='en'?m.descEn:m.descHi;
+  document.getElementById('lvlVal').textContent = lang==='en'?m.lvlEn:m.lvlHi;
+  document.getElementById('lblQ').textContent = t.qLbl; document.getElementById('lblType').textContent = t.tLbl; document.getElementById('lblLvl').textContent = t.lLbl;
+  document.getElementById('startBtn').textContent = t.start;
+  document.getElementById('prevBtn').textContent = t.prev; document.getElementById('nextBtn').textContent = t.next; document.getElementById('submitBtn').textContent = t.submit;
+  document.getElementById('resultTitle').textContent = t.resTitle; document.getElementById('reviewTitle').textContent = t.rev;
+  document.getElementById('restartBtn').textContent = t.retry; document.getElementById('backHubBtn').textContent = t.backHub;
+  document.getElementById('lblScore').textContent = t.score; document.getElementById('lblAcc').textContent = t.acc;
+  document.getElementById('lblCorrect').textContent = t.corr; document.getElementById('lblWrong').textContent = t.wrg;
+
+  if(mode==='quiz') renderQ();
+  if(mode==='result') submitQuiz(true);
+}
+
+function startQuiz(){
+  mode='quiz'; current=0; answers=new Array(10).fill(null);
+  document.getElementById('introPage').style.display='none';
+  document.getElementById('quizPage').style.display='block';
+  renderQ();
+}
+
+function renderQ(){
+  const t = ui[lang], m = getSetMeta(), q = allQuestions[activeSetId][current][lang];
+  document.getElementById('qCounter').textContent = t.qCnt(current+1,10);
+  document.getElementById('progressFill').style.width = (current/10*100)+'%';
+  document.getElementById('questionText').textContent = q.q;
+  const letters = ['A','B','C','D'], box = document.getElementById('optionsBox');
+  box.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const d = document.createElement('div');
+    d.className = 'option'+(answers[current]===i?' selected':'');
+    d.innerHTML = `<span class="letter">${letters[i]}</span><span>${opt}</span>`;
+    d.onclick = ()=>{ answers[current]=i; renderQ(); };
+    box.appendChild(d);
+  });
+  document.getElementById('prevBtn').disabled = current===0;
+  document.getElementById('nextBtn').style.display = current===9?'none':'inline-block';
+  document.getElementById('submitBtn').style.display = current===9?'inline-block':'none';
+}
+
+function prevQ(){ if(current>0){ current--; renderQ(); } }
+function nextQ(){ if(current<9){ current++; renderQ(); } }
+
+function submitQuiz(rerenderOnly=false){
+  const t = ui[lang], m = getSetMeta(), unanswered = answers.filter(a=>a===null).length;
+  if(!rerenderOnly && unanswered>0 && !confirm(lang==='en'?`${unanswered} question(s) not attempted. Submit?`:`${unanswered} प्रश्न नहीं किए। सबमिट करें?`)) return;
+  mode='result';
+  let correct=0; answers.forEach((a,i)=>{ if(a===m.ans[i]) correct++; });
+  const acc = Math.round(correct/10*100);
+  localStorage.setItem(m.key, correct);
+  document.getElementById('quizPage').style.display='none';
+  document.getElementById('resultPage').style.display='block';
+  document.getElementById('scoreCircle').style.setProperty('--deg',(correct/10*360)+'deg');
+  document.getElementById('scoreBig').textContent = correct+'/10';
+  document.getElementById('scoreLbl').textContent = t.score;
+  document.getElementById('statScore').textContent = correct+'/10';
+  document.getElementById('statAccuracy').textContent = acc+'%';
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = 10-correct-unanswered;
+  document.getElementById('resultMsg').textContent = acc>=90?t.m1:acc>=70?t.m2:acc>=50?t.m3:t.m4;
+  const letters = ['A','B','C','D'], rBox = document.getElementById('reviewBox');
+  rBox.innerHTML='';
+  allQuestions[activeSetId].forEach((item,i)=>{
+    const d = item[lang], cIdx = m.ans[i], u = answers[i], ok = u===cIdx;
+    const uTxt = u===null ? `<span style="color:#f39c12">${t.noAtt}</span>` : `${letters[u]}. ${d.opts[u]} ${ok?`<span style="color:#11998e">✔ ${t.cTxt}</span>`:`<span style="color:#e74c3c">✘ ${t.wTxt}</span>`}`;
+    rBox.innerHTML += `<div class="review-item"><div class="review-q">${i+1}. ${d.q}</div><div class="review-ans">${t.yourAns}: ${uTxt}</div><div class="review-ans" style="color:#11998e">${t.corrAns}: ${letters[cIdx]}. ${d.opts[cIdx]}</div><div class="solution-box"><b>${t.sol}:</b> ${d.sol}</div></div>`;
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartQuiz(){ openSet(activeSetId); }
+renderUI();
+</script>
+</body>
+</html>
