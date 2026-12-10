@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complex Number - Important Conditions & Principal Value</title>
+<!-- LOCKED: SVG Renderer for perfect math display -->
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: #e8eef4; min-height:100vh; padding:20px; }
+.page { max-width:800px; margin:0 auto; }
+.intro-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:30px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.intro-badge { display:inline-block; background:#1e3a8a; color:#fff; padding:6px 14px; border-radius:20px; font-size:13px; font-weight:600; letter-spacing:1px; }
+.intro-box h1 { color:#1e3a8a; margin:12px 0 4px; font-size:26px; }
+.intro-sub { color:#666; margin-bottom:20px; font-size:14px; }
+.intro-details { margin:16px 0; padding:12px; background:#f1f5f9; border-left:4px solid #d97706; border-radius:6px; }
+.intro-details h3 { color:#1e3a8a; font-size:15px; margin-bottom:8px; }
+.intro-details ol { margin-left:20px; color:#333; font-size:14px; line-height:1.8; }
+.intro-details select { padding:8px; border:1px solid #ccc; border-radius:6px; font-size:14px; width:100%; max-width:250px; }
+.intro-details label { display:inline-block; margin-right:20px; font-size:14px; cursor:pointer; }
+.intro-info { background:#fef3c7; padding:10px; border-radius:6px; text-align:center; font-size:13px; color:#92400e; margin:16px 0; }
+.start-btn { width:100%; background:#1e3a8a; color:#fff; border:none; padding:14px; font-size:17px; font-weight:700; border-radius:8px; cursor:pointer; transition:0.2s; }
+.start-btn:hover { background:#d97706; }
+.quiz-header { display:flex; justify-content:space-between; align-items:center; background:#1e3a8a; color:#fff; padding:14px 20px; border-radius:10px 10px 0 0; }
+.quiz-title { font-weight:700; font-size:15px; }
+.quiz-progress { background:#d97706; padding:5px 12px; border-radius:20px; font-size:13px; font-weight:600; }
+.quiz-body { background:#fff; padding:25px; border:1px solid #ddd; border-top:none; }
+.question-text { font-size:17px; color:#111; margin-bottom:20px; line-height: 2.2; font-weight:600; }
+.options-box { display:flex; flex-direction:column; gap:12px; }
+.option { background:#f8fafc; border:2px solid #cbd5e1; padding:12px 16px; border-radius:8px; cursor:pointer; font-size:15px; line-height: 2; transition:0.15s; }
+.option:hover { border-color:#1e3a8a; background:#eff6ff; }
+.option.selected { background:#dbeafe; border-color:#1e3a8a; font-weight:600; }
+.quiz-footer { display:flex; gap:10px; margin-top:0; padding:16px 20px; background:#f1f5f9; border:1px solid #ddd; border-top:none; border-radius:0 0 10px 10px; }
+.nav-btn { flex:1; padding:11px; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; background:#64748b; color:#fff; }
+.nav-btn.next { background:#1e3a8a; }
+.nav-btn.submit { background:#16a34a; }
+.nav-btn:disabled { opacity:0.4; cursor:not-allowed; }
+.result-box { background:#fff; border:2px solid #1e3a8a; border-radius:12px; padding:25px; box-shadow:0 8px 25px rgba(0,0,0,0.1); }
+.result-box h1 { color:#1e3a8a; text-align:center; margin-bottom:20px; }
+.score-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.score-card { background:#f1f5f9; border-radius:10px; padding:16px; text-align:center; border:1px solid #cbd5e1; }
+.score-label { font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase; }
+.score-value { font-size:22px; font-weight:800; color:#1e3a8a; margin-top:6px; }
+.solutions-title { color:#1e3a8a; border-bottom:2px solid #d97706; padding-bottom:8px; margin-bottom:16px; }
+.solutions-box { display:flex; flex-direction:column; gap:14px; margin-bottom:20px; }
+.sol-item { border:1px solid #e2e8f0; border-radius:8px; padding:14px; background:#fafafa; }
+.sol-q { font-weight:600; margin-bottom:8px; color:#111; font-size:14px; line-height: 2; }
+.sol-ans { font-size:14px; margin:4px 0; line-height: 1.5; }
+.sol-ans.correct { color:#16a34a; font-weight:600; }
+.sol-ans.wrong { color:#dc2626; font-weight:600; }
+.sol-tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; color:#fff; margin-left:6px; }
+.tag-correct { background:#16a34a; }
+.tag-wrong { background:#dc2626; }
+.sol-exp { color:#475569; font-size:13px; margin-top:8px; font-style:italic; background:#f1f5f9; padding:8px; border-radius:4px; line-height: 2; }
+/* LOCKED: MathJax Fixes */
+mjx-container, mjx-container * { box-sizing: content-box !important; }
+mjx-container { font-weight: 400 !important; line-height: 0 !important; vertical-align: middle; margin: 0 2px !important; }
+mjx-container svg { display: inline-block; overflow: visible; max-width: none; }
+.question-text, .option, .sol-q, .sol-exp { overflow-y: hidden; }
+@media(max-width:600px){ .score-cards{grid-template-columns:repeat(2,1fr);} .quiz-title {font-size:13px;} }
+</style>
+</head>
+<body>
+  <div id="introPage" class="page">
+  <div class="intro-box">
+    <div class="intro-badge">📘 CBT QUIZ</div>
+    <h1>Complex Number</h1>
+    <p class="intro-sub">Important Conditions & Principal Value</p>
+    <div class="intro-details">
+      <h3>Topics Covered:</h3>
+      <ol>
+        <li>Question Based on Some Important Condition</li>
+        <li>Principal Value of Theta (Argument)</li>
+      </ol>
+    </div>
+    <div class="intro-details">
+      <h3>Quiz Sets:</h3>
+      <select id="setSelect">
+        <option value="set1">Set Quiz 01</option>
+        <option value="set2">Set Quiz 02</option>
+        <option value="set3">Set Quiz 03</option>
+      </select>
+    </div>
+    <div class="intro-details">
+      <h3>Select Language:</h3>
+      <label><input type="radio" name="lang" value="en" checked> English</label>
+      <label><input type="radio" name="lang" value="hi"> हिंदी</label>
+    </div>
+    <div class="intro-info">
+      <p>⏱️ 10 Questions &nbsp;|&nbsp; ✅ 1 Mark Each &nbsp;|&nbsp; ❌ No Negative Marking</p>
+    </div>
+    <button id="startBtn" class="start-btn">🚀 Start Quiz</button>
+  </div>
+</div>
+
+<div id="quizPage" class="page" style="display:none;">
+  <div class="quiz-header">
+    <div class="quiz-title">Complex Number Quiz</div>
+    <div class="quiz-progress">Question <span id="qNum">1</span>/10</div>
+  </div>
+  <div class="quiz-body">
+    <div id="questionText" class="question-text"></div>
+    <div id="optionsBox" class="options-box"></div>
+  </div>
+  <div class="quiz-footer">
+    <button id="prevBtn" class="nav-btn">◀ Previous</button>
+    <button id="nextBtn" class="nav-btn next">Next ▶</button>
+    <button id="submitBtn" class="nav-btn submit" style="display:none;">✔ Submit Quiz</button>
+  </div>
+</div>
+
+<div id="resultPage" class="page" style="display:none;">
+  <div class="result-box">
+    <h1>📊 Quiz Analysis</h1>
+    <div class="score-cards">
+      <div class="score-card"><div class="score-label">Score</div><div class="score-value" id="scoreValue">0/10</div></div>
+      <div class="score-card"><div class="score-label">Accuracy</div><div class="score-value" id="accuracyValue">0%</div></div>
+      <div class="score-card"><div class="score-label">Correct</div><div class="score-value" id="correctValue">0</div></div>
+      <div class="score-card"><div class="score-label">Wrong</div><div class="score-value" id="wrongValue">0</div></div>
+    </div>
+    <div style="text-align:center; margin: 18px 0;">
+      <a id="google-form-link" href="#" target="_blank" style="text-decoration:none;">
+        <button style="background:#d97706; color:white; padding:12px 24px; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">📤 Send My Score to Teacher</button>
+      </a>
+    </div>
+    <h2 class="solutions-title">📝 Solutions (Ultra Short Method)</h2>
+    <div id="solutionsBox" class="solutions-box"></div>
+    <button id="restartBtn" class="start-btn">🔄 Restart Quiz</button>
+  </div>
+</div>
+<script>
+const QUIZ_DATA = {
+  set1: [
+    { q:{en:"\\( \\displaystyle \\frac{1 + \\left(\\cos\\frac{\\pi}{8} + i\\sin\\frac{\\pi}{8}\\right)}{1 + \\left(\\cos\\frac{\\pi}{8} - i\\sin\\frac{\\pi}{8}\\right)} = ? \\)", hi:"\\( \\displaystyle \\frac{1 + \\left(\\cos\\frac{\\pi}{8} + i\\sin\\frac{\\pi}{8}\\right)}{1 + \\left(\\cos\\frac{\\pi}{8} - i\\sin\\frac{\\pi}{8}\\right)} = ? \\)"}, opts:{en:["\\(\\cos\\frac{\\pi}{8} - i\\sin\\frac{\\pi}{8}\\)","\\(\\cos\\frac{\\pi}{8} + i\\sin\\frac{\\pi}{8}\\)","1","1+i"],hi:["\\(\\cos\\frac{\\pi}{8} - i\\sin\\frac{\\pi}{8}\\)","\\(\\cos\\frac{\\pi}{8} + i\\sin\\frac{\\pi}{8}\\)","1","1+i"]}, ans:1, sol:{en:"Let \\(\\theta = \\pi/8\\). Numerator \\(1+e^{i\\theta} = 2\\cos(\\theta/2)e^{i\\theta/2}\\), Denom \\(1+e^{-i\\theta} = 2\\cos(\\theta/2)e^{-i\\theta/2}\\). Ratio = \\(e^{i\\theta} = \\cos\\theta+i\\sin\\theta\\).", hi:"अंश और हर को सरल करने पर \\(e^{i\\pi/8} = \\cos\\frac{\\pi}{8} + i\\sin\\frac{\\pi}{8}\\) प्राप्त होता है।"} },
+    { q:{en:"If \\(a + ib\\) is a complex number such that \\(a^2 + b^2 = 1\\), then \\( \\displaystyle \\frac{1 + (a + ib)}{1 + (a - ib)} = ? \\)", hi:"यदि \\(a + ib\\) एक सम्मिश्र संख्या है जैसे कि \\(a^2 + b^2 = 1\\), तो \\( \\displaystyle \\frac{1 + (a + ib)}{1 + (a - ib)} = ? \\)"}, opts:{en:["\\(a - ib\\)","\\(b + ia\\)","\\(b - ia\\)","\\(a + ib\\)"],hi:["\\(a - ib\\)","\\(b + ia\\)","\\(b - ia\\)","\\(a + ib\\)"]}, ans:3, sol:{en:"\\(\\frac{1+a+ib}{1+a-ib}\\). Multiply num & denom by \\(1+a+ib\\). Use \\(b^2 = 1-a^2\\). Result = \\(a+ib\\).", hi:"\\(\\frac{1+a+ib}{1+a-ib}\\) को \\((1+a+ib)\\) से गुणा करें और \\(b^2=1-a^2\\) का प्रयोग करें। परिणाम \\(a+ib\\) आएगा।"} },
+    { q:{en:"\\( \\displaystyle \\frac{2 + (\\sqrt{3} + i)}{2 + (\\sqrt{3} - i)} = ? \\)", hi:"\\( \\displaystyle \\frac{2 + (\\sqrt{3} + i)}{2 + (\\sqrt{3} - i)} = ? \\)"}, opts:{en:["\\(\\sqrt{3} + i\\)","\\(1 - \\sqrt{3}i\\)","\\(\\frac{\\sqrt{3}+i}{2}\\)","\\(\\frac{1-\\sqrt{3}i}{2}\\)"],hi:["\\(\\sqrt{3} + i\\)","\\(1 - \\sqrt{3}i\\)","\\(\\frac{\\sqrt{3}+i}{2}\\)","\\(\\frac{1-\\sqrt{3}i}{2}\\)"]}, ans:2, sol:{en:"Let \\(z = \\sqrt{3}+i\\). Expression is \\(\\frac{2+z}{2+\\bar{z}}\\). Multiply by \\(2+z\\). Result \\(\\frac{(2+z)^2}{|2+z|^2}\\). \\(|2+z|^2 = (2+\\sqrt{3})^2 + 1 = 8+4\\sqrt{3}\\). Solve to get \\(\\frac{\\sqrt{3}+i}{2}\\).", hi:"व्यंजक को \\(\\frac{2+z}{2+\\bar{z}}\\) मानें। \\((2+z)\\) से गुणा करें और हल करें।"} },
+    { q:{en:"Let \\(z = \\displaystyle \\frac{1 + i\\sin\\theta}{1 - i\\sin\\theta}\\). What is \\(\\theta\\) such that \\(z\\) is purely real?", hi:"मान लीजिए \\(z = \\displaystyle \\frac{1 + i\\sin\\theta}{1 - i\\sin\\theta}\\)। कोण \\(\\theta\\) क्या है ताकि \\(z\\) शुद्धतः वास्तविक है?"}, opts:{en:["\\(\\frac{n\\pi}{2}\\)","\\(\\frac{(2n+1)\\pi}{2}\\)","\\(n\\pi\\)","\\(2n\\pi\\) only"],hi:["\\(\\frac{n\\pi}{2}\\)","\\(\\frac{(2n+1)\\pi}{2}\\)","\\(n\\pi\\)","केवल \\(2n\\pi\\)"]}, ans:2, sol:{en:"Purely real \\(\\implies\\) Imaginary part = 0. Rationalize to get \\(\\frac{1-\\sin^2\\theta + 2i\\sin\\theta}{1+\\sin^2\\theta}\\). So \\(\\sin\\theta = 0 \\implies \\theta = n\\pi\\).", hi:"शुद्ध वास्तविक \\(\\implies\\) काल्पनिक भाग = 0। हल करने पर \\(\\sin\\theta = 0 \\implies \\theta = n\\pi\\)।"} },
+    { q:{en:"Let \\(z = \\displaystyle \\frac{1 + i\\sin\\theta}{1 - i\\sin\\theta}\\). What is \\(\\theta\\) such that \\(z\\) is purely imaginary?", hi:"मान लीजिए \\(z = \\displaystyle \\frac{1 + i\\sin\\theta}{1 - i\\sin\\theta}\\)। कोण \\(\\theta\\) क्या है ताकि \\(z\\) शुद्धतः अधिकल्पित है?"}, opts:{en:["\\(\\frac{n\\pi}{2}\\)","\\(\\frac{(2n+1)\\pi}{2}\\)","\\(n\\pi\\)","\\(2n\\pi\\) only"],hi:["\\(\\frac{n\\pi}{2}\\)","\\(\\frac{(2n+1)\\pi}{2}\\)","\\(n\\pi\\)","केवल \\(2n\\pi\\)"]}, ans:1, sol:{en:"Purely imaginary \\(\\implies\\) Real part = 0. So \\(1-\\sin^2\\theta = 0 \\implies \\cos^2\\theta = 0 \\implies \\theta = (2n+1)\\pi/2\\).", hi:"शुद्ध काल्पनिक \\(\\implies\\) वास्तविक भाग = 0। \\(1-\\sin^2\\theta = 0 \\implies \\theta = (2n+1)\\pi/2\\)।"} },
+    { q:{en:"\\( \\displaystyle \\frac{a + b\\omega + c\\omega^2}{b + c\\omega + a\\omega^2} + \\frac{a + b\\omega + c\\omega^2}{c + a\\omega + b\\omega^2} \\) का मान होगा:", hi:"\\( \\displaystyle \\frac{a + b\\omega + c\\omega^2}{b + c\\omega + a\\omega^2} + \\frac{a + b\\omega + c\\omega^2}{c + a\\omega + b\\omega^2} \\) का मान होगा:"}, opts:{en:["1","-1","2","-2"],hi:["1","-1","2","-2"]}, ans:1, sol:{en:"Denom 1 = \\(\\omega^2(a+b\\omega+c\\omega^2)\\), Denom 2 = \\(\\omega(a+b\\omega+c\\omega^2)\\). Sum = \\(1/\\omega^2 + 1/\\omega = \\omega + \\omega^2 = -1\\).", hi:"हर 1 = \\(\\omega^2(a+b\\omega+c\\omega^2)\\), हर 2 = \\(\\omega(a+b\\omega+c\\omega^2)\\)। योग = \\(\\omega + \\omega^2 = -1\\)।"} },
+    { q:{en:"\\( \\displaystyle \\left(\\frac{\\cos\\frac{\\pi}{12} + i\\sin\\frac{\\pi}{12}}{\\cos\\frac{\\pi}{12} - i\\sin\\frac{\\pi}{12}}\\right)^3 = ? \\)", hi:"\\( \\displaystyle \\left(\\frac{\\cos\\frac{\\pi}{12} + i\\sin\\frac{\\pi}{12}}{\\cos\\frac{\\pi}{12} - i\\sin\\frac{\\pi}{12}}\\right)^3 = ? \\)"}, opts:{en:["1","-1","i","-i"],hi:["1","-1","i","-i"]}, ans:2, sol:{en:"Numerator = \\(e^{i\\pi/12}\\), Denom = \\(e^{-i\\pi/12}\\). Ratio = \\(e^{i\\pi/6}\\). Power 3 = \\(e^{i\\pi/2} = i\\).", hi:"अंश = \\(e^{i\\pi/12}\\), हर = \\(e^{-i\\pi/12}\\)। अनुपात = \\(e^{i\\pi/6}\\)। घात 3 = \\(e^{i\\pi/2} = i\\)।"} },
+    { q:{en:"\\( \\displaystyle \\left(\\frac{1 + \\cos\\frac{\\pi}{8} - i\\sin\\frac{\\pi}{8}}{1 + \\cos\\frac{\\pi}{8} + i\\sin\\frac{\\pi}{8}}\\right)^8 = ? \\)", hi:"\\( \\displaystyle \\left(\\frac{1 + \\cos\\frac{\\pi}{8} - i\\sin\\frac{\\pi}{8}}{1 + \\cos\\frac{\\pi}{8} + i\\sin\\frac{\\pi}{8}}\\right)^8 = ? \\)"}, opts:{en:["1","-1","i","-i"],hi:["1","-1","i","-i"]}, ans:1, sol:{en:"Let \\(x = \\pi/8\\). Num = \\(2\\cos^2(x/2) - 2i\\sin(x/2)\\cos(x/2) = 2\\cos(x/2)e^{-ix/2}\\). Denom = \\(2\\cos(x/2)e^{ix/2}\\). Ratio = \\(e^{-ix}\\). Power 8 = \\(e^{-i8x} = e^{-i\\pi} = -1\\).", hi:"\\(x=\\pi/8\\) रखें। अंश और हर को सरल करने पर अनुपात \\(e^{-ix}\\) मिलेगा। घात 8 = \\(e^{-i\\pi} = -1\\)।"} },
+    { q:{en:"Real part of \\( (\\sin x + i\\cos x)^4 \\) is:", hi:"\\( (\\sin x + i\\cos x)^4 \\) का वास्तविक भाग है:"}, opts:{en:["\\(-\\cos 4x\\)","\\(-\\cos 2x\\)","\\(\\cos 4x\\)","\\(\\cos 2x\\)"],hi:["\\(-\\cos 4x\\)","\\(-\\cos 2x\\)","\\(\\cos 4x\\)","\\(\\cos 2x\\)"]}, ans:2, sol:{en:"\\(\\sin x+i\\cos x = i(\\cos x - i\\sin x) = i e^{-ix}\\). Power 4 = \\(i^4 e^{-i4x} = e^{-i4x} = \\cos 4x - i\\sin 4x\\). Real part is \\(\\cos 4x\\).", hi:"\\(\\sin x+i\\cos x = i e^{-ix}\\)। घात 4 = \\(e^{-i4x}\\)। वास्तविक भाग \\(\\cos 4x\\) है।"} },
+    { q:{en:"If \\( z = \\left(1 + \\cos\\frac{\\pi}{4}\\right) + i\\sin\\frac{\\pi}{4} \\), then \\( |z| = ? \\)", hi:"यदि \\( z = \\left(1 + \\cos\\frac{\\pi}{4}\\right) + i\\sin\\frac{\\pi}{4} \\), तो \\( |z| = ? \\)"}, opts:{en:["\\(2\\sin\\frac{\\pi}{8}\\)","\\(2\\cos\\frac{\\pi}{8}\\)","\\(\\sin\\frac{\\pi}{8}\\)","\\(\\cos\\frac{\\pi}{8}\\)"],hi:["\\(2\\sin\\frac{\\pi}{8}\\)","\\(2\\cos\\frac{\\pi}{8}\\)","\\(\\sin\\frac{\\pi}{8}\\)","\\(\\cos\\frac{\\pi}{8}\\)"]}, ans:1, sol:{en:"\\(1+\\cos\\theta = 2\\cos^2(\\theta/2)\\), \\(\\sin\\theta = 2\\sin(\\theta/2)\\cos(\\theta/2)\\). Factor out \\(2\\cos(\\pi/8)\\). Its modulus is \\(2\\cos(\\pi/8)\\).", hi:"\\(1+\\cos\\theta\\) और \\(\\sin\\theta\\) के सूत्र लगाएं। \\(2\\cos(\\pi/8)\\) बाहर आ जाएगा जो कि मापांक है।"} }
+  ],
+  set2: [
+  { q:{en:"The number of non-zero integral solutions of \\( |1 - 2i|^x = 5^x \\) is:", hi:"समीकरण \\( |1 - 2i|^x = 5^x \\) के शून्येतर पूर्णांक हलों की संख्या कितनी है?"}, opts:{en:["Zero","One","Two","Three"],hi:["शून्य","एक","दो","तीन"]}, ans:0, sol:{en:"\\(|1-2i| = \\sqrt{5}\\). Equation is \\((\\sqrt{5})^x = 5^x \\implies 5^{x/2} = 5^x \\implies x/2 = x \\implies x=0\\). But question asks non-zero. So 0 solutions.", hi:"\\(|1-2i| = \\sqrt{5}\\)। \\((\\sqrt{5})^x = 5^x \\implies x=0\\)। लेकिन शून्येतर पूछा है, इसलिए 0 हल।"} },
+  { q:{en:"If the area of the triangle formed by the points \\(z, z + iz\\) and \\(iz\\) on the complex plane is 18, then \\(|z|\\) is:", hi:"यदि सम्मिश्र तल पर बिंदुओं \\(z, z + iz\\) और \\(iz\\) से बने त्रिभुज का क्षेत्रफल 18 है, तो \\(|z|\\) का मान है:"}, opts:{en:["6","9","\\(3\\sqrt{2}\\)","\\(2\\sqrt{3}\\)"],hi:["6","9","\\(3\\sqrt{2}\\)","\\(2\\sqrt{3}\\)"]}, ans:0, sol:{en:"Area = \\(\\frac{1}{2}|z|^2 = 18 \\implies |z|^2 = 36 \\implies |z| = 6\\).", hi:"क्षेत्रफल = \\(\\frac{1}{2}|z|^2 = 18 \\implies |z| = 6\\)।"} },
+  { q:{en:"What is the principal value of \\(\\arg(-1 + i)\\)?", hi:"\\(\\arg(-1 + i)\\) का मुख्य मान क्या है?"}, opts:{en:["\\(\\pi/4\\)","\\(3\\pi/4\\)","\\(-3\\pi/4\\)","\\(5\\pi/4\\)"],hi:["\\(\\pi/4\\)","\\(3\\pi/4\\)","\\(-3\\pi/4\\)","\\(5\\pi/4\\)"]}, ans:1, sol:{en:"Point (-1,1) is in 2nd quadrant. \\(\\theta = \\pi - \\pi/4 = 3\\pi/4\\).", hi:"बिंदु (-1,1) द्वितीय चतुर्थांश में है। \\(\\theta = 3\\pi/4\\)।"} },
+  { q:{en:"If \\( z = \\displaystyle \\frac{1+i}{1-i} \\), then \\( z^{2024} = ? \\)", hi:"यदि \\( z = \\displaystyle \\frac{1+i}{1-i} \\), तो \\( z^{2024} = ? \\)"}, opts:{en:["1","-1","i","-i"],hi:["1","-1","i","-i"]}, ans:0, sol:{en:"\\(\\frac{1+i}{1-i} = i\\). \\(i^{2024} = (i^4)^{506} = 1\\).", hi:"\\(\\frac{1+i}{1-i} = i\\)। \\(i^{2024} = 1\\)।"} },
+  { q:{en:"If \\(\\omega\\) is a non-real cube root of unity, then \\(1 + \\omega + \\omega^2 = ?\\)", hi:"यदि \\(\\omega\\) इकाई का अवास्तविक घनमूल है, तो \\(1 + \\omega + \\omega^2 = ?\\)"}, opts:{en:["0","1","-1","\\(\\omega\\)"],hi:["0","1","-1","\\(\\omega\\)"]}, ans:0, sol:{en:"Standard property of cube roots of unity: \\(1+\\omega+\\omega^2 = 0\\).", hi:"इकाई के घनमूलों का मानक गुण: \\(1+\\omega+\\omega^2 = 0\\)।"} },
+  { q:{en:"What is the principal value of \\(\\arg(i)\\)?", hi:"\\(\\arg(i)\\) का मुख्य मान क्या है?"}, opts:{en:["0","\\(\\pi/2\\)","\\(-\\pi/2\\)","\\(\\pi\\)"],hi:["0","\\(\\pi/2\\)","\\(-\\pi/2\\)","\\(\\pi\\)"]}, ans:1, sol:{en:"\\(i = 0 + 1i\\). Point is on positive y-axis, so \\(\\theta = \\pi/2\\).", hi:"\\(i\\) धनात्मक y-अक्ष पर है, इसलिए \\(\\theta = \\pi/2\\)।"} },
+  { q:{en:"If \\( \\displaystyle \\frac{z-1}{z+1} \\) is purely imaginary, then \\(|z|\\) is:", hi:"यदि \\( \\displaystyle \\frac{z-1}{z+1} \\) शुद्ध काल्पनिक है, तो \\(|z|\\) है:"}, opts:{en:["1/2","1","2","0"],hi:["1/2","1","2","0"]}, ans:1, sol:{en:"For \\(\\frac{z-a}{z+a}\\) to be purely imaginary, \\(|z| = |a|\\). Here \\(a=1\\), so \\(|z|=1\\).", hi:"\\(\\frac{z-a}{z+a}\\) के शुद्ध काल्पनिक होने के लिए, \\(|z| = |a|\\). यहाँ \\(|z|=1\\)।"} },
+  { q:{en:"Modulus of \\( z = \\cos\\theta + i\\sin\\theta \\) is:", hi:"\\( z = \\cos\\theta + i\\sin\\theta \\) का मापांक है:"}, opts:{en:["0","1","\\(\\cos\\theta\\)","\\(\\sin\\theta\\)"],hi:["0","1","\\(\\cos\\theta\\)","\\(\\sin\\theta\\)"]}, ans:1, sol:{en:"\\(|z| = \\sqrt{\\cos^2\\theta + \\sin^2\\theta} = 1\\).", hi:"\\(|z| = \\sqrt{\\cos^2\\theta + \\sin^2\\theta} = 1\\)।"} },
+  { q:{en:"If \\( z = x+iy \\) and \\( |z-2| = |z+2| \\), then the locus of z is:", hi:"यदि \\( z = x+iy \\) और \\( |z-2| = |z+2| \\), तो z का बिंदुपथ है:"}, opts:{en:["x-axis","y-axis","x+y=0","x=y"],hi:["x-अक्ष","y-अक्ष","x+y=0","x=y"]}, ans:1, sol:{en:"Distance from (2,0) equals distance from (-2,0). Perpendicular bisector is the y-axis (x=0).", hi:"(2,0) और (-2,0) से दूरी समान है। लंब समद्विभाजक y-अक्ष है।"} },
+  { q:{en:"What is the value of \\( i^{2024} + i^{2025} \\)?", hi:"\\( i^{2024} + i^{2025} \\) का मान क्या है?"}, opts:{en:["0","1","\\(1+i\\)","\\(1-i\\)"],hi:["0","1","\\(1+i\\)","\\(1-i\\)"]}, ans:2, sol:{en:"\\(i^{2024} = 1\\), \\(i^{2025} = i\\). Sum = \\(1+i\\).", hi:"\\(i^{2024} = 1\\), \\(i^{2025} = i\\)। योग = \\(1+i\\)।"} }
+],
+    set3: [
+    { q:{en:"If \\( |z-3| = |z-5| \\), then the locus of z is:", hi:"यदि \\( |z-3| = |z-5| \\), तो z का बिंदुपथ है:"}, opts:{en:["x = 3","x = 5","x = 4","y = 4"],hi:["x = 3","x = 5","x = 4","y = 4"]}, ans:2, sol:{en:"Distance from 3 equals distance from 5. Midpoint is 4, so perpendicular bisector is x=4.", hi:"3 और 5 से दूरी समान है। लंब समद्विभाजक x=4 है।"} },
+    { q:{en:"The value of \\( i^1 + i^2 + i^3 + ... + i^{100} \\) is:", hi:"\\( i^1 + i^2 + i^3 + ... + i^{100} \\) का मान है:"}, opts:{en:["0","1","i","-1"],hi:["0","1","i","-1"]}, ans:0, sol:{en:"100 is a multiple of 4. Sum of any 4 consecutive powers of i is 0. So total sum is 0.", hi:"100, 4 का गुणज है। i की 4 क्रमागत घातों का योग 0 होता है। अतः कुल योग 0 है।"} },
+    { q:{en:"Polar form of \\( i \\) is:", hi:"\\( i \\) का ध्रुवीय रूप है:"}, opts:{en:["\\(\\cos(0) + i\\sin(0)\\)","\\(\\cos(\\pi/2) + i\\sin(\\pi/2)\\)","\\(\\cos(\\pi) + i\\sin(\\pi)\\)","\\(\\cos(-\\pi/2) + i\\sin(-\\pi/2)\\)"],hi:["\\(\\cos(0) + i\\sin(0)\\)","\\(\\cos(\\pi/2) + i\\sin(\\pi/2)\\)","\\(\\cos(\\pi) + i\\sin(\\pi)\\)","\\(\\cos(-\\pi/2) + i\\sin(-\\pi/2)\\)"]}, ans:1, sol:{en:"\\(r=1, \\theta=\\pi/2\\).", hi:"\\(r=1, \\theta=\\pi/2\\)।"} },
+    { q:{en:"If \\(z\\) is a non-zero complex number, then \\(\\arg(z) + \\arg(\\bar{z})\\) is equal to:", hi:"यदि \\(z\\) एक शून्येतर सम्मिश्र संख्या है, तो \\(\\arg(z) + \\arg(\\bar{z})\\) बराबर है:"}, opts:{en:["0","\\(\\pi\\)","\\(2\\pi\\)","\\(\\pi/2\\)"],hi:["0","\\(\\pi\\)","\\(2\\pi\\)","\\(\\pi/2\\)"]}, ans:0, sol:{en:"If \\(z = r(\\cos\\theta + i\\sin\\theta)\\), \\(\\bar{z} = r(\\cos\\theta - i\\sin\\theta) = r(\\cos(-\\theta) + i\\sin(-\\theta))\\). Sum of args = \\(\\theta - \\theta = 0\\).", hi:"\\(z\\) का कोण \\(\\theta\\) है, \\(\\bar{z}\\) का \\(-\\theta\\). योग = 0।"} },
+    { q:{en:"If \\( a+ib = \\displaystyle \\frac{1}{1+i} \\), find \\( a^2+b^2 \\).", hi:"यदि \\( a+ib = \\displaystyle \\frac{1}{1+i} \\), तो \\( a^2+b^2 \\) ज्ञात करें।"}, opts:{en:["1/2","1","2","1/4"],hi:["1/2","1","2","1/4"]}, ans:0, sol:{en:"\\(a^2+b^2 = |a+ib|^2 = \\left|\\frac{1}{1+i}\\right|^2 = \\frac{1}{|1+i|^2} = \\frac{1}{2}\\).", hi:"\\(a^2+b^2 = |a+ib|^2 = \\frac{1}{|1+i|^2} = \\frac{1}{2}\\)।"} },
+    { q:{en:"The modulus of \\( \\displaystyle \\frac{3+4i}{4-3i} \\) is:", hi:"\\( \\displaystyle \\frac{3+4i}{4-3i} \\) का मापांक है:"}, opts:{en:["1","5","1/5","25"],hi:["1","5","1/5","25"]}, ans:0, sol:{en:"\\(\\frac{|3+4i|}{|4-3i|} = \\frac{5}{5} = 1\\).", hi:"\\(\\frac{|3+4i|}{|4-3i|} = \\frac{5}{5} = 1\\)।"} },
+    { q:{en:"If \\(|z| = 1\\), then \\( \\displaystyle \\frac{1+z}{1+\\bar{z}} \\) is equal to:", hi:"यदि \\(|z| = 1\\), तो \\( \\displaystyle \\frac{1+z}{1+\\bar{z}} \\) बराबर है:"}, opts:{en:["z","\\(\\bar{z}\\)","-z","0"],hi:["z","\\(\\bar{z}\\)","-z","0"]}, ans:0, sol:{en:"Since \\(|z|=1\\), \\(z\\bar{z}=1 \\implies \\bar{z} = 1/z\\). Denom \\(1+1/z = (z+1)/z\\). Ratio = \\(\\frac{1+z}{(1+z)/z} = z\\).", hi:"\\(\\bar{z} = 1/z\\) रखें। हर \\((z+1)/z\\) हो जाएगा। अनुपात = \\(z\\)।"} },
+    { q:{en:"What is the principal argument of \\( z = -1 - i\\sqrt{3} \\)?", hi:"\\( z = -1 - i\\sqrt{3} \\) का मुख्य कोणांक क्या है?"}, opts:{en:["\\(2\\pi/3\\)","\\(-2\\pi/3\\)","\\(\\pi/3\\)","\\(-\\pi/3\\)"],hi:["\\(2\\pi/3\\)","\\(-2\\pi/3\\)","\\(\\pi/3\\)","\\(-\\pi/3\\)"]}, ans:1, sol:{en:"3rd quadrant. \\(\\theta = -\\pi + \\pi/3 = -2\\pi/3\\).", hi:"तृतीय चतुर्थांश। \\(\\theta = -2\\pi/3\\)।"} },
+    { q:{en:"If \\( (x+iy)^{1/3} = a+ib \\), then \\( \\displaystyle \\frac{x}{a} + \\frac{y}{b} = ? \\)", hi:"यदि \\( (x+iy)^{1/3} = a+ib \\), तो \\( \\displaystyle \\frac{x}{a} + \\frac{y}{b} = ? \\)"}, opts:{en:["\\(4(a^2-b^2)\\)","\\(4(a^2+b^2)\\)","\\(a^2-b^2\\)","\\(a^2+b^2\\)"],hi:["\\(4(a^2-b^2)\\)","\\(4(a^2+b^2)\\)","\\(a^2-b^2\\)","\\(a^2+b^2\\)"]}, ans:0, sol:{en:"Cube both sides: \\(x = a^3-3ab^2, y = 3a^2b-b^3\\). Divide by a and b: \\(x/a = a^2-3b^2, y/b = 3a^2-b^2\\). Add them: \\(x/a + y/b = 4(a^2-b^2)\\).", hi:"दोनों तरफ का घन करें, फिर \\(a\\) और \\(b\\) से भाग देकर जोड़ें।"} },
+    { q:{en:"If \\(z = \\cos\\theta + i\\sin\\theta\\), then \\(z^n + 1/z^n\\) is:", hi:"यदि \\(z = \\cos\\theta + i\\sin\\theta\\), तो \\(z^n + 1/z^n\\) है:"}, opts:{en:["\\(2\\cos n\\theta\\)","\\(2i\\sin n\\theta\\)","\\(2\\sin n\\theta\\)","0"],hi:["\\(2\\cos n\\theta\\)","\\(2i\\sin n\\theta\\)","\\(2\\sin n\\theta\\)","0"]}, ans:0, sol:{en:"\\(z^n = e^{in\\theta}, 1/z^n = e^{-in\\theta}\\). Sum = \\(2\\cos n\\theta\\).", hi:"\\(z^n = e^{in\\theta}, 1/z^n = e^{-in\\theta}\\)। योग = \\(2\\cos n\\theta\\)।"} }
+  ]
+};
+</script>
+<script>
+let currentSet = "set1";
+let currentLang = "en";
+let questions = [];
+let currentQ = 0;
+let answers = [];
+
+document.querySelectorAll('input[name="lang"]').forEach(r => {
+  r.addEventListener('change', e => currentLang = e.target.value);
+});
+
+document.getElementById('setSelect').addEventListener('change', e => currentSet = e.target.value);
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  try {
+    questions = QUIZ_DATA[currentSet];
+    if (!questions) throw new Error("Data not found");
+    answers = new Array(questions.length).fill(null);
+    currentQ = 0;
+    document.getElementById('introPage').style.display = 'none';
+    document.getElementById('quizPage').style.display = 'block';
+    renderQuestion();
+  } catch(error) {
+    alert("Error: " + error.message);
+  }
+});
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('qNum').textContent = currentQ + 1;
+  document.getElementById('questionText').innerHTML = q.q[currentLang];
+  
+  const box = document.getElementById('optionsBox');
+  box.innerHTML = '';
+  q.opts[currentLang].forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[currentQ] === idx ? ' selected' : '');
+    div.innerHTML = String.fromCharCode(65 + idx) + '. ' + opt;
+    div.onclick = () => { answers[currentQ] = idx; renderQuestion(); };
+    box.appendChild(div);
+  });
+
+  if (window.MathJax) {
+    MathJax.typesetPromise([document.getElementById('questionText'), document.getElementById('optionsBox')]).catch(err => console.log(err));
+  }
+
+  document.getElementById('prevBtn').disabled = currentQ === 0;
+  const isLast = currentQ === questions.length - 1;
+  document.getElementById('nextBtn').style.display = isLast ? 'none' : 'block';
+  document.getElementById('submitBtn').style.display = isLast ? 'block' : 'none';
+}
+
+document.getElementById('prevBtn').onclick = () => { if (currentQ > 0) { currentQ--; renderQuestion(); } };
+document.getElementById('nextBtn').onclick = () => { if (currentQ < questions.length - 1) { currentQ++; renderQuestion(); } };
+
+document.getElementById('submitBtn').onclick = () => {
+  let correct = 0;
+  const solBox = document.getElementById('solutionsBox');
+  solBox.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const userAns = answers[i];
+    const isCorrect = userAns === q.ans;
+    if (isCorrect) correct++;
+
+    const item = document.createElement('div');
+    item.className = 'sol-item';
+    item.innerHTML = `
+      <div class="sol-q">Q${i+1}. ${q.q[currentLang]}</div>
+      <div class="sol-ans">Your Answer: ${userAns !== null ? q.opts[currentLang][userAns] : 'Not Attempted'}
+        <span class="sol-tag ${isCorrect ? 'tag-correct' : 'tag-wrong'}">${isCorrect ? 'Correct' : 'Wrong'}</span>
+      </div>
+      <div class="sol-ans correct">Correct Answer: ${q.opts[currentLang][q.ans]}</div>
+      <div class="sol-exp">💡 Short Solution: ${q.sol[currentLang]}</div>
+    `;
+    solBox.appendChild(item);
+  });
+
+  if (window.MathJax) {
+    MathJax.typesetPromise([solBox]).catch(err => console.log(err));
+  }
+
+  const total = questions.length;
+  const accuracy = Math.round((correct / total) * 100);
+  document.getElementById('scoreValue').textContent = `${correct}/${total}`;
+  document.getElementById('accuracyValue').textContent = `${accuracy}%`;
+  document.getElementById('correctValue').textContent = correct;
+  document.getElementById('wrongValue').textContent = total - correct;
+
+  localStorage.setItem('lastScore_' + currentSet, JSON.stringify({
+    score: correct, total, accuracy, date: new Date().toLocaleString()
+  }));
+
+  const sName = prompt("Apna Poora Naam Likhein (Score bhejne ke liye):") || "Student";
+  const qTitle = document.title;
+  const scoreTxt = `${correct}/${total} (${accuracy}%)`;
+  
+  document.getElementById("google-form-link").href = 
+    `https://docs.google.com/forms/d/e/1FAIpQLSe2QByZqpoxHQE7A29K2ocbzgyfyoDpQDwOyk5yQmrDJYdczA/viewform?usp=pp_url&entry.366340186=${encodeURIComponent(sName)}&entry.1851452957=${encodeURIComponent(qTitle)}&entry.99245830=${encodeURIComponent(scoreTxt)}`;
+    
+  document.getElementById("google-form-link").onclick = function(e) {
+    e.preventDefault();
+    window.open(this.href, '_blank');
+  };
+
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'block';
+};
+
+document.getElementById('restartBtn').onclick = () => {
+  document.getElementById('resultPage').style.display = 'none';
+  document.getElementById('introPage').style.display = 'block';
+};
+</script>
+</body>
+</html>
